@@ -1,0 +1,87 @@
+{
+  "problemId": 355,
+  "year": 2024,
+  "slug": "spectral-identification",
+  "title": "Spectral Identification",
+  "difficultyLevel": "4",
+  "points": 70,
+  "tags": [
+    "lockheed-martin",
+    "logic",
+    "machine-learning"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 95,
+  "tokenCount": 645,
+  "primaryTopic": "machine-learning-and-classification",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "However, the tool can always distinguish between multiple wavelengths of light"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Machine Learning And Classification problem (L2 standard, score 4/15; legacy 4/4, 70 points) with tags [lockheed-martin, logic, machine-learning] and secondary signals in [Simulation And State, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 247: Spectral Identification",
+    "problem_background": "stars made of?\n\nOne of the research methods used by astronomers is spectroscopy. Each chemical element emits a\nunique pattern of electromagnetic radiation when it is present in a star. We see this as light, but by\nusing special equipment to decompose this light into distinct wavelengths, we can determine which\nchemical elements are present in a star. This allows scientists to categorize the stars based on the\nelements present in which ratios. Red giant stars, like our neighbor Betelgeuse, typically contain large\namounts of helium, whereas our own star contains mostly hydrogen.",
+    "problem_description": "Your team is working with the Lockheed Martin Solar & Astrophysics Laboratory to develop a new\nspectroscopy analysis tool for NASA. Unfortunately, the equipment NASA wants you to work with is\nonly accurate to the nearest nanometer (nm), so it may not always round numbers correctly. For\nexample, nickel emits light at a wavelength of 299.444 nm\nor 300 nm due to its inaccuracy.\n\nHowever, the tool can always distinguish between multiple wavelengths of light\nrelated. For example, magnesium emits three wavelengths: 516.733 nm, 517.270 nm, and 518.362 nm.\n ut due to its inaccuracy, they could be reported\nas [517, 517, 518] or [516, 518, 519], or several other combinations.\n\nYour task is to write a program that can read in a list of wavelengths as reported by the tool and print a\nlist of the chemical elements emitting those wavelengths. If an element is present in a star, the tool\nwill report one wavelength for each of the values associated with that element below. Your program\nwill need to compare those wavelengths and find a list of elements that accounts for the presence of\nevery reported wavelength.\n\nThe table on the next page lists the chemical elements, ions, and molecules that are likely to appear\nin a star, and the wavelengths of light they emit.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n Atomic Chemical\n Name Emission Wavelengths (nm)\n Number Symbol\n 1 Hydrogen H 410.175, 486.134, 656.281\n 2 Helium He 587.562\n Oxygen\n 8 O2 627.661, 686.719, 759.370, 822.696, 898.765\n Molecules\n 11 Sodium Na 588.995, 589.592\n 12 Magnesium Mg 516.733, 517.270, 518.362\n 20 Calcium Ca 430.774\n 20 Calcium Ions Ca+ 393.368, 396.847\n 22 Titanium Ions Ti+ 336.112\n 302.108, 358.121, 382.044, 430.790, 438.355,\n 26 Iron Fe\n 466.814, 495.761, 516.891, 527.039\n 28 Nickel Ni 299.444\n 80 Mercury Hg 546.073\n\n wavelengths\n [300 410 487 588 657]\n he star being observed contains hydrogen, helium, and nickel. Hydrogen emits light on three\nwavelengths, which are similar to the reported wavelengths of 410, 487, and 657 nm. This leaves two\nwavelengths unaccounted for; no element that emits light on two wavelengths does so near both 300\nand 588 nm, so this must represent two separate elements. Helium emits light near 588 nm, and\nnickel emits near 300 nm, so those must be the other two elements we are observing.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining one or more positive integers separated by spaces, representing wavelengths of light (in\nnanometers) detected by the spectroscopy tool. Wavelengths will be presented in increasing order.\n3\n300 410 487 588 657\n300 410 486 546 656\n302 336 358 382 410 430 438 467 486 496 517 517 517 518 527 656",
+    "sample_output": "For each test case, your program must print the list of chemical symbols that are present within the\nstar being observed. Separate elements by spaces, and sort them by increasing atomic number (see\nthe table above for the proper ordering, particularly when both calcium and calcium ions are present).\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\nH He Ni\nH Ni Hg\nH Mg Ti+ Fe\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 41,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

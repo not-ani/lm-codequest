@@ -1,0 +1,91 @@
+{
+  "problemId": 348,
+  "year": 2024,
+  "slug": "breaking-the-unbreakable",
+  "title": "Breaking the Unbreakable",
+  "difficultyLevel": "4",
+  "points": 80,
+  "tags": [
+    "cryptography",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 999,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding",
+    "frequency-counting",
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 28,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "up the same way each time. By identifying the distance between the start points of these repeated",
+    "Our common factors between these gaps are then 1, 2, 3, 4, and 6; we can discount 1 and 2 as possible",
+    "groups of repeated letters, each of at least three letters or more. Identify the lengths of the smallest",
+    "gaps between each set of groups, and find the factors of those lengths. The most common factor"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L4 hard, score 10/15; legacy 4/4, 80 points) with tags [cryptography, resource-packet] and secondary signals in [Strings And Text Processing, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 28 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding, Frequency Counting, Number Theory using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 240: Breaking the Unbreakable",
+    "problem_background": "Secrets are important. Since ancient times, the study of cryptography has been focused on keeping\nsecrets secret - enciphering messages so that they can only be read by the intended recipient. Early\nciphers generally took the form of substitution ciphers - replacing letters, words, or phrases with\nother symbols to hide their meaning. However, the competing science of cryptanalysis - the study of\nbreaking ciphers - had proven such ciphers to be vulnerable as early as the ninth century. During that\ntime, Arabian scientist Abū Yūsū ūb ibn Is-hāq ibn as-Sabbā ān ibn Ismaīl al-Kindī\npublished, amongst many other writings, the treatise A Manuscript on Deciphering Cryptographic\nMessages\nbreak a substitution cipher by identifying and comparing the most common letters in an encrypted\nmessage and a known plaintext.\n\nThis valuable tool effectively rendered most ciphers of the next few centuries vulnerable to\neavesdropping. The first cipher to begin to resist this method of decryption was developed in 1586 by\nFrench diplomat Blaise de Vigenère. Rather than using a single alphabet to replace letters in a\n n cipher. This used a keyword to\ndefine several alphabets to use in encrypting the message. This allowed the same letter to be\nencrypted several different ways, depending on its position in the message.\n\nHowever, even this cipher could be broken, and in 1854, Charles Babbage did just that. Babbage, also\nknown as the father of the modern computer, identified a pattern in the cipher that proved to be a",
+    "problem_description": "The Vigenère cipher depends upon a keyword to perform its encryption. Each letter in this keyword\nrepresents the start of a cipher alphabet, identical to the real English alphabet, except that it starts\nwith that letter instead of with A; A then follows Z\nkeyword. That defines the following alphabets:\n\n Original a b c d e f g h i j k l m n o p q r s t u v w x y z\n C C D E F G H I J K L M N O P Q R S T U V W X Y Z A B\n O O P Q R S T U V W X Y Z A B C D E F G H I J K L M N\n D D E F G H I J K L M N O P Q R S T U V W X Y Z A B C\n E E F G H I J K L M N O P Q R S T U V W X Y Z A B C D\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nEach letter in the plaintext message is then associated with one of the cipher alphabets in turn;\ncontinuing our\n\n nd so on. Each letter in the plaintext\nwould then be replaced with the same-numbered letter in its cipher alphabet. For example, using the\n\nC alphabet). This allows each letter in the plaintext message to be encoded in several different ways,\nfouling up attempts at frequency analysis.\n\nBabbage discovered, however, that if a group of letters appears more than once at certain intervals - a\nmultiple of the length of the keyword -\n\nthe plaintext message; the second line shows which cipher alphabet will be used to encode each\nletter, and the third line shows the encrypted message.\n the cow and the donkey and the horse slept in the barn\n COD ECO DEC ODE CODECO DEC ODE CODEC ODECO DE COD ECOD\n VVH GQK DRF HKI FCQOGM DRF HKI JCUWG GOIRH LR VVH FCFQ\n\nAs we can\n They were spaced just far enough apart that the keyword lined\nup the same way each time. By identifying the distance between the start points of these repeated\n\nindication as to the length of the keyword. This analysis reveals:\n\n • The VVH segments start 36 characters apart, which implies a keyword length of 1, 2, 3, 4, 6, 9,\n 12, 18, or 36 letters.\n • The DRFHKI segments start 12 characters apart, which implies a keyword length of 1, 2, 3, 4, 6,\n or 12 letters.\n\nOur common factors between these gaps are then 1, 2, 3, 4, and 6; we can discount 1 and 2 as possible\nkeyword lengths, as those are so short as to make the cipher useless. So, the keyword must be 3, 4, or\n6 characters long. If the message were longer, we could identify further repeated sections and\nconfirm the keyword length at four characters.\n\npossible for small groups of letters to be encrypted the same way, even if they were originally different\nin the plaintext. Pairs of letters are too vulnerable to these false positives to be useful. Even larger\n\ngroups of repeated letters, each of at least three letters or more. Identify the lengths of the smallest\ngaps between each set of groups, and find the factors of those lengths. The most common factor\nshould be the length of the keyword used to encrypt the message.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line,\ncontaining a message encrypted using the Vigenère cipher, written in uppercase letters. The keyword\nused to encrypt the message will be a minimum of 4 characters long.\n\nPlease note that the sample test cases are too long to be printed on a single line in this document; the\nactual sample input file, which you can download from the contest website, displays the messages on\na single line, as intended.\n2\nVVHAJSHPQTWMOSWYTBVEPRDKGGFSOSDRFDDWUZHEXWQKOSPSTWHWVVDXDSFSOSOIISQHNSJIPRIEFSVXQ\nABXJOQHGJHROMWLKGOSPUISTURXVSQAJSQXJSDKGHKEVUDZGWWFKFWLECPIUOJEKBLRQBHEISFENZHHVV\nHXJWUHCUHFAGRQGOQEISBIVHRGQAHEPOJINCQKROVXCKLRFFRWGWQXJSPSWBWEKBVSHALWVHKIYWQHYOV\nRQHWLGPHKKBQMPUWLGFHETSQIKHKITPHKKBQMPUVRQFHRFWQKUHRXJSWYTBLRICIXJSZLGSOSHHLQGPXX\nKHZEUOEIIWQRKBJFQFQFGZRAVVHIXSUGNCXHEOSTGRSICYVXJOWKCJHXJSPSWBWEKBVXJSLVPOPIVVHAK\nBGFNSZICGWSWHDGTCVWVVHWCBGLKZOWQBFIVVHWJCUIQTDKTSDXQQHEPPHJQFHXJSEVGONMPURJVVHAQF\nOHFCZRKHIPCWOIFWQXQHKIVKRVKJHVUWQXQHKIVOQKNSGJQFHWVQDPNSGXJSZIUHZSQRDRFPHEVOWXYCP\nIPKDPMWQKYWWLCQDVVOQHJCUWGRRAPHKITCFOUHUIYBWVCQNGCZOIFHKISIDVTMUSCRISTOOPVVDXUDUM\nPUVLQIOHJOYIECPICURSFARRVVVMPQHXJSZMPRFETFLIFOQMEMFLKZOEUWIMVKRYNRUEVVHVDSDVUBRAV\nVHIASRJVVHAQFOHDMUSDSUXLCUHCBSETHRRGCIXJSZLGSOSHHLQGGHVKSV\nJBIOAUYPGYJCQWMKLRKTDXEYXIWSEXQHHHTIMPWTLCRYFUGSJBUMXZTJVIUHCYPWZUHHDXWYRVYQXIKME\nGCLAQHHWOUHQQMXCWDHDAJGKWIXLXDQLWGJBISZUNLSMWUZWBJVMJMXWSEXIUKSBDCRGGUUKWVQFPWWJB\nILAYLHSZUVCKHCYEFTWYCWMJIGGFUURSZUFSFZFUWLTMCRVKEMIAGJBIEHKHXSBDMSXFYMXLAUQMFWMUW\nFHJNLWUUAMFGYHKLAULISKUHIAMXYVTXWCRFBDAWFHHYRVBDAWLHJBILNHHMFZEZXZXMBIWEEZXAFUVYL\nBJQEKTRYKAGDCRYUELRTXBIALAUYZWKSFSMWSUTHXTJISDINLSMWUZWMXYQGNDNEAGINLWBHHEEXJBIOB\nDXFDXMYEKMEOXSVHIWKMXYWSGTBMDEIIRUXJBIKAELIGYQAVWTJIGWTDVIXHHYXZXRLISDYHKGYJBIOHH\nFHVHMHMLYBUMDXTCRLHJBILPELMNXHMMFMENLWMQHKDXTZSJXINGSEBYHLAUQIKMMISVTDXFWTJUXLPEG\nIFPQFOAGWQMLAQWEJMQHHZHHMIVHMHXZXHIGCLJLIOGJLEUDSUPDXTNLWJKUVJRHIEVYELEDEJBELLFLM\nFZIBSMETBENXSIQWTWISVFEHXZLYHGWMXYAAGTWEJKYYHSGYWCUAYFPSLYZMLPEOPVKQNLWKRYEJLDIAL\nAUYCWHVNLWPELPVUOLSTXHNNGKTURHTHNSFXEZXZXMBIWEEZXAFUMIJBUM",
+    "sample_output": "For each test case, your program must print a single line containing an integer, representing the\nlength of the unknown encryption keyword.\n4\n5\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 2,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

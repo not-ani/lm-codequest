@@ -1,0 +1,92 @@
+{
+  "problemId": 51,
+  "year": 2019,
+  "slug": "free-up-disk-space",
+  "title": "Free Up Disk Space",
+  "difficultyLevel": "4",
+  "points": 250,
+  "tags": [
+    "data-management",
+    "dates-times",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 587,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "data-management-and-aggregation",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 27,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Leap-year or calendar boundaries",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "accounts for at least 25% of your hard drive's capacity.",
+    "files. Continue listing files until the total size of the listed files is equal to or greater than 25% of C."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L4 hard, score 11/15; legacy 4/4, 250 points) with tags [data-management, dates-times, sorting] and secondary signals in [Sorting And Ordering, Data Management And Aggregation, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 27 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Leap-year or calendar boundaries; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 110: Free Up Disk Space",
+    "problem_background": "The amount of disk space on your computer is getting low. We need an algorithm to archive the oldest\nfiles [because they probably aren't being used any more) and the biggest files [because they take up\nthe most space].\nRemember that a kilobyte (KB) is 1,000 bytes (B]. A megabyte (MB) is 1,000 KB. A gigabyte (GB) is 1,000\nMB.",
+    "problem_description": "Your program will be given a list of files on your computer and some information about them. Each file\nshould be assigned a score based on its age and size. Using April 27\", 2019 as \"today,\" determine the\nage of the file in days. A file created in the morning [from 12:00 AM through 11:59 AM] should be\ncounted as 2 day older than one created the same day in the afternoon (12:00 PM through 11:59 PM);\nthus, a file last modified yesterday at 1:00 PM is 0.5 days old; one modified yesterday morning Is 1.0\ndays old. Multiply the file's age in days by its size in MB to determine the file's score. Remember to\naccount for leap years in your calculations.\nFor example, a 1500 KB file was last modified on April 27, 2018, at 10:00 PM. The file is 364.5 days old\n(365 days, minus 0.5 days for an afternoon time}. Multiplying this value by the file's size in MB - 1500\nKB = 1.5 MB - results in a score of 546.75.\nYour program must list the highest-scoring files and their scores until the total size of the listed files\naccounts for at least 25% of your hard drive's capacity.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\ne Aline containing a positive integer, F, indicating the number of files on your computer, a space,\n\nand a positive decimal, C, indicating the size of your hard drive in GB.\ne F lines listing the following information. Each data point is separated by spaces.\no The date the file was last modified, in DD/MM/YYYY format. All dates will be no later than\nApril 26, 2019.\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\no The time the file was last modified, in HH:MM format\no \"AM\" or \"PM\", indicating if the timestamp was in the morning or afternoon\no A positive integer representing the size of the file in KB\no The name of the file. File names may include uppercase and lowercase letters,\nnumbers, and periods (J.\n1\n10 1.0\n25/04/2019 10:30 AM 125000 file1.txt\n@2/03/2019 @2:15 PM 62500 file2.exe\nQ1/01/2019 @5:34 PM 62500 file3.mov\n31/12/2018 11:36 AM 31250 file4.gif\n14/02/2019 10:42 PM 31250 file5.doc\n23/08/2018 12:00 PM 31250 file6.sh\n29/02/2016 09:20 AM 31250 file7.mp3\n@5/12/2018 01:30 PM 15625 files\n26/04/2019 01:30 PM 15625 file9.png\nQ1/01/2008@ 04:15 PM 1000 file10. jpg",
+    "sample_output": "For each test case, your program must output the information listed below for the highest-scoring\nfiles. Continue listing files until the total size of the listed files is equal to or greater than 25% of C.\ne The name of the file\ne Aspace\ne The score calculated for that file, rounded to three decimal places. Include any trailing zeroes.\nfile7.mp3 36031.250\nfile6.sh 7703.125\nfile3.mov 7218.750\nfile10.jpg 7055.500\nfile4.gif 3656.250\nfile2.exe 3468.750\nfile5.doc 2234.375\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 111,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

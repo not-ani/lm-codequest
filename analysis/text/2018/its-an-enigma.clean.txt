@@ -1,0 +1,101 @@
+=== PAGE 1 ===
+Problem 88: It's an Enigma!
+Problem Background
+During World War II, the Germans used the Enigma cipher to encrypt most of their military
+communications. Thought to be unbreakable, the cipher made use of typewriter-like machines that
+included a complicated system of rotors to scramble the text of a message. Which rotors were used,
+in which order, and in what positions they were originally set determined the key used to encrypt and
+decrypt an Enigma message. This complicated system led to trillions of possible keys and foiled
+traditional methods of breaking the cipher.
+Problem Description
+To use an Enigma machine, an officer would press a button on a keyboard. This would send an
+electrical signal through the machine and into the rotors. Each rotor would have an input and output
+connection for each letter of the alphabet, but the signals would be scrambled; a signal going into the
+"A" position may come out at the "E" position instead. Each rotor was wired differently and numbered
+so they could be easily identified. Once the signal made it through all three rotors, it would go through
+a reflector which would scramble the letters again and send the signal back through the rotors one
+more time. The signal would then finally turn on a light showing which letter it had turned into. The
+officer would write down this letter, then continue to the next letter.
+To ensure the cipher's security, the rotors would rotate while the message was entered. After each
+letter was pressed, the rightmost rotor would rotate one position. When that rotor returned to Its
+original position (after 26 letters], the middle rotor would rotate one position. Once the right rotor
+completed another full rotation, the middle rotor would rotate one more position. Once the middle
+rotor had completed a full rotation in this manner, the left rotor would rotate one position.
+The diagrams below show what happens when trying to encrypt the message "ABC" using a six-letter
+Enigma machine. The first letter, A, becomes B after leaving the left rotor, an A after leaving the
+middle rotor, and then aC after leaving the right rotor. It enters the reflector, becoming an A again,
+then goes back through the rotors in reverse order. It then becomes an F, then an E, then an F again
+as it leaves the left rotor. The light for F turns on, indicating that the original letter A should be
+encoded as an F.
+
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+Rotor] [Rotor] [Rotor
+«| MI LY "oan
+eter) YL
+The right-most rotor then shifts down one position. This causes B to be encoded as E.
+A
+one N MM Ny a
+~| AZ Om a
+re] }4N
+|
+The right rotor shifts once more, and the third letter, C, gets encoded as B. The final message is
+"FEB."
+Rotor
+A
+Onur N Me KP OE
+| by PW aXER
+r| KAUN 2D
+You have been tasked with creating a digital version of the Enigma cipher. Rather than encoding
+letters of the alphabet, it will encode the digits 0 through 9. Four rotors and a reflector are pictured
+below. However, only three of these rotors (and the reflector] will be used in each problem. The
+inputs provided will indicate which rotors are to be used in which positions. The layout of the rotors
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+
+and reflector is shown below. You have three of each rotor, so rotors can be used more than once to
+form a sequence of three rotors. The reflector is always in the fourth position.
+
+0 7, » — ——_] » 0 ey, ;
+
+4 4 LS 4 LA 4 VL) 4
+
+oY O
+
+INR a ANE
+
+6 6 y 6 v '\) 6 OK 6
+Each rotor above is shown in starting position 0; however, each key will require that the rotors start in
+a different position. Arotor in starting position 1 should begin rotated down one position as shown in
+the examples above; a rotor at starting position 2 should begin rotated down two positions, and so on.
+The reflector does not rotate and will remain in the position as pictured above.
+
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 4 ===
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Aline containing a rotor number (1-4}, a space, and that rotor's starting position (0-9),
+representing the left rotor
+e Aline containing a rotor number [1-4], a space, and that rotor's starting position (0-9),
+representing the middle rotor
+e Aline containing a rotor number (1-4}, a space, and that rotor's starting position (0-9),
+representing the right rotor
+e Aline containing a number to be encrypted.
+2
+10
+20
+3 0
+1234567890
+44
+31
+17
+48941075174104174917197107941230
+Sample Output
+Your program should print out the encrypted numbers. Leading zeros must be included.
+4805344463
+15065744930355566850000660603093
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

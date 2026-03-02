@@ -1,0 +1,88 @@
+{
+  "problemId": 99,
+  "year": 2018,
+  "slug": "piecewise-encrypter",
+  "title": "Piecewise Encrypter",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "cryptography",
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.33,
+  "tokenCount": 366,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "number-theory",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 6,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "x-5 if x<-2",
+    "text. You will be given a set of alphabetic letters to x ss if me SK<6",
+    "less than the value itself. Multiply it by 2.",
+    "rule is greater than 26, divide the number by 26 and use the remainder to determine which letter it"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 4/15; legacy 3/4, 65 points) with tags [cryptography, logic] and secondary signals in [Simulation And State, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 6 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Number Theory, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 84: Piecewise Encrypter",
+    "problem_background": "In math, a piecewise function is defined by multiple sub- r\nfunctions, with each sub function applying to different\ninput values. Your task today is to create a piecewise\nencrypter!",
+    "problem_description": "x-5 if x<-2\nYou were asked to create a program to encrypt a piece of fl )=4 3 it 19 =\ntext. You will be given a set of alphabetic letters to x ss if me SK<6\nencode. Each alphabetic letter will be encoded by first a6 if X26\nbeing translated into a number as follow:\nA=1, B=2, C=3,..., X=24, Y=25, Z=26\nOnce each letter has been converted into a number, it must be modified according to the rules in the\ntable below.\ntter fall .\nHT the le erie' Use this encoding rule:\nwithin this range:\nAdd 6 to its numerical value.\nSquare its numerical value.\nK-0 Divide its numerical value by 3. Multiply the integer\nremainder by 5 and add 1.\nMultiply the sum of the digits of its numerical value by\nP-T 8.\nU-2 Find the largest integer factor of its numerical value\nless than the value itself. Multiply it by 2.\nOnce you get the result of applying the numeric encoding rule, convert the numerical value back to an\nalphabetic letter to use in your output. For example, 7 would be converted into G. If the result of the\nrule is greater than 26, divide the number by 26 and use the remainder to determine which letter it\ncorresponds to. For example, 27 will be encoded as A and 28 will be encoded as B. If the result of\nencoding calculation is 0, the original character will be used.\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line of text to encode!\n2\nHELLO\nWORLD",
+    "sample_output": "For each test case, your program should output one line containing the encrypted text.\nLKAAA\nBATAJ\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 41,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

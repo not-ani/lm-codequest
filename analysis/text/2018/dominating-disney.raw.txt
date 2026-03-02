@@ -1,0 +1,43 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 87: Dominating Disney
+Difficulty: Hard
+Originally Published: Code Quest 2018
+Problem Background
+Your family is going to Disney World in Orlando, FL during the busiest time of the year, so it’s up to you
+to plan the most efficient way to hit the most popular rides: Pirates of the Caribbean, Seven Dwarfs
+Mine Train, Space Mountain, and Splash Mountain. Your challenge is to find the quickest way to
+navigate through crowds, parked strollers, and character Meet-and-Greets.
+Problem Description
+The map below shows the locations of all four rides and the paths that lead to them. You will be given
+the amount of time it takes to walk each path. If there is ever a tie between two or more paths, choose
+the path that starts with the smallest Path #. For example, if Path #1 > Path #2 > Path #4 > Path #6
+takes the same amount of time as Path #7 > Path #6 > Path #4 > Path #2, you should choose the first
+option. Sometimes it may be fastest to revisit a ride to which you've already been!
+4
+Path #2
+Path #6
+4 mS
+wmoUenyTals
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line with seven positive integers separated by spaces, corresponding to the time it will
+take to walk each of the seven paths in the map above. The path times will be in order, starting
+with Path #1’s time and ending with Path #7’s. All path times will be greater than 0.
+3
+5 107624 12
+15 8 20 7 205 10
+481066 8 10
+Sample Output
+For each test case, your program should output one line containing the fastest path to ride all four
+attractions. If the fastest path is through Path #1 > Path #2 > Path #3 > Path #5 > Path #6, then you
+willprint:1 2 3 5 6.
+1246
+7642
+1246
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

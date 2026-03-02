@@ -1,0 +1,81 @@
+{
+  "problemId": 3,
+  "year": 2018,
+  "slug": "aeiou",
+  "title": "AEIOU",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 74.5,
+  "tokenCount": 171,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 1/15; legacy 2/4, 5 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n@\nProblem 67: AEIOU ae",
+    "problem_background": "The English alphabet contains five vowels - A, E, |,0, and U. The other 21 letters of the alphabet are\ncalled consonants. Vowels are like the glue to the English language - without them, our words would\nbe unpronounceable! As a result, they are together the most common letters in the English language.",
+    "problem_description": "Today, we need you to count how many vowels appear in a series of sentences.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line with a series of lowercase words separated by spaces.\n3\ncode quest is fun\ngood luck programming today\nqueueing has five vowels in a row",
+    "sample_output": "For each test case, your program should print out the number of vowels contained in the input.\n6\n8\n13\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

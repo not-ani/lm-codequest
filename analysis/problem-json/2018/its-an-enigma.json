@@ -1,0 +1,80 @@
+{
+  "problemId": 69,
+  "year": 2018,
+  "slug": "its-an-enigma",
+  "title": "It's an Enigma!",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 857,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 5/15; legacy 4/4, 110 points) with tags [cryptography] and secondary signals in [Simulation And State, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 88: It's an Enigma!",
+    "problem_background": "During World War II, the Germans used the Enigma cipher to encrypt most of their military\ncommunications. Thought to be unbreakable, the cipher made use of typewriter-like machines that\nincluded a complicated system of rotors to scramble the text of a message. Which rotors were used,\nin which order, and in what positions they were originally set determined the key used to encrypt and\ndecrypt an Enigma message. This complicated system led to trillions of possible keys and foiled\ntraditional methods of breaking the cipher.",
+    "problem_description": "To use an Enigma machine, an officer would press a button on a keyboard. This would send an\nelectrical signal through the machine and into the rotors. Each rotor would have an input and output\nconnection for each letter of the alphabet, but the signals would be scrambled; a signal going into the\n\"A\" position may come out at the \"E\" position instead. Each rotor was wired differently and numbered\nso they could be easily identified. Once the signal made it through all three rotors, it would go through\na reflector which would scramble the letters again and send the signal back through the rotors one\nmore time. The signal would then finally turn on a light showing which letter it had turned into. The\nofficer would write down this letter, then continue to the next letter.\nTo ensure the cipher's security, the rotors would rotate while the message was entered. After each\nletter was pressed, the rightmost rotor would rotate one position. When that rotor returned to Its\noriginal position (after 26 letters], the middle rotor would rotate one position. Once the right rotor\ncompleted another full rotation, the middle rotor would rotate one more position. Once the middle\nrotor had completed a full rotation in this manner, the left rotor would rotate one position.\nThe diagrams below show what happens when trying to encrypt the message \"ABC\" using a six-letter\nEnigma machine. The first letter, A, becomes B after leaving the left rotor, an A after leaving the\nmiddle rotor, and then aC after leaving the right rotor. It enters the reflector, becoming an A again,\nthen goes back through the rotors in reverse order. It then becomes an F, then an E, then an F again\nas it leaves the left rotor. The light for F turns on, indicating that the original letter A should be\nencoded as an F.\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nRotor] [Rotor] [Rotor\n«| MI LY \"oan\neter) YL\nThe right-most rotor then shifts down one position. This causes B to be encoded as E.\nA\none N MM Ny a\n~| AZ Om a\nre] }4N\n|\nThe right rotor shifts once more, and the third letter, C, gets encoded as B. The final message is\n\"FEB.\"\nRotor\nA\nOnur N Me KP OE\n| by PW aXER\nr| KAUN 2D\nYou have been tasked with creating a digital version of the Enigma cipher. Rather than encoding\nletters of the alphabet, it will encode the digits 0 through 9. Four rotors and a reflector are pictured\nbelow. However, only three of these rotors (and the reflector] will be used in each problem. The\ninputs provided will indicate which rotors are to be used in which positions. The layout of the rotors\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n\nand reflector is shown below. You have three of each rotor, so rotors can be used more than once to\nform a sequence of three rotors. The reflector is always in the fourth position.\n\n0 7, » — ——_] » 0 ey, ;\n\n4 4 LS 4 LA 4 VL) 4\n\noY O\n\nINR a ANE\n\n6 6 y 6 v '\\) 6 OK 6\nEach rotor above is shown in starting position 0; however, each key will require that the rotors start in\na different position. Arotor in starting position 1 should begin rotated down one position as shown in\nthe examples above; a rotor at starting position 2 should begin rotated down two positions, and so on.\nThe reflector does not rotate and will remain in the position as pictured above.\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing a rotor number (1-4}, a space, and that rotor's starting position (0-9),\nrepresenting the left rotor\ne Aline containing a rotor number [1-4], a space, and that rotor's starting position (0-9),\nrepresenting the middle rotor\ne Aline containing a rotor number (1-4}, a space, and that rotor's starting position (0-9),\nrepresenting the right rotor\ne Aline containing a number to be encrypted.\n2\n10\n20\n3 0\n1234567890\n44\n31\n17\n48941075174104174917197107941230",
+    "sample_output": "Your program should print out the encrypted numbers. Leading zeros must be included.\n4805344463\n15065744930355566850000660603093\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

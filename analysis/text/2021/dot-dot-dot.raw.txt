@@ -1,0 +1,44 @@
+                                                           - www.lmcodequestacademy.com
+
+Problem 137: Dot Dot Dot
+Difficulty: Easy
+
+Author: Shelly Adamie, Fort Worth, Texas, United States
+
+Originally Published: Code Quest 2021
+
+Problem Background
+                                                                                      replaced with a
+series of dots and dashes. You and your friends were planning to use a clicker device to send secret
+messages to each other, but you realized that the devices only do one sort of click. You can make dots,
+but no dashes. Fortunately, you have a backup plan.
+
+Problem Description
+Your new code replaces each letter with a series of dots, equal to its position in the alphabet. For
+example, A gets replaced with one dot, B gets replaced with two, and so on, all the way to Z with 26
+dots. Your thumbs are likely to get exhausted pressing the button on the clicker that many times,
+
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a line with a single
+word written in lowercase letters.
+4
+code
+quest
+dot
+problem
+
+Sample Output
+For each test case, your program must print the total number of dots (clicks) required to
+communicate the given word.
+27
+82
+39
+81
+
+
+
+
+                      © 2021 Lockheed Martin Corporation. All Rights Reserved.
+

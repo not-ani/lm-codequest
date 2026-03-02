@@ -1,0 +1,94 @@
+{
+  "problemId": 378,
+  "year": 2025,
+  "slug": "workflow-tracking",
+  "title": "Workflow Tracking",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "logic",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 703,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "state-machine-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 23,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 39,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "need to create a program that implements > Reject s-save(_[FnalRevew) 4",
+    "e If the command was not the first issued for the request, a 'greater-than' sign [>]",
+    "1 New>Draft>Preliminary Review>Waiting Preliminary>Preliminary Review>Final",
+    "Review>Rejected>Customer Notified",
+    "2 New>Invalid Command>Draft>Preliminary Review>Final Review>Approved>Customer",
+    "3 Invalid Command>New>Draft>Preliminary Review>Rejected>Customer Notified>Invalid",
+    "4 New>Draft>Preliminary Review>Final Review>Waiting Final>Final",
+    "Review>Approved>Customer Notified"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L4 hard, score 10/15; legacy 3/4, 75 points) with tags [data-management, lockheed-martin, logic, resource-packet] and secondary signals in [Data Management And Aggregation, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement State Machine Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~39 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 263: Workflow Tracking",
+    "problem_background": "Managing software is a difficult process; in large projects, it can be difficult to add new features or\nupdate existing ones without introducing new bugs or otherwise breaking other features. Simply\nadding new features without considering the impacts can lead to significantly higher costs and delivery\ntimes. Lockheed Martin often uses a process managed by a \"Change Review Board\" to ensure\nrequests for new features are fully understood and evaluated.\nYou've been appointed as the lead for your project's Change Review Board, and would like to\nstreamline things by creating an automated process to handle requests from the customer.",
+    "problem_description": "Your project's Change Review Board\n. C - Create\ngenerally follows the process shown in the\nworkflow diagram at right. [ New |\nA change request goes through a series of S~ Save\nstates (from top to bottom] as it's reviewed S - Save ( (orate)\nby the Change Review Board. Each of the B- Submit R - Request Info\nboxes in the diagram shows a state that a\nrequest could be in at any given time; each S - Save ¢ Info Received\narrow shows how the request can move\n, A - Approve\nfrom one state to another, and why. You'll\n. . R - Request Info\nneed to create a program that implements > Reject s-save(_[FnalRevew) 4\nIs workflow and can validate if a request is x - Reject NU\nbeing processed correctly. I - Info Received\nA - Approve\nFor example, ifa request is in the Final ;\nReview\" state, a reviewer could \"Approve\" or\n\"Reject\" it; they cannot \"Submit\" the N - Notify Customer N - Notify Customer\nrequest, as there's no arrow coming from\n\"Final Review\" with that label.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\nThe rest of your team is working on creating an interface for this tracking tool; they'll develop a menu\nthat provides controls for each of the actions {arrows} in the diagram above. These will be identified in\nthe software using single-character codes, as follows:\n\ne C-Create\n\ne S-Save\n\ne B- Submit\n\ne R- Request Info\n\ne |-Info Received\n\ne X- Reject\n\ne A- Approve\n\ne N - Notify Customer\nYour task is to work on creating a program that can validate that these actions are being executed\ncorrectly. You'll be given a string showing a list of command codes. You must output what state the\nrequest Is in following each command. If a given command ts invalid for the request's current state,\ndon't change the request's state, but instead output \"Invalid Command\".",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following\ninformation, separated by spaces:\n\ne A positive integer, representing the request's tracking ID\n\ne Two or more uppercase letters, from the list provided above, representing commands that were\n\nattempted in relation to this request, in the order they were attempted.\n\n4\n1CSBRIAXN\n2CBSBAAN\n3SCSBXNA\n4cSBARIAN",
+    "sample_output": "For each test case, your program must print a single line containing:\n\ne The tracking ID for the request\n\ne Aspace\n\ne For each command issued for the request:\n\ne If the command was not the first issued for the request, a 'greater-than' sign [>]\n\ne The name of the state resulting from execution of the command [as provided in the\ndiagram above], or \"Invalid Command\" if the given command is not valid for the current\nstate of the request\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nNote that due to the length of each line of output, the lines in the sample provided below are breaking\nacross multiple lines within this document. Please download the sample output file from the contest\nwebsite for a more accurate depiction of the output. Each test case's output consists of a single line,\nstarting with an integer.\n1 New>Draft>Preliminary Review>Waiting Preliminary>Preliminary Review>Final\nReview>Rejected>Customer Notified\n2 New>Invalid Command>Draft>Preliminary Review>Final Review>Approved>Customer\nNotified\n3 Invalid Command>New>Draft>Preliminary Review>Rejected>Customer Notified>Invalid\nCommand\n4 New>Draft>Preliminary Review>Final Review>Waiting Final>Final\nReview>Approved>Customer Notified\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

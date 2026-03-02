@@ -1,0 +1,53 @@
+           From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+
+Problem 163: Leak Loss
+Difficulty: Easy
+
+Author: Tai Do, Sunnyvale, California, United States
+
+Originally Published: Code Quest 2022
+
+Problem Background
+Your family has an above-
+and get damaged. Summer is approaching, and your parents have asked you to use the garden hose to
+fill it back up again. The pool is filling a lot more slowly than usual, but eventually you get it filled up.
+When you go to pull the hose back out of the pool, you notice that the drain valve is still open, and
+
+
+Problem Description
+
+did get filled eventually, you know that the amount of water going into the pool was greater than the
+amount leaking out of it. As a result, you can use this formula to determine the amount lost:
+                          𝑉𝑜𝑙𝑢𝑚𝑒 𝑜𝑓 𝑃𝑜𝑜𝑙
+                                                 ∗ 𝑅𝑎𝑡𝑒 𝑜𝑓 𝐿𝑒𝑎𝑘 = 𝑉𝑜𝑙𝑢𝑚𝑒 𝑜𝑓 𝑊𝑎𝑠𝑡𝑒
+                   (𝑅𝑎𝑡𝑒 𝑜𝑓 𝐹𝑖𝑙𝑙 − 𝑅𝑎𝑡𝑒 𝑜𝑓 𝐿𝑒𝑎𝑘)
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing three positive decimal numbers, separated by spaces:
+
+   •   The volume of the pool, in liters
+   •   The rate at which water was entering the pool, in liters per minute
+   •   The rate at which water was leaving the pool, in liters per minute
+2
+700 10 3
+2000 100 20
+
+Sample Output
+For each test case, your program must print the amount of water that leaked out of the pool while it
+was being filled, rounded to the nearest liter.
+
+
+
+
+                                                         © 2022 Lockheed Martin Corporation. All Rights Reserved.
+      From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+300
+500
+
+
+
+
+                                            © 2022 Lockheed Martin Corporation. All Rights Reserved.
+

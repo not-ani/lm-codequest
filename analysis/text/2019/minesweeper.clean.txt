@@ -1,0 +1,59 @@
+- www.lmcodequestacademy.com
+
+Problem 101: Minesweeper
+
+Problem Background
+Minesweeper is a type of single-player puzzle game in which the player
+ ☼ 2 1 1
+continuously selects different cells of a rectangular grid. Each cell of the grid is
+either occupied by a bomb or is a safe cell. If the player selects a cell occupied 1 3 ☼ 2
+shows the number of neighboring cells that contain bombs. Cells are
+ 0 2 ☼ 3
+neighbors if they are adjacent horizontally, vertically, or diagonally. 0 1 2 ☼
+Problem Description
+You will need to write a program that receives the size of a minesweeper grid and the locations of the
+mines within that grid, then uses that information to display the completed grid. The output should
+include the locations of all bombs, and numbers in the safe cells indicating the number of neighboring
+bombs.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ • A line containing three positive integers separated by spaces, representing:
+ o The number of rows within the minesweeper grid, R
+ o The number of columns within the minesweeper grid, C
+ o The number of bombs within the minesweeper grid, B
+ • B lines representing the location of each bomb within the grid. Each line contains two integers
+ separated by spaces, representing:
+ o
+ 0 (inclusive) to R (exclusive).
+ o The c
+ range from 0 (inclusive) to C (exclusive).
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+2
+2 2 2
+0 0
+1 1
+5 3 4
+1 2
+2 2
+4 0
+4 1
+
+Sample Output
+For each test case, your program must output the minesweeper grid described by the input. Write
+each row on a separate line, and one character per cell. Cells containing bombs should be
+represented by an asterisk character (*); safe cells should contain a number (0 through 8 inclusive)
+equal to the number of bombs in neighboring cells.
+*2
+2*
+011
+02*
+02*
+232
+**1
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

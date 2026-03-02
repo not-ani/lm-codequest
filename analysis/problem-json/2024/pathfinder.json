@@ -1,0 +1,89 @@
+{
+  "problemId": 349,
+  "year": 2024,
+  "slug": "pathfinder",
+  "title": "Pathfinder",
+  "difficultyLevel": "4",
+  "points": 130,
+  "tags": [
+    "lockheed-martin",
+    "mazes"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 87.34,
+  "tokenCount": 405,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "cryptography-and-encoding",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "graph-search",
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "very-high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 61,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "and there will always be at least one valid path). Paths may not backtrack or cross over each other (in"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L4 hard, score 10/15; legacy 4/4, 130 points) with tags [lockheed-martin, mazes] and secondary signals in [Simulation And State, Cryptography And Encoding, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Graph Search, Recursion Backtracking using Array List, Graph Adjacency List, Queue Or Stack, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~61 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 241: Pathfinder",
+    "problem_background": "Congratulations! You've been hired for an internship with Lockheed Martin Code Quest! Your team is\ngoing to be working on some autonomously driven robots. Your first task is to develop a program to\nhelp the robot identify how many unique paths can be taken through a maze.",
+    "problem_description": "Positions in the square maze will either be open (indicated by a value of 1) or blocked by an obstacle\n(marked with a 0). The robot can only move to positions that do not contain obstacles, and can only\nmove one step at a time in orthogonal directions (up, down, left, or right not diagonally).\n\nYour solution should find every unique path from the starting point to the destination cell that contains\nonly open cells (the starting point and destination are both guaranteed to be open cells themselves,\nand there will always be at least one valid path). Paths may not backtrack or cross over each other (in\nother words, you cannot enter a cell you'd already previously visited on the same path).\n\nIn each maze, the start position will be the top left corner - (0,0) and the destination will be the\nbottom right corner (N-1,N-1), where N is the size of the maze.\n\nFor example, consider the maze below. There are four unique paths through this maze, marked with\nthe blue cells.\n\n 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1\n 1 0 1 1 1 0 1 1 1 0 1 1 1 0 1 1\n 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, N, representing the size of the maze in each dimension\n • N lines, each containing N binary digits (0 or 1), representing the layout of the maze\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n1\n4\n1111\n1001\n1011\n1111",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the\nnumber of unique paths that can be taken through the given maze.\n4\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 3,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

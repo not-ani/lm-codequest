@@ -1,0 +1,100 @@
+{
+  "problemId": 312,
+  "year": 2023,
+  "slug": "data-forest",
+  "title": "Data Forest",
+  "difficultyLevel": "3",
+  "points": 45,
+  "tags": [
+    "data-management",
+    "recursion",
+    "sorting",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 609,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "recursion-and-backtracking",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "graph-search",
+    "recursion-backtracking",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack",
+    "recursion-stack",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "have up to two child nodes: a left child and a right child. The left child {and its descendants) must have",
+    "values less than the parent node's value; the right child (and its descendants} have values greater than",
+    "you find them. The tree on the left is much shorter; it will only take two comparisons at most to locate",
+    "Spaces should be printed at the beginning of each line and between each number, in multiples of",
+    "three, to ensure that each parent node is positioned directly between both of its children.",
+    "containing a list of unique integers with values between 0 and 999 inclusive, separated by spaces. The",
+    "number of integers in each line will equal 2% — 1 for an undisclosed integer value of N between 1 and"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L4 hard, score 10/15; legacy 3/4, 45 points) with tags [data-management, recursion, sorting, strings] and secondary signals in [Sorting And Ordering, Recursion And Backtracking, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Graph Search, Recursion Backtracking, Sorting Ordering using Array List, Graph Adjacency List, Queue Or Stack, Recursion Stack, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Stable tie handling in sorted output; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 213: Data Forest",
+    "problem_background": "Being able to find data quickly is an important task for any software application. Huge amounts of\nresearch have gone into developing different data structures, and the specific data structure used by\nan application depends on a wide range of factors. For simple data that can be easily sorted, a binary\nsearch tree allows that data to be retrieved quickly and efficiently.\nA binary search tree is simple to set up. Each node within the tree Is associated with a value, and can\nhave up to two child nodes: a left child and a right child. The left child {and its descendants) must have\nvalues less than the parent node's value; the right child (and its descendants} have values greater than\nthat of the parent. Searching for a value therefore requires comparing your desired value against the\nroot node of the tree, and moving down the appropriate branch until your target is found.",
+    "problem_description": "A binary tree must be built correctly for it to be as efficient as possible. For example, consider the two\nbinary search trees below, which both include the integers from 1 to 7 inclusive:\nThe tree on the right is poorly built; if searching for 6 or 7, you'll have to do four comparisons before\nyou find them. The tree on the left is much shorter; it will only take two comparisons at most to locate\nany within the tree. It's what we call \"balanced.\" A balanced binary tree optimizes retrieval time by\nensuring that no data is added to a new layer of the tree until the layer before it is filled. Most trees\nfollow a set of rules to ensure that they remain balanced, even as data is added or removed.\nYou'll need to read in a list of numbers and build a balanced binary search tree from those numbers.\nFor this problem, you'll be guaranteed to get enough data to completely fill the tree; that is, the\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nbottom-most layer of the tree will be completely filled, as shown in the balanced tree diagram above.\nOnce you've determined how the tree should be laid out, you'll need to print out a visual\nrepresentation of the tree similar to the above diagram. To ensure consistent indentation, each\nnumber within the tree should be printed using three characters, adding leading spaces as necessary.\nSpaces should be printed at the beginning of each line and between each number, in multiples of\nthree, to ensure that each parent node is positioned directly between both of its children.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a list of unique integers with values between 0 and 999 inclusive, separated by spaces. The\nnumber of integers in each line will equal 2% — 1 for an undisclosed integer value of N between 1 and\n9 inclusive.\n2\n1234567\n106 115 103 111 108 101 104 113 105 110 109 112 102 107 114",
+    "sample_output": "For each test case, your program must print the structure of the tree, laid out across N lines, indented\nand spaced as described above. Do not use tab characters to indent lines or separate numbers, and\ndo not print trailing spaces on any line.\n4\n2 6\n1 3 5 7\n108\n104 112\n102 106 110 114\n101 103 105 107 109 111 113 115\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 103,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 3,
+    "a": 3,
+    "s": 0,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

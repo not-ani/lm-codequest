@@ -1,0 +1,88 @@
+{
+  "problemId": 102,
+  "year": 2015,
+  "slug": "reflection",
+  "title": "Reflection",
+  "difficultyLevel": "3",
+  "points": 30,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 612,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 48,
+  "sampleOutputLines": 39,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "_>-. _ oS",
+    ">-.\\.-'_ UO -/",
+    ">-' \"=<",
+    "> >»",
+    "w <tl<e >"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 8/15; legacy 3/4, 30 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 48 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 19: Reflection MK | 4",
+    "problem_background": "Reflections — you deal with them on a daily basis when you look in the mirror or drive a car. In your\nmath classes, you may have dealt with functions that get reflected. Today, we will be dealing with\npictures that will be reflected (sort of).",
+    "problem_description": "You will be given a picture built out of ASCII characters, and you will be asked to build the reflection of\nthe picture you are given in one of three ways:\n\ne Around the x axis: for this type of reflection, you will flip the picture up and down. Be careful\nnot to add extra spaces at the ends of lines during this type of reflection.\n\ne Around the y axis: for this type of reflection, you will flip the picture left and right. Since the\nstarting picture will be left justified, your reflected picture should be right justified.\n\ne Around the line y=x: for this type of reflection, the x values and y values are switched. This type\nof reflection is how you find the inverse of a function in mathematics. For our purposes, the\norigin will be the top Left of the picture.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne A positive number N representing how tall the picture is.\n\ne Nines, containing the picture. The lines may vary in length, so you will need to take this into\naccount when preforming the reflection.\n\ne The last line of the test case will contain one of these three strings:\n\no X-if you should reflect the picture up and down.\n\no Y-ifyou should reflect the picture left and right.\n\no INVERSE - if you should switch the x and y values.\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n19\n1\\ _/!\\\n!! Ir \\\n!! Ir \\\n!! trot\n!! trot\n!! trot\n!! trot\n!! trot\n!! I! /\n!! I! /\n1/ \\!/\n—\\O BL\n! 1/\n/0000 0000 0000 0000 /!\n/00000000000000000000000/ /\n/00000000000000000000000/ /\n/C=__ /_/\nX\n6\n/___| | | /__ \\ I} | —\\ | | | |\n| | — Ill! tl ll. — IL tl) Ie —!l!—_l|\n| | J-\\/J 2 VU_ENI LT TILLEY ew tet) La LN LI I 7 I\nPll) tcl t 7 PIT Ir) LANL NIL PENN OT CI KML LI\n\\ NY NV LIN VAL LIVIN IE WAL VL_LILIVAL_C)\nY\n8\n_>-. _ oS\n>-.\\.-'_ UO -/\nyt NVI\" Ks\nS/S/\\/S \\J NY (DN\n\\ \\/ \\/ \\S!IL (D/\nJ N\\A OR\nele ee\n>-' \"=<\nINVERSE",
+    "sample_output": "Your program should print the appropriate picture after the specified reflection.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n/C=_\n/00000000000000000000000/ /\n/00000000000000000000000/ /\n/0000 0000 0000 0000 /!\nee !/\n_\\\n'/ \\!/\n!! _!! /\n!! Il /\n!! trot\n!! trot\n!! trot\n!! trot\n!! trot\n!! tr\\\n!! tr \\\n!\\ _/!\\\n| | || \\_ | tI \\_/ [| |\nPlo tI LT LI ed I LI I | |\nPIlo-//bIL/\\_L47 2 PIE ILE NLL TL LL LN PCL NL | |\nIN \\« [LC] OVA EE LEN EW IT LT TIE EZ Ie Le ILL I\nVN AIL ZANT IEW IATL ENA JAIL LN ZN\n> >»\n-- /\\ --\n\\VV/\\./\n-\"\\/.-\n_\\/\\/_\n_/\\IN\\_\n-/\\.-\n/\\/.\\\nw <tl<e >\ncK, re.\n— -C-L\n, DD\"\n\\/\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

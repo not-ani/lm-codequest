@@ -1,0 +1,88 @@
+{
+  "problemId": 195,
+  "year": 2021,
+  "slug": "playfair-cipher",
+  "title": "Playfair Cipher",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 903,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "dates-and-time",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding",
+    "frequency-counting",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Wrap-around behavior",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L4 hard, score 11/15; legacy 4/4, 110 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Dates And Time, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding, Frequency Counting, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Wrap-around behavior; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 156: Playfair Cipher",
+    "problem_background": "Substitution ciphers are methods of encrypting text that involve replacing each\n\nare inherently weak ciphers. Certain letters appear more frequently than others, allowing a\ncodebreaker to make educated guesses about what certain letters represent. By the mid-19th century,\nsuch methods were well known to government forces, and intercepted messages could be broken\nwith relative ease.\n\nIn 1854, English inventor Sir Charles Wheatstone created a cipher intended to solve this problem. His\ncipher - named the Playfair cipher, after its supporter, Lord Playfair - replaced letters in pairs rather\nthan each letter individually. Since the English language contains 26 letters, encrypting letters in pairs\nmeant there were potentially over 600 possible pairings, making frequency analysis impractical. The\nPlayfair cipher was also easy to use, and so it remained in use by military forces through World War II\nand the advent of the computer.",
+    "problem_description": "The Playfair cipher uses a word or short phrase as a keyword, which is used to build an encryption\ntable. The encryption table is a five-by-five square filled with the letters of the English alphabet (for the\n how to handle it later).\n\nletters from the keyword. In this case, the letter A appears twice, so its second occurrence is\n e letters into the five-by-five grid, starting in the top left\ncorner and moving from left to right, top to bottom:\n\n P L A Y F\n I R D E M\n O\n\nThe remaining letters of the alphabet (again, except J) are then filled into the grid in order. Any letter\nalready present in the table (in the keyword) is skipped.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n P L A Y F\n I R D E M\n O B C G H\n K N Q S T\n U V W X Z\n\nThis completes the encryption table, and it can now be used to encrypt (or decrypt) a message. To\n\n co de qu es tx\n\ncomplete the final pair. Each pair of letters is then encrypted according to the following rules:\n\n 1.\n encryption with the following rules.\n 2. If the letters appear in the same row of the encryption table, replace each letter with the one to\n its immediate right in the table (wrapping around to the left side as needed).\n 3. If the letters appear in the same column of the encryption table, replace each letter with the\n one immediately below it in the table (wrapping around to the top side as needed).\n 4. If the letters share neither a row nor column, replace each letter with the one on the same row\n as itself, but in the same column as its partner.\n\nrules would be followed as shown:\n\n Original Pair Rule Applied Encryption Table Result Pair\n P L A Y F\n 2 - Same row; I R D E M\n co replace each letter with O B C G H GB\n the one to its right K N Q S T\n U V W X Z\n P L A Y F\n 2 - Same row;\n I R D E M\n de replace each letter with EM\n O B C G H\n the one to its right\n K N Q S T\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n Original Pair Rule Applied Encryption Table Result Pair\n U V W X Z\n P L A Y F\n 4 - Different row/column;\n I R D E M\n replace each letter with\n qu O B C G H KW\n the one in its row and its\n K N Q S T\n U V W X Z\n P L A Y F\n 3 - Same column; I R D E M\n es replace each letter with O B C G H GX\n the one below it K N Q S T\n U V W X Z\n P L A Y F\n 4 - Different row/column;\n I R D E M\n replace each letter with\n tx O B C G H SZ\n the one in its row and its\n K N Q S T\n U V W X Z\n\n - this is part of what foils attempts at frequency analysis.\nDepending on how the letters get paired up, a single letter in the ciphertext could represent any letter\nin the plaintext.\n\nFor this problem, you must write a program that decrypts the Playfair cipher, given the encrypted\nmessage and the keyword used to encrypt it. Decryption works in a similar manner to encryption; just\nmake sure to move to the left or up when letters appear in the same row or column, respectively. Do\n\nthey appear.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines:\n\n • A line containing the following information, separated by spaces:\n o A positive integer, X, representing the number of lines in the ciphertext\n o The keyword used to encrypt a message using the Playfair cipher, which will contain only\n uppercase letters.\n • X lines containing the ciphertext to decrypt, consisting entirely of uppercase letters.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n2\n1 PLAYFAIRDEMO\nGBEMKWGXSZ\n2 LOCKHEEDMARTIN\nKRLTUZBIDIBK\nPLDIHGKH",
+    "sample_output": "For each test case, your program must print the plaintext obtained after decrypting the message, in\nlowercase letters.\ncodequestx\nhavefuntoday\ngoodluck\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 111,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 2,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

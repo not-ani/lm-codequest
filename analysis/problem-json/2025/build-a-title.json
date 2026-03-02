@@ -1,0 +1,86 @@
+{
+  "problemId": 386,
+  "year": 2025,
+  "slug": "build-a-title",
+  "title": "Build-A-Title",
+  "difficultyLevel": "4",
+  "points": 80,
+  "tags": [
+    "machine-learning",
+    "recursion",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 81.22,
+  "tokenCount": 292,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "recursion-and-backtracking",
+    "machine-learning-and-classification",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Use pruning/memoization where possible; naive recursion can blow up quickly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 9/15; legacy 4/4, 80 points) with tags [machine-learning, recursion, strings] and secondary signals in [Recursion And Backtracking, Machine Learning And Classification, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Recursion Backtracking using Array List, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Use pruning/memoization where possible; naive recursion can blow up quickly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 271: Build-A-Title",
+    "problem_background": "While on a long car ride with your friends, you decide to start playing the game Build-A-Title together.\nHowever, you need an impartial judge that can accurately determine the winning answer.",
+    "problem_description": "Given a list of titles, determine the longest string that can be constructed by joining titles together on\nthe common characters whenever the ending characters of one title equal the beginning characters of\nanother title. The titles may be provided in any order. For example, with this list of titles:\n\ne LALaw\n\ne Courtroom Capers\n\ne Law and Order\n\ne Order in the Court\n\ne Rick Steves Europe\nThe longest string would be:\n\ne LALaw and Order in the Courtroom Capers\nEach title may only be used once within each chain.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will contain:\n\ne Aline with a positive integer, N, representing the number of titles to be provided.\n\ne N lines, each containing a title with upper- and lower-case letters and spaces.\nDue to its length, the sample input is provided on the next page.\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n3\nHomestuck\nHome Alone\nAlone in the Dark\n2\nDriving Miss Daisy\nThe Daisy Chain",
+    "sample_output": "For each test case, your program must print the longest string that can be constructed by joining the\ntitles together. If two or more possible strings have the same length, print the one that comes first in\ndefault string ordering.\nHome Alone in the Dark\nDriving Miss Daisy\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 92,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

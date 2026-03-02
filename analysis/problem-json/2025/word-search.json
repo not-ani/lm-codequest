@@ -1,0 +1,93 @@
+{
+  "problemId": 387,
+  "year": 2025,
+  "slug": "word-search",
+  "title": "Word Search",
+  "difficultyLevel": "4",
+  "points": 130,
+  "tags": [
+    "mazes",
+    "sports",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 543,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "recursion-and-backtracking",
+    "sports-and-game-logic",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "graph-search",
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 20,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Duplicate entries or repeated values",
+    "Direction/state update order (turn vs move) correctness",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "between words, as is done here with the shared E, S, and T between QUEST and THESE.",
+    "e N lines, each containing a word in uppercase letters at least five letters long."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L4 hard, score 12/15; legacy 4/4, 130 points) with tags [mazes, sports, strings] and secondary signals in [Recursion And Backtracking, Sports And Game Logic, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 20 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search, Grid Simulation using Array List, Graph Adjacency List, Queue Or Stack, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Duplicate entries or repeated values; Direction/state update order (turn vs move) correctness; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 272: Word Search",
+    "problem_background": "Word search puzzles are a common form of puzzle, found in newspapers and restaurant kid's menus\nworldwide. Given a grid of seemingly random letters, you're expected to find a series of words hidden\nwithin the grid, written in any direction (forward, backward, up, down, or along any diagonal).\nComputers can solve such a puzzle easily, however; let's try making this a little more difficult.",
+    "problem_description": "In this version of a word search, words can change directions. As in a normal word search, each letter\nin a word will be adjacent to the one before it (in any of the eight surrounding positions], but that\ndirection may not be consistent. For example, in the grid below, you can find the words \"QUEST\" and\n\"THESE\" by following the indicated paths [the same grid is shown on both sides]:\nlf a word contains duplicate letters [for example, THESE contains two E's], each letter in the puzzle\nmay only be used once within that word. As shown above, the final E must be pulled from the top row;\nit's not legal to double back and use the E in the third row twice. However, letters may be shared\nbetween words, as is done here with the shared E, S, and T between QUEST and THESE.\nDesign a program which can Identify the path followed by each word given in such a puzzle by listing\nthe coordinates of each letter within the word. The first (top-most) row is row 0, and the first [Left-\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nmost] column is column 0, with numbers increasing as you move to the bottom or right of the grid,\nrespectively. Each test case is guaranteed to contain each target word only once; put another way, only\none valid path exists for each word.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing three positive integers, separated by spaces, representing:\no N, the number of words to locate within the puzzle grid\no W, the width of the puzzle grid\noH, the height of the puzzle grid\ne H lines, each containing W uppercase letters, representing the puzzle grid\ne N lines, each containing a word in uppercase letters at least five letters long.\n1\n545\nGCIE\nNQSZ\nDUET\nEOHP\nRADQ\nQUEST\nADORE\nTHESE\nDUETS\nTHUNDER",
+    "sample_output": "For each test case, your program must print N lines indicating the paths taken through the puzzle grid\nby each target word. For each word provided [and in the order provided], your program should print\nthe coordinates of each letter within the word, separated by spaces. Each coordinate should include\nthe integer row number of the letter, a comma, and the integer column number of the letter. Row and\ncolumn numbers range from 0 [the top- or left-most, respectively} to H-1 or W-1, respectively.\n1,1 2,1 2,2 1,2 2,3\n4,1 4,2 3,1 4,0 3,0\n2,3 3,2 2,2 1,2 0,3\n2,0 2,1 2,2 2,3 1,2\n2,3 3,2 2,1 1,0 2,0 3,0 4,0\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 123,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 2,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

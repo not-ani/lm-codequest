@@ -1,0 +1,86 @@
+{
+  "problemId": 253,
+  "year": 2022,
+  "slug": "calling-all-firefighters",
+  "title": "Calling All Firefighters",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.68,
+  "tokenCount": 639,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "simulation-and-state",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 32,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "mountains or other features that block a direct line of sight between a signal tower and a",
+    "the signal from the tower will be at least partially blocked, which will interfere with communications",
+    "• H lines, each containing up to W characters, representing a cross section of a topographical",
+    "• If at least one command post is in a viable location, print the list of the numbers representing"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 4/4, 100 points) with tags [lockheed-martin] and secondary signals in [Strings And Text Processing, Simulation And State, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 32 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 183: Calling All Firefighters",
+    "problem_background": "In a disaster situation, maintaining open lines of communication with everyone involved - both first\nresponders and regular civilians caught in the disaster - is important to limit casualties and the\namount of damage. Unfortunately, geographic features like mountains can make communication\ndifficult. Many modern means of communication rely on radio signals, which can be blocked by large\nmountains or other features that block a direct line of sight between a signal tower and a\ncommunication device.",
+    "problem_description": "Lockheed Martin is working with the Australian Defence Force to set up a means of quickly\nestablishing new communication relays in the event of another round of disastrous wildfires. The ADF\nplans to provide Lockheed Martin with a cross-section of a topographical map showing the layout of\nterrain in the impacted area. This map will include numbers showing the proposed locations of a\ncommunications tower (marked with a number 0) and several command posts (marked with numbers\n1 through 9). Your team has been asked to design an algorithm which can determine which of the\ncommand posts are viable, based on the location of the communications tower.\n\nThe map is extremely low resolution, and so each cell within the map represents a one square\nkilometer area. Each area is considered to be completely filled either with solid ground (#) or open air\n(a space or number). In order for a command post to be in a viable location, firefighters must be able\nto raise a communications antenna in the center of that location; this antenna must have a direct,\nunobstructed line of sight to the tower. The transmitters for both antenna and tower will be located in\nthe exact center of their respective areas (half a kilometer from the edges of the cell drawn on the\nmap). If a straight line drawn from those two points comes into contact with the ground at any point,\nthe signal from the tower will be at least partially blocked, which will interfere with communications",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing three positive integers, separated by spaces, as follows:\n o H, representing the height of the map in rows (minimum 4)\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n o W, representing the width of the map in characters (minimum 30)\n o C, representing the number of command posts that will be displayed on the map\n (minimum 2)\n • H lines, each containing up to W characters, representing a cross section of a topographical\n map. Each line may contain any of the following characters:\n o #, representing solid ground, which blocks radio signals.\n o A space, representing open air. Note that input lines will not contain trailing whitespace;\n if a line contains fewer than W characters, you may assume that any missing characters\n after the last visible character are intended to be spaces.\n o A number 0 (zero), representing the proposed location of a communication tower. There\n will be exactly one 0 in each test case.\n o Any number from 1 (one) to C inclusive, representing the proposed location of a\n command post. There will be exactly one of each relevant number in each test case.\n2\n6 45 4\n 4\n 0 ####\n #### #######\n ############# 2 ############\n 3 ################ ################ 1\n#############################################\n5 45 4\n 1 4####\n #### #######\n ############# 2 ############\n 3 ################ ################ 0\n#############################################",
+    "sample_output": "For each test case, your program must print a single line, as follows:\n\n • If at least one command post is in a viable location, print the list of the numbers representing\n those locations, in increasing order, separated by spaces.\n • .\n2 4\nNo viable locations\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

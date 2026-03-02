@@ -1,0 +1,62 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 86: Tic Tac Toe Checker of
+Difficulty: Medium fe)
+Originally Published: Code Quest 2018
+Problem Background
+You have been hired by CoolGames, Inc. to create a tic-tac-toe checker program that they can use to
+determine whether X wins, O wins, or If a tie has resulted.
+
+Problem Description
+Tic-tac-toe is a game for two players, X and O, who take turns marking the spaces ina3x3qgrid. The
+player who succeeds in placing three of their marks in a horizontal, vertical or diagonal row wins the
+game.
+The following example game is won by the first player, X:
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line of characters denoting the current state of a Tic-Tac-Toe game.
+The game state will represented as follows:
+<1 VALUE><2 VALUE><3 VALUE><4 VALUE><5 VALUE><6 VALUE><7 VALUE><8 VALUE><9 VALUE>
+1}; 2 3 Oo; - X
+4 6 - Oo 123456789
+O-X-OOXXX
+7) 8 9 X | X X
+Figure 1. Tic-Tac-Toe Figure 2. Tic-Tac-Toe Figure 3. Tic-Tac-Toe
+Mapping Game Encoding
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+In Figure 1, it shows how the values in the tic-tac-toe board are mapped. In Figure 2, it shows an
+example tic-tac-toe game being played where “-" means no one has played in the area. In Figure 3, it
+shows how the tic-tac-toe game Is encoded into a string of values based on the board mapping
+8
+O-X-OOXXX
+XOX -OX0-X
+X-0-X0--0O
+OXOXXOXOX
+--X-X-X00
+XXOX0-0- -
+XOXXOOOXX
+Sample Output
+For each test case, your program should output one line in the following format:
+
+e The original input line followed by a single space, an equal sign, and another single space
+e One of the following three phrases depending on the outcome of the game:
+
+o XWINS
+
+o OWINS
+
+o TIE
+O-X-OOXXX = X WINS
+XOX-OXO0O-X = X WINS
+X-0-X0--O = O WINS
+OXOXXOXOX = TIE
+--X-X-X0OO = X WINS
+XXOXO-O-- = O WINS
+XOXXOOOXX = TIE
+--------- = TIE
+
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

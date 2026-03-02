@@ -1,0 +1,85 @@
+{
+  "problemId": 38,
+  "year": 2017,
+  "slug": "donor-sort",
+  "title": "Donor Sort",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "data-management",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 81.72,
+  "tokenCount": 301,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 15,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L3 tricky, score 8/15; legacy 2/4, 5 points) with tags [data-management, sorting] and secondary signals in [Data Management And Aggregation, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 46: Donor Sort",
+    "problem_background": "A local charity has hired you to help organize their lists of donors. The organization has a list of\npeople who donated to the organization last year, and another list of this year's donors.",
+    "problem_description": "The group wants to send emails to three groups of people:\n\ne People who donated last year but didn't this year\n\ne People who donated both years\n\ne People who donated this year but didn't last year\nEach group will receive a different email, so they need to know which donors belong to each group.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne The first line of each test case will contain a comma separated list of the names of last year's\n\ndonors.\ne The second line of each test case will contain a comma separated list of the names of this\nyear's donors.\n\n2\nBob, Joe, Steve, Mary, Ann\nBob, Steve, Ann, Paula, Chris\nBill, Ted,Liz,Quinn\nQuinn, Liz, Ken, Bill",
+    "sample_output": "Each of your test cases should output three lines:\n\ne On the first line, output a comma separated list of donors who gave last year but not this year.\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne On the second line, output a comma separated list of donors who gave both last year and this\nyear.\n\ne On the third line, output a comma separated list of donors who gave this year but not last year.\nEach list of names should be sorted alphabetically.\nJoe,Mary\nAnn, Bob, Steve\nChris, Paula\nTed\nBill,Liz,Quinn\nKen\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

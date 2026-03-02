@@ -1,0 +1,79 @@
+{
+  "problemId": 101,
+  "year": 2018,
+  "slug": "quick-reading",
+  "title": "Quick Reading",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 77.22,
+  "tokenCount": 220,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 3/15; legacy 2/4, 25 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 71: Quick Reading ~S",
+    "problem_background": "People tend to read at fast paces. Studies show that well-versed readers are able to predict a word\nbased off of the first and last letter of the word, so even if a word was misspelled the word would be\nidentified correctly.",
+    "problem_description": "Write a program that that reads a word and judges if the word Is legible compared to the word it is\nsupposed to be. A word is considered to be legible if it contains all of the same letters found in the\ncorrectly spelled word, and starts and ends with the same letters.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line with two words separated by a single space: the first being the misspelled word\nand the second being the word spelled correctly.\n4\nlkcheoed lockheed\nmrtani martin\ngviraty gravity\nhlelo hello",
+    "sample_output": "For each misspelled word, your program should print the word It was meant to be if a reader would be\nable to distinguish it, otherwise it should print out the misspelled word.\nlockheed\nmrtani\ngravity\nhello\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

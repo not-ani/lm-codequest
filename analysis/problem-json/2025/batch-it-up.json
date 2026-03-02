@@ -1,0 +1,95 @@
+{
+  "problemId": 382,
+  "year": 2025,
+  "slug": "batch-it-up",
+  "title": "Batch It Up",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 723,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "cryptography-and-encoding",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 28,
+  "sampleOutputLines": 22,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Empty input or empty strings",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "<part name=\"Name\" number=\"PartNum\" serial=\"SerialNum\" />",
+    "<part number=\"PartNum\" name=\"Name\">SerialNum</part>",
+    "<part>",
+    "<name>Name</name>",
+    "<serial>SerialNum</serial>",
+    "<number>PartNum</number>",
+    "</part>",
+    "e Aline containing the opening parent <parts> tag, representing the start of an XML file"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 8/15; legacy 4/4, 75 points) with tags [data-management, lockheed-martin, resource-packet, strings] and secondary signals in [Strings And Text Processing, Cryptography And Encoding, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 28 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Empty input or empty strings; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 267: Batch It Up",
+    "problem_background": "At Lockheed Martin, many programs rely on being able to access data obtained from other systems.\nSome of these programs connect directly to the source databases, whereas others rely on manual\nexport/import processes. Ensuring that your program can effectively \"ingest\" this external data is a\nkey step towards developing a functional system. However, sometimes the amount of data you're\ntrying to import can be a bit excessive. When that happens, it's important to break it down into smaller\nbatches.",
+    "problem_description": "You're working with Lockheed Martin Aeronautics to develop a system to manage an Inventory\ntracking system for parts for fighter aircraft. Your team has been provided with a series of XML files\nthat contain information about the parts held at various Air Force bases, and you need to load this into\nyour database. Unfortunately, there are some difficulties with this: your database can't read XML files\ndirectly, the format of the data is somewhat inconsistent, and the files are far larger than your\ndatabase can handle at one time anyway. Your team needs to read the data from the XML files,\nprocess It into a legible format, and divide the data into smaller batches your database can handle.\nEach part listed in the XML files has three main data points associated with it: its name, its serial\nnumber, and its part number. None of these data points are unique on their own, however the\ncombination of part number and serial number will be unique for each part.\nWithin the XML files, parts may be listed in one of three formats. In each of the examples below, the\npart name is \"Name\", the part number is \"PartNum\", and the serial number is \"SerialNum\":\ne An empty/self-closing element. Attributes may be presented in any order.\n<part name=\"Name\" number=\"PartNum\" serial=\"SerialNum\" />\ne Asingle element. The content of the element will be the part's serial number; the other\nattributes may be presented in any order.\n<part number=\"PartNum\" name=\"Name\">SerialNum</part>\ne Aset of nested elements, each listing one property of the part, and appearing in any order.\n<part>\n<name>Name</name>\n<serial>SerialNum</serial>\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n<number>PartNum</number>\n\n</part>\nElements following the first two formats will be presented on a single line; the third format will be\nspread across five lines, as shown above.\nYour solution will need to be able to process and store the information for these parts and report them\nin batches for addition to your database. Make sure that all records are reported",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing a positive integer, representing the number of parts to include in each batch.\n\ne Aline containing the opening parent <parts> tag, representing the start of an XML file\ncontaining parts data.\n\ne One or more lines containing the content of the XML file. These lines will contain valid XML\nelements matching the formats described above. Lines will not be indented in any way. Part\nnumbers, serial numbers, and part names may contain any alphanumeric character and/or\nspaces.\n\ne Aline containing the closing parent </parts> tag, representing the end of the XML file.\n\n1\n3\n<parts>\n<part name=\"Thing\" serial=\"123\" number=\"ABC\" />\n<part serial=\"456\" number=\"DEF\" name=\"Other Thing\" />\n<part number=\"ABC\" name=\"Thing\">456</part>\n<part number=\"123\" name=\"Doohickey\">ABC</part>\n<part>\n<number>JKL1</number>\n<serial>42</serial>\n<name>Wrench</name>\n</part>\n<part>\n<name>Spanner</name>\n<number>JKL1</number>\n<serial>999</serial>\n</part>\n</parts>",
+    "sample_output": "For each test case, your program must print the part data, in the order it was listed In the original XML\nfile, in batches not exceeding the batch size provided in the input. Use this format for each batch\ncontaining one or more parts:\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ne Aline containing an integer with the batch number [the first batch in each test case should be\nbatch 1; this resets to 1 with every new test case]\ne Aline for each part within the batch, containing:\no The part number\no Acomma ()\no The serial number\no Acomma ()\no The part name\n1\nABC, 123, Thing\nDEF,456,Other Thing\nABC, 456, Thing\n2\n123, ABC, Doohickey\nJKL1,42,Wrench\nJKL1,999, Spanner\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

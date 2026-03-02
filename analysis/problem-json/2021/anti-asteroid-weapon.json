@@ -1,0 +1,93 @@
+{
+  "problemId": 166,
+  "year": 2021,
+  "slug": "anti-asteroid-weapon",
+  "title": "Anti-Asteroid Weapon",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "sorting"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 82.73,
+  "tokenCount": 322,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "geometry-and-trigonometry",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 10/15; legacy 2/4, 20 points) with tags [lockheed-martin, resource-packet, sorting] and secondary signals in [Algebra And Arithmetic, Geometry And Trigonometry, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation, Sorting Ordering using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 136: Anti-Asteroid Weapon",
+    "problem_background": "cause severe damage to all life on the planet. To protect us from this threat, world governments have\nworked with Lockheed Martin to develop a top-secret asteroid-destroying weapon to obliterate the\nspace rocks without a trace.\n\nnews is that the asteroids are conveniently arriving in 20 minute intervals, so we should be able to\nshoot each one before it can impact us.",
+    "problem_description": "Your team needs to design a targeting algorithm to determine which of the asteroids needs to be shot\nfirst. The recharge delay on\nin the correct order. Shooting an asteroid in the wrong order might allow another one to hit the Earth\nwhile the weapon is recharging.\n\nNASA and the European Space Agency have been able to map the locations of each of the asteroids on\na two-dimensional coordinate grid, with the Earth at the origin (0,0).\nincoming asteroids in order of increasing distance from Earth. To calculate the distance from the\norigin point, you can use this formula:\n\n 𝑑 = √𝑥 2 + 𝑦 2",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, A, representing the number of asteroids\n • A lines containing two integers separated by spaces, representing the X and Y coordinates of\n each incoming asteroid, respectively.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n2\n3\n2 1\n1 1\n5 5\n4\n2 2\n1 7\n-1 0\n1 1",
+    "sample_output": "For each test case, your program must print one line for each incoming asteroid, containing the\ncoordinates of the asteroid as presented in the input. Asteroids must be printed in order by increasing\ndistance from Earth.\n1 1\n2 1\n5 5\n-1 0\n1 1\n2 2\n1 7\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

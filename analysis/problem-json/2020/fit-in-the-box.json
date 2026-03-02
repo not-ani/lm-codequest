@@ -1,0 +1,86 @@
+{
+  "problemId": 48,
+  "year": 2020,
+  "slug": "fit-in-the-box",
+  "title": "Fit In The Box",
+  "difficultyLevel": "3",
+  "points": 35,
+  "tags": [
+    "lockheed-martin",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 86.28,
+  "tokenCount": 386,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Wrap-around behavior",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "to break the text across multiple lines. Lines should only be broken on spaces between words, and as",
+    "This page can hold up to 70 characters (of that size) on a single line. The sentence above, through the"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 9/15; legacy 3/4, 35 points) with tags [lockheed-martin, strings] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Wrap-around behavior; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 9: Fit In The Box",
+    "problem_background": "Some words can be extremely lengthy. Some sentences can also seem to drag on and on, without ever\nseeming to end, or even come to a definite conclusion. Regardless of how long or short your words\n\n e sure it\nall fits.\n\nWord wrapping takes place in other scenarios as well. Graphic and web designers often make use of\n - regions of a particular size that contain text. If text is too large to fit in a text box, it can\nwrap to multiple lines; l",
+    "problem_description": "Your team is working on a word wrapping algorithm for a new web design tool being used by Lockheed\nMartin Communications\nnumbers of characters to display; for the purposes of this problem, all printable characters are the\nsame height a\nto break the text across multiple lines. Lines should only be broken on spaces between words, and as\nlate as possible to allow the text to fit.\n\nFor example, consider the sentence below:\nThis is a long sentence that does not fit on a single line, and so it will break\nacross two lines.\n\nThis page can hold up to 70 characters (of that size) on a single line. The sentence above, through the\n\nThe width of a text box determines where lines should be broken, but text boxes are also limited in\n\nmessage to the user.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n\n • A line containing two positive integers separated by spaces, representing the width and height\n of the text box, respectively.\n • A line containing a string of text (which may contain any printable characters) to be placed\n within the text box, if possible.\n2\n30 2\nThis is the sample input for this problem.\n40 1\nThis is the second test case for the sample input, which won't fit.",
+    "sample_output": "For each test case, your program must\ndimensions. If it can, your program must print the given text, with lines broken as necessary to allow it\nto fit.\nThis is the sample input for\nthis problem.\nWILL NOT FIT\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

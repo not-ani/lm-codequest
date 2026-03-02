@@ -1,0 +1,95 @@
+{
+  "problemId": 322,
+  "year": 2023,
+  "slug": "a-matter-of-0s-and-1s",
+  "title": "A Matter of 0's and 1's",
+  "difficultyLevel": "4",
+  "points": 85,
+  "tags": [
+    "machine-learning",
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 995,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "strings-and-text-processing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "grid-simulation",
+    "state-machine-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 27,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Empty input or empty strings",
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "| iiii] |>[ot 1] 1 fo)",
+    "ofo} | j>lofoli |",
+    "e Likewise, any time there is a single space between two of the same number, that space must",
+    "coy [0] > [omy o,",
+    "A) > fo",
+    "| itt jolt 1)>totsfoyojii|",
+    "o}olijol1| | | j>{oloji/o| [0 |",
+    "ololijoj1| | | j>fofojrjojr] | fa"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L4 hard, score 11/15; legacy 4/4, 85 points) with tags [machine-learning, sports] and secondary signals in [Machine Learning And Classification, Strings And Text Processing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Grid Simulation, State Machine Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Empty input or empty strings; Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 223: A Matter of 0's and 1's",
+    "problem_background": "You've probably heard of Sudoku puzzles, and may have even written a program to attempt to solve\nthem. A slightly simpler version uses only 0's and 1's, and so is called Binary Sudoku.\nAs in Sudoku, the puzzle is made up of a grid of numbers in a square pattern. The challenge is to\ncomplete the grid in a way that fulfills a simple set of rules:\n\ne Each box must containaJora 1.\n\ne The same number may not appear more than twice consecutively within any row or column; for\nexample, you may see 010 or 0110, but 01110 is illegal, as three 1's appear together without a 0\nto separate them.\n\ne Each row and column should contain an equal number of 0's and 1's.\n\ne Each row is unique, compared to other rows.\n\ne Each column is unique, compared to other columns.\n\nAs with Sudoku, Binary Sudoku boils down to a logic problem; using the rules above to make\ndeductions about empty cells. Your task is to write a program that utilizes a series of deductions to\ndetermine how complex a particular puzzle is.",
+    "problem_description": "There are advanced methods a computer program can use to solve problems, but the aim here is to\ndetermine whether the presented problem can be solved by people. Your program should use the\nmethods of deduction outlined below to determine if the puzzle can be solved with those methods\nalone, and if so, if it can be solved entirely with simple logic or if a degree of deduction is required. Do\nnot use any other methods of deduction when attempting to solve these puzzles.\n\nSimple Logic\n\nThere are three scenarios which, based on the rules outlined above, allow you to make immediate\ndecisions regarding which number to place In a cell.\n\ne Since a number cannot appear three or more times consecutively, any instance of doubled\nnumbers in a row or column must have the opposite number on either side.\n\n| iiii] |>[ot 1] 1 fo)\nofo} | j>lofoli |\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\ne Likewise, any time there is a single space between two of the same number, that space must\n\nbe filled by the opposite number:\ncoy [0] > [omy o,\nA) > fo\n\ne Finally, since puzzles are square and each row and column must contain an equal number of\n0's and 1's, the number of 1's [and 0's) in each row or column must be equal to half the\ndimensions of the puzzle. In a puzzle measuring eight cells to a side, a row or column must\ncontain four 0's and four 1's. A row or column that already contains the required amount of one\nnumber must fill its remaining cells with the opposite number.\n\n| itt jolt 1)>totsfoyojii|\nComplex Logic\nIf the three methods above are insufficient to solve a problem, some more advanced methods may be\nrequired.\n\ne Each row and column must be unique. If a row lor column] with two incomplete cells is\notherwise identical to an already-completed row lor column], the incomplete cells must be\nfilled with the opposites of their counterparts in the complete row lor column].\n\nOTe ope), pep opto\nGE\n\ne Finally, you may be able to identify cases where a cell cannot legally contain a particular value.\nIf a row or column has all but one of its required number of 0's or 1's, you can put the last\nremaining number in any open space to see if it is a valid move. In the example below, the row\nalready has three of the four required 0's in place. Placing the final 0 in the rightmost cell is not\npossible, as filling the remaining cells with 1's would cause three 1's to appear in a row.\nTherefore, the rightmost cell must be a 1. When resorting to this method, be sure to only use\nthe five rules listed in the Problem Background section to validate the current state of the\npuzzle. Do not attempt to recursively solve the remainder of the puzzle based on that guess if\nyou can't immediately disqualify the entry.\n\no}olijol1| | | j>{oloji/o| [0 |\nololijoj1| | | j>fofojrjojr] | fa",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing a positive even integer, N, representing the length of one side of the puzzle.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ne N lines, each containing N characters, representing the puzzle itself. Characters may include\nthe digits 0 or 1, representing pre-filled cells, or a period [.], representing a blank cell.\n\n3\n4\nQ.1.\n4\nQ..1\n6\n..@..1\n..11..\n-@...1\nQ....0",
+    "sample_output": "For each test case, your program must print the results of your program's effort to solve the given\npuzzle using the methods outlined above.\nIfa solution was found, your program must print:\n\ne N lines, each N characters long and containing only 0's and 1's, representing the solved puzzle.\n\ne Aline containing one of the two following phrases:\n\no \"Solved with simple logic\" if the puzzle was solved only using methods listed in the\n\"Simple Logic\" section above, or\no \"Solved with complex logic\" if the puzzle required use of one or both methods listed in\nthe \"Complex Logic\" section above at least once.\nIf the provided methods were not sufficient to come to a solution, print a single line with the phrase\n\"Unable to solve with the provided logic\".\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\n0011\n1010\n1100\n0101\nSolved with simple logic\nUnable to solve with the provided logic\n101001\n010011\n101100\n110100\n001011\n010110\nSolved with complex logic\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 112,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

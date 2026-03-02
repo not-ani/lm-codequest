@@ -1,0 +1,85 @@
+{
+  "problemId": 112,
+  "year": 2015,
+  "slug": "soundex-encoding",
+  "title": "Soundex Encoding",
+  "difficultyLevel": "3",
+  "points": 35,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 88.44,
+  "tokenCount": 422,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "arrays-and-indexing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Concise output lines with exact token formatting and spacing requirements.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 20,
+  "sampleOutputLines": 3,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "e lf there are less than three numbers, add zeroes until there are three. If there are more than",
+    "Ashcroft --> Asroft --> Asrft --> A2613 --> A261",
+    "Pfister --> Pister --> Pstr --> P236",
+    "Williams --> Wiliams --> Wlms --> W452"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 5/15; legacy 3/4, 35 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Arrays And Indexing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 20 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 20: Soundex Encoding",
+    "problem_background": "Soundex is a phonetic hashing algorithm that groups together names that sound similar yet have\nminor differences in spelling. It can be useful for genealogical studies by identifying variations for a\ngiven surname.",
+    "problem_description": "The hashing part of the algorithm uses the following character groups:\n\ne Group 1:b,f, p,v\n\ne Group 2:¢,g,J,k,q,5,x,z\n\ne Group 3:d,t\n\ne Group 4: l\n\ne Group 5:m,n\n\ne Group 6:r\n\ne Wild: h, w\n\ne Vowels: a, é, i, 0, U, y\n\nAn American Soundex code for a name consists of a letter followed by a three digit number. The code\ncan be determined by the following steps:\n\ne Find the first letter in the name that belongs to one of the numbered groups. Starting from that\nletter and working left to right, if two or more letters from the same numbered group are\nadjacent to one another, remove all but the first letter. Note that h and w are \"wild\" meaning\nthat they will match letters from any group 1-6.\n\ne Retain the first letter of the name and remove all vowels and wild letters.\n\ne Retain the first letter of the name and replace all other letters with their group number.\n\ne lf there are less than three numbers, add zeroes until there are three. If there are more than\nthree numbers, just keep the first three. Make sure the letter at the beginning is capitalized.\n\nExamples:\nAshcroft --> Asroft --> Asrft --> A2613 --> A261\nPfister --> Pister --> Pstr --> P236\nWilliams --> Wiliams --> Wlms --> W452\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "A261 1\nP236 1\nW452 1\nC460 2\nG6ee 3\nG62e8 1\nJ500 4\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include\ne A positive number N representing the number of names to follow.\ne Nines, containing one name per line.\n2\n3\nWilliams\nAshcroft\nPfister\n10\nGary\nClare\nJane\nGore\nGeier\nJune\nClaire\nGeorge\nJohn\nJenny",
+    "sample_output": "Your program should print out the list of Soundex codes generated by the list of names lordered\nalphabetically} and the number of times that code was generated separated by a space for each test\ncase. The first line of each test case's output should be the word OUTPUT.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

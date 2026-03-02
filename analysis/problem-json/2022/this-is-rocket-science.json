@@ -1,0 +1,96 @@
+{
+  "problemId": 249,
+  "year": 2022,
+  "slug": "this-is-rocket-science",
+  "title": "This Is Rocket Science",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "algebra",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 1305,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "sorting-and-ordering",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 23,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling",
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Manoeuvering Vehicle - or SL-OMV - can hold up to 6 CubeSats at a time and launch them at the",
+    "allow it to move as though on a two-dimensional grid. On each mission, the vehicle will have up to six",
+    "o A positive integer less than or equal to 6, S, representing the number of CubeSats on"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 11/15; legacy 4/4, 75 points) with tags [algebra, lockheed-martin] and secondary signals in [Simulation And State, Sorting And Ordering, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 23 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation, Sorting Ordering using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling; Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 179: This Is Rocket Science",
+    "problem_background": "Lockheed Martin and the UK Space Agency are working together to develop a new system for\ndeploying CubeSats - small satellites often used for scientific research. The Small Launch Orbital\nManoeuvering Vehicle - or SL-OMV - can hold up to 6 CubeSats at a time and launch them at the\noptimal times and positions for their respective missions. This makes launching CubeSats\nconsiderably easier, particularly since CubeSats are usually too small to have any sort of propulsion\nsystems of their own. That said, launching the satellites is still not an easy task.",
+    "problem_description": "Your team is working with the UK Space Agency to create a program to determine how much fuel\nmust be loaded onto the SL-OMV for each mission. The navigational systems onboard the vehicle\nallow it to move as though on a two-dimensional grid. On each mission, the vehicle will have up to six\nCubeSats which must each be launched at a specific location on that grid while the vehicle is at a\ncomplete stop relative to the grid. This ensures that each CubeSat is placed into the appropriate orbit\nfor its mission. However, the vehicle must also launch each CubeSat at a specific time to ensure that\n\nconcern, and can cause catastrophic damage not just to the colliding objects, but also to other\nsatellites in nearby orbits.\n\nThe SL-OMV has four thrusters, each allowing it to accelerate along either the X or Y axis. Each\nthruster provides a constant acceleration of 1 m/s2 while it is being fired. Keep in mind that the vehicle\nis operating in space - with no air resistance or other friction to slow it down, the vehicle will continue\nto move at a constant rate of speed once its thrusters are shut off. This means you must fire the\nopposite thruster(s) to slow the vehicle down or cause it to reverse direction.\n\n -OMV must launch a CubeSat at coordinates (3,3) within 5 seconds. It\nstarts at coordinates (0,0) moving at 0 m/s (note that all speeds shown here are relative to the grid; in\nreality, orbital speeds are measured in kilometers per second). Getting to the launch coordinates is\neasy; a short burst on both the positive X and positive Y thrusters will cause the vehicle to start moving\nin the right direction; once it approaches the launch coordinates, bursts on the negative thrusters of\nequal duration will cause it to stop on target. However, a short 0.1 second burst on each thruster\n s no way it would arrive in time to be able to launch the\nCubeSat without interfering with other satellites.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\nlaunched after 5 seconds. Once we get the launch\namount of time and fuel to slow it back down again. This means we can focus simply on the first half of\nthe trip; the speeding up. Once we determine how much fuel is needed to reach halfway, we can\nsimply double our calculations to get the total amount of fuel required to speed up and slow down.\n\nL\ncoordinates (1.5,1.5) after 2.5 seconds. Part of this time (𝑡1 seconds) will be spent firing our thrusters;\nonce we get to the necessary speed, we can stop firing, and simply coast for the remaining time (𝑡2\nseconds). Since our total journey will take 2.5 seconds, 𝑡2 = 2.5 − 𝑡1 .\n\nThe distance travelled by a moving object can be calculated using this formula:\n 1 2\n 𝑥= 𝑎𝑡 + 𝑢𝑡 + 𝑥0\n 2\nHere, 𝑥 represents distance, 𝑎 represents acceleration, 𝑡 represents time, and 𝑢 represents the\n initial velocity (before it started accelerating). 𝑥0 represents the starting position of the object.\n 𝑎 is equal to 1 m/s2, and 𝑢 is 0. Once we stop accelerating, 𝑎 becomes 0, and\n𝑣 𝑣 final velocity).\n\n 1\n 𝑥1 = 𝑎𝑡 2\n 2 1\n 𝑥2 = 𝑣𝑡2\n 𝑥 = 𝑥1 + 𝑥2\n 𝑡 = 𝑡1 + 𝑡2\n\nneed to know; velocity can be calculated by multiplying your acceleration by the amount of time you\nspend accelerating. In other words, we can replace 𝑣 with 𝑎𝑡1 and not have to worry about its actual\nvalue.\n\nWith all of this knowledge, we can finally combine all of our knowledge into a single equation that we\ncan solve to determine how long the thrusters need to be fired.\n 𝑥 = 𝑥1 + 𝑥2\n 1\n 𝑥 = 𝑎𝑡1 2 + 𝑣𝑡2\n 2\n 1\n 𝑥= 𝑎𝑡 2 + 𝑎𝑡1 (2.5 − 𝑡1 )\n 2 1\n 1\n 𝑥= 𝑎𝑡 2 + 2.5𝑎𝑡1 − 𝑎𝑡1 2\n 2 1\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n 𝑎 = 1; 𝑥 = 1.5\n 1.5 = 2.5𝑡1 − 0.5𝑡1 2\n 0 = −0.5𝑡 2 + 2.5𝑡 − 1.5\n\nits own. By rearranging it into the format shown above, the equation is now something called a\nquadratic equation; an equation of the form 0 = 𝑎𝑥 2 + 𝑏𝑥 + 𝑐. The equation below can be used to solve\nthis type of equation:\n\n −𝑏 ± √𝑏 2 − 4𝑎𝑐\n 𝑥=\n 2𝑎\n −2.5 ± √2.52 − (4 ∗ −0.5 ∗ −1.5)\n 𝑡=\n 2 ∗ −0.5\n −2.5 ± √6.25 − 3\n 𝑡=\n −1\n 𝑡 = 2.5 ± √3.25\n 𝑡 = 0.6972 𝑜𝑟 4.3027\n\nThis equation always gives two answers, but the interesting thing about it is you can always pick\nwhichever answer makes sense for your situation. In this case, 4.3 seconds would be far too much\n\nhand, firing the thrusters for 0.6972 seconds fits very nicely into our timeframe, and should allow us to\nreach the launch coordinates on time.\n\nKeep in mind, though, this only covers half the trip; we also have to fire the opposite thrusters for\n been focused on movement along the X\naxis during these calculations; the calculations would need to be repeated for movement along the Y\n numbers end up being\nthe same. This results in a final thruster burn time of 2.7888 seconds (0.6972 seconds in each\ndirection) to go from our starting position of (0,0) to our launch coordinates of (3,3) in exactly five\nseconds.\n\nAgain, your team will need to calculate how much fuel (measured in seconds of burn time) will be\nrequired in order to bring the SL-OMV launch vehicle to each of the provided launch coordinates in the\nspecified amount of time, coming to a complete stop each time.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n • A line containing information about the initial state of the launch vehicle. This information\n includes the following values, separated by spaces:\n o A positive integer less than or equal to 6, S, representing the number of CubeSats on\n board\n o An integer representing the starting X coordinate (in meters)\n o An integer representing the starting Y coordinate (in meters)\n • S lines containing information about the launch parameters for each CubeSat on board the\n launch vehicle, listed in the required launch order. This information includes the following\n values, separated by spaces:\n o An integer representing the launch X coordinate (in meters)\n o An integer representing the launch Y coordinate (in meters)\n o A non-negative decimal value representing the number of seconds the vehicle must take\n to travel from its previous location to these coordinates\n2\n2 0 0\n3 3 5.0\n5 5 3.0\n2 0 0\n1 7 10.0\n5 3 6.0",
+    "sample_output": "For each test case, your program must print the minimum amount of fuel required to launch the\nCubeSats in the order listed with the given launch parameters. Fuel amounts should be measured in\nseconds of burn time, rounded to two decimal places, and include any trailing zeroes.\n6.79\n4.77\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 111,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

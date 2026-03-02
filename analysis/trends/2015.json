@@ -1,0 +1,96 @@
+{
+  "year": 2015,
+  "problem_count": 14,
+  "average_estimated_minutes": 35.5,
+  "top_primary_topics": [
+    {
+      "topic": "strings-and-text-processing",
+      "count": 6,
+      "percentage": "42.9%"
+    },
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 2,
+      "percentage": "14.3%"
+    },
+    {
+      "topic": "sorting-and-ordering",
+      "count": 2,
+      "percentage": "14.3%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 1,
+      "percentage": "7.1%"
+    },
+    {
+      "topic": "data-management-and-aggregation",
+      "count": 1,
+      "percentage": "7.1%"
+    },
+    {
+      "topic": "dates-and-time",
+      "count": 1,
+      "percentage": "7.1%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "direct-implementation",
+      "count": 6,
+      "percentage": "42.9%"
+    },
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 4,
+      "percentage": "28.6%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 3,
+      "percentage": "21.4%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 2,
+      "percentage": "14.3%"
+    },
+    {
+      "pattern": "binary-bit-logic",
+      "count": 1,
+      "percentage": "7.1%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 1,
+      "percentage": "7.1%"
+    },
+    {
+      "pattern": "grid-simulation",
+      "count": 1,
+      "percentage": "7.1%"
+    },
+    {
+      "pattern": "number-theory",
+      "count": 1,
+      "percentage": "7.1%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 5,
+      "percentage": "35.7%"
+    },
+    {
+      "difficulty": "3",
+      "count": 5,
+      "percentage": "35.7%"
+    },
+    {
+      "difficulty": "4",
+      "count": 4,
+      "percentage": "28.6%"
+    }
+  ]
+}

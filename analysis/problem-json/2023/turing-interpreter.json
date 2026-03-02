@@ -1,0 +1,89 @@
+{
+  "problemId": 314,
+  "year": 2023,
+  "slug": "turing-interpreter",
+  "title": "Turing Interpreter",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "logic",
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 1030,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 27,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling",
+    "Wrap-around behavior",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "machine. The tape may contain any odd number of symbols greater than 1."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L4 hard, score 11/15; legacy 3/4, 75 points) with tags [logic, machine-learning] and secondary signals in [Machine Learning And Classification, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 27 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling; Wrap-around behavior.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 215: Turing Interpreter",
+    "problem_background": "Alan Turing is widely credited with creating the first mathematical model of a computer. His model,\nthe Turing Machine, can be thought of as a mechanical machine which holds a strip of paper called a\ntape. Based on the machine's internal state and the data printed on the tape at the current position,\nthe machine will write new data to the tape, move the tape forward or backwards one step, and update\nits internal state. The Turing Machine forms the basis of defining whether a machine is \"Turing\nComplete,\" which is an important determination to be made about programming languages.",
+    "problem_description": "Turing Machines take in a set of instructions which describe what to do in each situation the machine\nmight encounter. Each instruction includes five values:\n1. deurrent - The current machine state in which the instruction applies\n2. Sreaa - The tape symbol the machine is currently reading\n3. Swrite - The symbol that should be printed on the tape in that position (overwriting S;eaa)\n4. d- The direction in which to move the tape reader one position after printing (L for left, R for\nright)\n5. Anew - [he new machine state to set\nThese values can be combined into a compact form called a 5-tuple:\n{dcurrent» Sread» Swrite 4, Anew}\nA set of 5-tuples forms the complete set of instructions for a Turing Machine, and is known as a\nTuring Table. A sample Turing Table and its interpretation is shown below:\nIf the machine ..and reads print this then move and set this\n5-tuple _. symbol in its one space to as the new\nis in state... the symbol... ;\nplace... the... machine state\nGoTRA pA [0 1p rig AC\n(AitLa fA [1 [ 1 *P ek Od\n@ioLef| e |. 1 [opt [a |\n|@ooRA |B [0 | 0 | rg [a\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\nLet's demonstrate how this machine works in practice. The tables below represent a tape being read\nby the Turing Machine described above. The black cell represents the position of the reader. The\nmachine starts in state A.\noo | t | 1 Qo | lo Tt\nThe machine reads in a0, and so executes the first instruction listed above. It writes a 1, then moves\none position to the right, and remains in state A. After this first step, the tape now looks like this:\n— oo | +t | 1 | lth\" a tt\nThe machine is still in state A and is reading another 0. This causes the machine to execute the same\ninstruction again. After the completion of that step, it again finds itself in the same situation, and\nrepeats the first instruction one more time.\noo | t+ | 1 | 1 | 1 Ei\nne §6|\nNow the situation has changed. The machine is still in state A, but now it's reading a 1. It now executes\nthe second instruction: it writes a 1, then moves one position to the left, then sets the state to B.\nPoo fF ct CP a I Ll lee\nWith the machine now in state B, it reads a 1, and follows the third instruction: write a 0, move to the\nleft, and remain in state B. This continues until the machine encounters a 0.\n— 0 | 1 | iol eel\n| oo | 1 |Loov Bol U]llco | lt\n| 0 | 1 —m Tt\n| 0 Cm lt\n\nOC\nWith the zero now reached, the machine executes Its final instruction: write a 0, move to the right, and\nset the state toA.\n0 [Rs |\nWe now find ourselves in the same situation we started In: in state A, reading a 0. The machine now\nenters an infinite loop, writing 1's to the tape as It moves to the right, then writing 0's as it moves to\nthe left.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nFor this problem, you will need to implement your own Turing Machine that follows the instructions\nprovided in a given Turing Table over a certain number of steps. You may operate under the following\nguarantees:\ne The machines you implement will never move beyond the edges of the provided tape.\ne Machines will always start in state A.\ne Machines will always start in the exact middle of the tape, which will always contain an odd\nnumber of symbols.\ne The provided 5-tuples will cover every possible scenario the machine may encounter.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing a single positive integer, T, representing the number of instructions contained\nin the Turing Table\ne T lines, each containing a 5-tuple with values listed in the same order as described above. The\n5-tuple will be wrapped with curly braces [{ and }] and each value will be separated by a\ncomma and a Space.\no Machine states [qcurrent ANd Anew! will always be represented by uppercase letters.\no Symbols [Sreaq and Swrite} will always be single-digit non-negative integers.\no The direction d will always be a capital L (for left] or R [for right).\ne Aline containing symbols separated by spaces, representing the initial tape given to the\nmachine. The tape may contain any odd number of symbols greater than 1.\ne Aline containing a positive integer, X, indicating the number of steps to simulate for this\nmachine.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\n2\n4\n{A, Qe, 1, R, A}\n{A, 1, 1, L, B}\n{B, 1, Qe, L, B}\n{B, Qe, Qe, R, A}\n@110001\n8\n8\n333333333033333333 3\n20",
+    "sample_output": "For each test case, your program must print the state of the tape after X steps have been completed\nby the machine. Print the entire tape on a single line, and separate values on the tape with spaces.\n@100001\n333333321000033 3333\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 111,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

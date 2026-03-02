@@ -1,0 +1,88 @@
+                   From Lockheed Martin Code Quest Academy
+                                                 ®
+                                                             https://lmcodequestacademy.com
+
+
+Problem 227: Space Scores
+Difficulty: Easy
+
+Author: Andrew Aleman, Denver, Colorado, United States
+
+Originally Published: Code Quest 2024
+
+Problem Background
+                                                                                                      they
+
+
+
+create a virtual version of one of your favorite word games; after all, in zero gravity, board game pieces
+
+
+Problem Description
+This particular word game asks players to build words using a series of tiles which each contain a
+single letter. The words you make are then scored using the point values of each letter. Letters are
+assigned point values that are roughly inversely proportional to their frequency within the English
+language. Specifically, these point values are assigned as follows:
+
+   •   1 point: A, E, I, L, N, O, R, S, T, U
+   •   2 points: D, G
+   •   3 points: B, C, M, P
+   •   4 points: F, H, V, W, Y
+   •   5 points: K
+   •   8 points: J, X
+   •   10 points: Q, Z
+
+                                                                                                          word
+given the letters it contains and their associated point values above.
+
+Sample Input
+                                      received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line that
+contains a word in uppercase letters.
+
+
+
+
+                                                        © 2024 Lockheed Martin Corporation. All Rights Reserved.
+                 From Lockheed Martin Code Quest Academy
+                                               ®
+                                                           https://lmcodequestacademy.com
+
+3
+JUPITER
+MARS
+GALAXY
+
+Sample Output
+For each test case, your program must print:
+
+   •   One line for each letter in the word in the order in which those letters appear in the word. These
+
+   •
+       value of the word.
+J=8
+U=1
+P=3
+I=1
+T=1
+E=1
+R=1
+TOTAL=16
+M=3
+A=1
+R=1
+S=1
+TOTAL=6
+G=2
+A=1
+L=1
+A=1
+X=8
+Y=4
+TOTAL=17
+
+
+
+
+                                                      © 2024 Lockheed Martin Corporation. All Rights Reserved.
+

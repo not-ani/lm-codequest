@@ -1,0 +1,83 @@
+{
+  "problemId": 334,
+  "year": 2024,
+  "slug": "space-scores",
+  "title": "Space Scores",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "sports"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 78.64,
+  "tokenCount": 257,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 24,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L2 standard, score 5/15; legacy 2/4, 25 points) with tags [sports] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 227: Space Scores",
+    "problem_background": "they\n\ncreate a virtual version of one of your favorite word games; after all, in zero gravity, board game pieces",
+    "problem_description": "This particular word game asks players to build words using a series of tiles which each contain a\nsingle letter. The words you make are then scored using the point values of each letter. Letters are\nassigned point values that are roughly inversely proportional to their frequency within the English\nlanguage. Specifically, these point values are assigned as follows:\n\n • 1 point: A, E, I, L, N, O, R, S, T, U\n • 2 points: D, G\n • 3 points: B, C, M, P\n • 4 points: F, H, V, W, Y\n • 5 points: K\n • 8 points: J, X\n • 10 points: Q, Z\n\n word\ngiven the letters it contains and their associated point values above.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line that\ncontains a word in uppercase letters.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n3\nJUPITER\nMARS\nGALAXY",
+    "sample_output": "For each test case, your program must print:\n\n • One line for each letter in the word in the order in which those letters appear in the word. These\n\n value of the word.\nJ=8\nU=1\nP=3\nI=1\nT=1\nE=1\nR=1\nTOTAL=16\nM=3\nA=1\nR=1\nS=1\nTOTAL=6\nG=2\nA=1\nL=1\nA=1\nX=8\nY=4\nTOTAL=17\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 51,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

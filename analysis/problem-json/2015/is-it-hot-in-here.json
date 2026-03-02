@@ -1,0 +1,80 @@
+{
+  "problemId": 67,
+  "year": 2015,
+  "slug": "is-it-hot-in-here",
+  "title": "Is It Hot In Here",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.28,
+  "tokenCount": 365,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 16,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "<OriginalNumber> <OriginalScale> = <ConvertedNumber> <NewScale>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 2/4, 5 points) with tags [algebra] and secondary signals in [Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 16 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 14: Is It Hot In Here?",
+    "problem_background": "Talking about the weather has been one of the most common small-talk subjects since the beginning\nof time. \"Whew, can you believe this heat wave? It's been 38 degrees for days!\" Wait, what? Anyone\nwho lives in Texas should know better than to complain when the temperature gets above 38 degrees.\nOr should they? It all depends on the temperature scale!\nIn the United States, the Fahrenheit temperature scale is used for weather forecasts, while most of\nthe rest of the world uses the Celsius scale. Just like talking to people who speak different languages,\nif we want to be able to talk about the weather with someone who uses a different scale, we need a\ntranslator. That's where you come in!",
+    "problem_description": "Your Job is to write a temperature translator program. Here is a formula that relates a temperature\nmeasured in Fahrenheit (F) to a temperature measured in Celsius (C):\n5\nC= 5 (CF —32)",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive integer, N, representing the number of temperature conversions that will follow.\ne N lines, each containing a temperature value and a scale (C or F] separated by a space.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n3\nec\n212 F\n50.8 C\n4\n98.6 F\n-6 C\n40.1 C\n123.4 F",
+    "sample_output": "Your program should convert the temperature to the other scale and print it out for easy reading. Your\noutput lines should follow the following format:\n<OriginalNumber> <OriginalScale> = <ConvertedNumber> <NewScale>\nYour original number should appear just as it is from the input, but your converted number should\nalways be rounded to one decimal place and include trailing zeroes.\n@C = 32.0 F\n212 F = 100.0 C\n50.0 C = 122.0 F\n98.6 F = 37.0 C\n-6 C = 21.2 F\n40.1 C = 104.2 F\n123.4 F = 50.8 C\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

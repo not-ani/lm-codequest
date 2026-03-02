@@ -1,0 +1,85 @@
+{
+  "problemId": 388,
+  "year": 2025,
+  "slug": "did-we-calculate-correctly",
+  "title": "Did We Calculate Correctly",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 86.78,
+  "tokenCount": 392,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "strings-and-text-processing",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "containing a mathematical equation. Equations will include at least one of the operations listed above"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 4/4, 90 points) with tags [algebra] and secondary signals in [Sorting And Ordering, Strings And Text Processing, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 273: Did We Calculate Correctly?",
+    "problem_background": "Math Is incredibly important; with math, we can do everything from managing our finances to traveling\nto the moon, Mars, and beyond! As a result, getting the correct answer to a math problem is often very\nimportant.",
+    "problem_description": "Given a mathematical problem, your program must determine if the problem was solved correctly.\nProblems may include any combination of the following operations in any order:\n\ne Addition: 4+4=8\n\ne Subtraction: 4-4=@\n\ne Multiplication: 4*4=16\n\ne Division: 4/4=1 [you will never be required to divide by zero)\n\ne Exponents: 4*4=256 [the value following the * will always be a positive integer)\n\ne Square roots: SQRT(4)=2 [the value subject to the square root will always be a positive integer\n\ncontained within parentheses]\nWhen an equation includes multiple operations, be sure to process them according to the usual order\nof operations. Equations may also include parenthesis to influence this ordering.\nIf using Python, we strongly recommend against using the eval() function to determine the correct\nresult of the equation. Certain quirks regarding Python's order of operations will cause eval() to\nmisinterpret some equations, resulting in a wrong answer. Our judging tearm will not provide any\ndetails of the test cases that are likely to encounter this problem.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a mathematical equation. Equations will include at least one of the operations listed above\nin the formats indicated and may also include parenthesis. Any number may appear within equations\nexcept as otherwise indicated above. Each equation will end with an equals sign (=] and a numeric\nresult, which may or may not be correct.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n4\n2*34+5*4=26\n20/20*9=10\n4*(5*-1)=-20\n35-SORT(20)=238",
+    "sample_output": "For each test case, your program must print the word \"Correct\" if the given result is correct, or the\ncorrect answer otherwise. Round results to three decimal places before comparing or printing them;\ndo not print leading or trailing zeros, and do not print a decimal point when equations evaluate lor\nround] to an exact integer\nCorrect\n9\nCorrect\n238.528\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,81 @@
+{
+  "problemId": 113,
+  "year": 2018,
+  "slug": "space-station-repair-lights",
+  "title": "Space Station Repair Lights",
+  "difficultyLevel": "2",
+  "points": 30,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 87.22,
+  "tokenCount": 400,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 2/15; legacy 2/4, 30 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 75: Space Station Repair Lights",
+    "problem_background": "You've been hired to work on a systems diagnostic unit for the International Space Station. This unit\nwill monitor four critical systems - a Battery, a Heat Exchanger, a Water Pump, and a Temperature\nSensor - to determine if they are working or not. However, space is at a premium on the ISS, and so\nyou will only have room for two LED lights for the astronauts to see!",
+    "problem_description": "Your tearn has come up with a design that will allow the astronauts to determine which systems, If\nany, are broken based on the colors of the two LED lights. Each system you're monitoring is given a\nnumerical value based on how critical it is to the operation and safety of the station:\n\ne Battery: 8\n\ne Heat Exchanger: 4\n\ne Water Pump: 2\n\ne Temperature Sensor: 1\n\nWhenever the unit runs, it will add the values of any broken systems together and light up the LEDs to\nindicate the resulting number. Each LED has four states, each representing a number - off (0), red\n(1], green (2}, and blue [3]. The astronauts will multiply the left LED's value by four, then add it to the\nright LED's value, in order to determine the correct error code. For example, if the left LED is red and\nthe right LED is green, the astronauts would calculate the error code as (1 * 4) +2=6.\n\nYour task is to write the logic that controls the LEDs.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Asingle line with four words separated by spaces, each either WORKING or BROKEN. These\nrepresent the statuses of the Battery, Heat Exchanger, Water Pump, and Temperature Sensor,\nrespectively.\n\n3\nWORKING WORKING WORKING WORKING\nWORKING BROKEN BROKEN WORKING\nBROKEN BROKEN BROKEN BROKEN\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "For each test case, your program should print out the correct color [in lowercase) of the two LED\nlights; first the left LED's color, then a space, then the right LED's color. If an LED is off, print \"off.\"\noff of f\nred green\nblue blue\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

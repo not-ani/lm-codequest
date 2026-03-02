@@ -1,0 +1,82 @@
+{
+  "problemId": 367,
+  "year": 2025,
+  "slug": "lost-in-translation",
+  "title": "Lost in Translation",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "cryptography",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 87.11,
+  "tokenCount": 398,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 2/15; legacy 2/4, 10 points) with tags [cryptography, strings] and secondary signals in [Cryptography And Encoding, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 252: Lost in Translation",
+    "problem_background": "When working with embedded control systems, it's often necessary to use hexadecimal notation to\nsend command strings to the device to instruct it to perform a given action. This helps reduce the\ncomplexity of the validation code needed to ensure the safe operation of the device.",
+    "problem_description": "You'll be provided with a series of strings containing hexadecimal values that represent command\nsignals sent to an embedded device. You'll need to translate these values back into recognizable\ncharacters, then check to see if all of those characters are valid.\nFor example, a string such as...\nReset motor control\n..might have been encoded into hexadecimal as...\n52 65 73 65 74 20 6D 6F 74 6F 72 20 63 6F 6E 74 72 6F 6C\nEach character is encoded using its ASCII value; 'R', for example, has a decimal value of 82 in ASCII.\nWhen converted to hexadecimal, it is equal to 52.\nOnce you decode the message back to its original form, you'll need to check to ensure all of the\ncharacters are recognizable by the embedded system. The valid characters include:\ne All letters {uppercase and lowercase]\ne All numbers (0-9)\ne Spaces\ne The following punctuation marks:\no Period(.)\no Commal,]\no Square brackets ([ and] ]\no Colons(:]\nThe hexadecimal strings may include encoded invalid characters; this may occur if the data is\ncorrupted or was sent by a malicious attacker. Such strings must be identified so we can protect the\nembedded systems.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a series of pairs of uppercase hexadecimal digits, with each pair separated by a space.\nThese values represent the encoded command strings.\n2\n52 65 73 65 74 20 6D 6F 74 6F 72 20 63 6F 6E 74 72 6F 6C\n43 4F 44 45 20 71 75 65 24 74 21",
+    "sample_output": "For each test case, your program must print a single line with the word 'VALID' if all characters in the\nprovided string are valid, or the word 'INVALID' otherwise.\nVALID\nINVALID\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

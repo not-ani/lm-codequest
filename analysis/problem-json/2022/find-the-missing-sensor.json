@@ -1,0 +1,85 @@
+{
+  "problemId": 237,
+  "year": 2022,
+  "slug": "find-the-missing-sensor",
+  "title": "Find the Missing Sensor",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "sorting"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 80.45,
+  "tokenCount": 281,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "sensors the engineer expected to find (N). One of the numbers between 1 and N will be missing and"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L2 standard, score 4/15; legacy 2/4, 25 points) with tags [lockheed-martin, resource-packet, sorting] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 167: Find the Missing Sensor",
+    "problem_background": "Any time anything is manufactured, it must be tested to ensure that all required parts are in place and\nin working order. This can include diagnostics of electronic components to ensure that they are able to\nreceive input and provide output correctly. If any errors are detected, they must be fixed before the\nitem is shipped to\nthe manufacturing floor!",
+    "problem_description": "A materials engineer working at Lockheed Martin Aeronautics is testing flight sensors being installed\non an F-35 fighter jet. T\nmust respond with a number representing their unique ID. Unfortunately, the engineer has noticed a\n quickly identify\nthe missing sensor.\n\ninteger ID numbers for each sensor. Each number is unique and will range from 1 to the number of\nsensors the engineer expected to find (N). One of the numbers between 1 and N will be missing and\nmust be reported to the engineer.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a single positive integer, N, representing the expected number of sensors\n • A line containing a list of N-1 integers, separated by spaces and ranging from 1 to N inclusive,\n representing the ID numbers of working sensors.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n2\n9\n5 7 3 2 8 1 4 9\n10\n7 4 1 10 8 2 9 6 3",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the ID\nnumber of the missing sensor.\n6\n5\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 41,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,33 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 65: Pass/Fail A
+pass ral
+Difficulty: Easy FAIL
+Originally Published: Code Quest 2018
+Problem Background
+Students stress about their grades. It’s only natural, because grades are important! However, many
+universities offer the option to take certain classes as pass/fail. Generally speaking, if you get a grade
+of 70 or above, you pass. Otherwise, you fail.
+Problem Description
+Your Job is to write a program to read in a list of grades and determine if the student earning that
+grade passed or failed the class.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle integer grade, where 0 <= grade <= 100.
+6
+7)
+48
+69
+70
+87
+100
+Sample Output
+For each grade, your program should print PASS Is the grade is 70 or above, and FAIL if it is not.
+FAIL
+FAIL
+FAIL
+PASS
+PASS
+PASS
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

@@ -1,0 +1,87 @@
+{
+  "problemId": 56,
+  "year": 2019,
+  "slug": "have-you-seen-my-key",
+  "title": "Have You Seen My Key",
+  "difficultyLevel": "3",
+  "points": 110,
+  "tags": [
+    "binary",
+    "cryptography"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 632,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "encoding-decoding",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 16,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "each encryption key is at least as long as the message itself, and once used, is never used again.",
+    "greater than the age of the universe, and while it would eventually give you the correct plaintext, it"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 6/15; legacy 3/4, 110 points) with tags [binary, cryptography] and secondary signals in [Strings And Text Processing, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 16 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Encoding Decoding, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 104: Have You Seen My Key",
+    "problem_background": "In cryptography, there is an encryption scheme which is assumed to be perfect (unbreakable) under\nsome key assumptions, called the one-time pad (OTP) cipher. The premise behind this cipher is that\neach encryption key is at least as long as the message itself, and once used, is never used again.\n\nTwo weaknesses in the OTP scheme are the probability of a codebreaker knowing the type of\n\ncodebreaker knows the lexicon, a brute force attack - testing every possible key - is essentially\nimpossible.\n\n that is 2512 bits long. 2512 is a BIG\nnumber:\n\n13,407,807,929,942,597,099,574,024,998,205,846,127,479,365,820,592,393,377,723,\n561,443,721,764,030,073,546,976,801,874,298,166,903,427,690,031,858,186,486,050,\n853,753,882,811,946,569,946,433,649,006,084,096\n\nIf a codebreaker tried a brute-force attack against this message, and was able to test one key every\nnanosecond (0.000000001 seconds), it would take 100 trillion trillion trillion trillion trillion trillion\n 9 trillions\ngreater than the age of the universe, and while it would eventually give you the correct plaintext, it\nwould also give you every other potentially correct plaintext, making it impossible to determine which\nmessage was actually correct.",
+    "problem_description": "Your program will provide an implementation of the one-time pad cipher. Your program will be given a\n128-character hexadecimal string representing the encrypted ciphertext. You will then be given\nanother 128-character hexadecimal string representing the key. The plaintext consists of 64 ASCII\ncharacters. To convert the ciphertext to the plaintext, use this process, illustrated in the table below.\n\n 1.\n 2. Convert this hexadecimal value to its 8-bit binary equivalent (4F = 01001111)\n 3. Get the next two hexadecimal char\n 4. Convert this hexadecimal value to its 8-bit binary equivalent (0C = 00001100)\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n 5. XOR (exclusive-or) these two values together to create a new binary number\n 6. Convert the new binary number to an ASCII decimal value and print that character\n 7. Repeat with the rest of the message\n\nHexadecimal 4F = Decimal 79 = Binary 01001111\n\nHexadecimal 0C = Decimal 12 = Binary 00001100\n\n 4F 0 1 0 0 1 1 1 1\n 0C 0 0 0 0 1 1 0 0\n XOR 0 1 0 0 0 0 1 1\n\nIf you are not familiar with XOR, it is a logical operation that checks to see if two boolean values are\ndifferent. If they are, the result is true (1). If they are the same, the result is false (0).\n\nMost programming languages allow you to XOR two numbers together to produce a XOR 0 1\n 0 0 1\nbinary representation of those numbers, just as we did above in the example: 79 XOR 12 1 1 0\n= 67. This can be done with the caret (^) operator in Java, C#, C++, and Python, and the\nXor operator in VB.NET.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines:\n\n • A line containing a positive integer, X, representing the number of keys to use\n • A line containing a 128-character hexadecimal string representing the ciphertext\n • X lines, each containing a 128-character hexadecimal string representing a key\n1\n2\n4F6F0E14089E040E286156061893404F658D1F6510D5744098DB1DF8904D5F0DF23710D30230F4F98\n5D4FAAE50F4984AF40B4C98F70E98F94998F043DF16D89F\n0C006A7128CF716B5B15766F6BB3263A0BAC3F227FBA1060F4AE7E93B0393069934E31F3515F988FE\n0F48EC63F87FD6A847923FA9B6BF58A68B8D063FF36F8BF\n1B07676728EE686F410F226360E7602704FE3F1178B05433F9B678D8F3242F65974564B67A44D49BF\n0A0DACF7090F12C926E3EFD997AB8922CE1DE639E5799DE\n\n(Note that there are only three lines of hexadecimal\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "sample_output": "For each test case, your program must output the 64-character plaintexts obtained by decrypting the\nciphertext with each provided key, one per line. The plaintexts must be surrounded by brackets. The\nplaintexts may include trailing whitespace characters, which should be included within the brackets.\n[Code Quest is fun! Good luck today! Solve those problems! ]\n[This plaintext has the same ciphertext but a different key. AAAA]\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

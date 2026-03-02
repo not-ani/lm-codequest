@@ -1,0 +1,79 @@
+- www.lmcodequestacademy.com
+
+Problem 160: Race to the Finish!
+
+Problem Background
+ quickly as
+
+and direction.
+
+Problem Description
+The racecourse will be represented by a grid, which will indicate your starting position and a 3x3
+region representing the finish line. Your position and velocity at any point can be represented by a pair
+of numbers; for your position, your location along the X and Y axes (X,Y); and for your velocity, your
+current speed along each axis (VX,VY). At the beginning of the race, your velocity will be (0,0). Your
+velocity may never exceed an absolute value of 3 along either axis.
+
+Your car will move along the racecourse in a series of steps. At each step, your car will move
+according to its current velocity. For example, if your velocity is (1,-2), your car will move one space
+upward and two spaces leftward. Following this movement, you will have the option to increase or
+ ity
+to (0,-2) (reducing your X speed), (2,-3) (increasing both your upward and leftward speed), or leave it at
+(1,-2) unchanged.
+
+ racetrack
+is occupied by a wa
+completed the course. Your goal is to determine the fewest number of steps required to bring your car
+from its starting position to a position within the finish area.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ • A line containing two positive integers separated by spaces, Y and X, representing the number
+ of rows and columns in the racecourse, respectively.
+ • Y lines containing the layout of the racecourse. Each line will contain X characters, consisting of
+ the following characters:
+ o # (representing walls)
+ o Spaces (representing open track)
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ o A single uppercase letter C (representing your starting position)
+ o Nine $ symbols in a 3x3 area (representing the finish area)
+2
+10 10
+##########
+# C ######
+# ######
+# ######
+# ######
+# ######
+# $$$#
+# $$$#
+# $$$#
+##########
+16 20
+####################
+######## #
+#$$$ #
+#$$$ ####### #
+#$$$ ######### #
+################ #
+################ #
+############### #
+## ### #
+# ##
+# ###### ######
+# ###############
+# ################
+# ################
+# C ################
+####################
+
+Sample Output
+For each test case, your program must print an integer representing the least number of steps
+required to reach the finish area.
+5
+17
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

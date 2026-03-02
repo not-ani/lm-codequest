@@ -1,0 +1,86 @@
+{
+  "problemId": 84,
+  "year": 2017,
+  "slug": "mission-to-mars",
+  "title": "Mission to Mars",
+  "difficultyLevel": "3",
+  "points": 80,
+  "tags": [
+    "algebra",
+    "dates-times"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 90.17,
+  "tokenCount": 453,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "distance between the two planets Is constantly changing as they travel around the sun. In theory, the",
+    "o The first number will be the distance between Mars and Earth, measured in millions of",
+    "Time to Mars: <DAYS> days, < HOURS> hours, <MINUTES> minutes, <SECONDS> seconds."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 7/15; legacy 3/4, 80 points) with tags [algebra, dates-times] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 49: Mission to Mars",
+    "problem_background": "How long does it take to get from Earth to Mars? The answer is \"it depends\". On what, you ask?",
+    "problem_description": "Well, to keep things simple, we'll consider the simplest distance formula:\n\nDistance = Rate x Time\nWhich can be re-written as:\nDistance\nTime = —.——\nRate\nIn other words, the time it takes to get somewhere depends on how far we need to go and how fast we\ntravel getting there. So how far away is Mars anyway? And how fast can we travel?\nMars is the fourth planet from the sun, and the second closest to Earth [Venus is the closest). But the\ndistance between the two planets Is constantly changing as they travel around the sun. In theory, the\nclosest that Earth and Mars would approach each other would be when Mars is at its closest point to\nthe sun (perihelion) and Earth is at its farthest (aphelion). This would put the planets only 33.9 million\nmiles apart. However, this has never happened in recorded history. The closest approach of the two\nplanets occurred in 2003, when they were only 34.8 million miles apart. The two planets are farthest\napart when they are both at their farthest from the sun, on opposite sides of the star. At this point,\nthey can be 250 million miles apart.\nThe fastest spacecraft launched from Earth was NASA's New Horizons mission, which is en route to\nPluto. In January 2006, the probe left Earth at 36,000 miles per hour.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing two numbers separated by a space. The numbers will be as follows:\no The first number will be the distance between Mars and Earth, measured in millions of\nmiles. The number could be an integer or a decimal.\no The second number will be the speed of the ship, measured in miles per hour. The\nnumber could be an integer or a decimal.\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n34.8 36000\n258 36000.1\n15@ 23500",
+    "sample_output": "Your program should print out how long it will take the ship to reach Mars in the following format:\nTime to Mars: <DAYS> days, < HOURS> hours, <MINUTES> minutes, <SECONDS> seconds.\nTime to Mars: 4@ days, 6 hours, 40 minutes, @ seconds\nTime to Mars: 289 days, 8 hours, 25 minutes, 31 seconds\nTime to Mars: 265 days, 22 hours, 58 minutes, 43 seconds\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

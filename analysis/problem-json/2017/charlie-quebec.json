@@ -1,0 +1,82 @@
+{
+  "problemId": 22,
+  "year": 2017,
+  "slug": "charlie-quebec",
+  "title": "Charlie Quebec",
+  "difficultyLevel": "2",
+  "points": 35,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 80.33,
+  "tokenCount": 276,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "add a dash between letters of a word. There will not be any punctuation in the input, only letters and"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 2/4, 35 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 47: Charlie Quebec",
+    "problem_background": "The International Civil Aviation Organization [ICAO] developed a system in the 1950s so that critical\ncombinations of letters and numbers can be pronounced and understood by those exchanging voice\nmessages by radio or telephone regardless of language or quality of the communication channel.\nToday it is widely used and known as the phonetic alphabet, the US Army alphabet, ICAO alphabet,\nNATO alphabet, or spelling alphabet. We probably hear it most in military applications or in movies.",
+    "problem_description": "lt is made up of 26 words that are assigned to the 26 letters of the English alphabet as follows:\nCode Word Code Word\n|B Bravo | Oscar\n| oc Charlie | P| Papa\n| D |elta | Quebec\npe fecho | RL Romeo\nee\nYour application should convert a string of text into its phonetic alphabet code.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing a positive integer, N, representing how many lines of text the message\ncontains.\ne Nines, each containing a string of text to convert.\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n2\nCode Quest\nRocks\n1\nLockheed",
+    "sample_output": "Your program should print out the ICAO version of each string from the input. Preserve spaces, and\nadd a dash between letters of a word. There will not be any punctuation in the input, only letters and\nspaces.\nCharlie-Oscar-Delta-Echo Quebec-Uniform-Echo-Sierra-Tango\nRomeo-Oscar-Charlie-Kilo-Sierra\nLima-Oscar-Charlie-Kilo-Hotel-Echo-Echo-Delta\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

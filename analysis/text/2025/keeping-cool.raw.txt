@@ -1,0 +1,62 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+Problem 253: Keeping Cool
+Difficulty: Easy
+Author: Lester Millan, Aguadilla, Puerto Rico, United States
+Originally Published: Code Quest 2025
+Problem Background
+Despite the amount of power they can produce, engines can be extremely delicate things. If they're not
+running in ideal conditions, they can gradually damage themselves to the point that they become
+completely useless. Care has to be taken to ensure that an engine Is well-maintained and running
+smoothly to avoid disastrous results.
+Problem Description
+Lockheed Martin is developing a new temperature sensor to be installed in its fighter aircraft. This
+sensor will monitor the temperature of the aircraft’s engine to ensure it’s running at an ideal
+ternperature. The sensor should set off warning alarms in any of the following situations:
+e |f any reading from the sensor is below a minimum temperature threshold; this means the
+engine isn’t running as efficiently as it should, which may indicate damage
+e lf any reading from the sensor is above a maximum temperature threshold; this means the
+engine is running too hot and could become damaged quickly
+e If the average of a series of readings from the sensor is above a warning threshold; this means
+the engine is running hotter than it should and may be receiving more damage over time,
+possibly due to overdue maintenance
+Write a program that can accept a series of readings from the temperature sensor and display the
+appropriate output according to the rules above.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include two lines of text:
+e Aline containing the following information, separated by spaces:
+o A positive integer indicating the number of readings received from the sensor, N
+o A positive decimal indicating the minimum temperature threshold, L
+o A positive decimal indicating the warning threshold, A
+o A positive decimal indicating the maximum temperature threshold, H
+e Aline containing N positive decimals separated by spaces, representing the sensor readings
+over a period of time
+© 2025 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+For this problem, L < A< H for all test cases.
+4
+5 100.0 175.8 200.0
+99.0 112.0 140.0 155.0 170.0
+5 100.0 175.8 200.0
+170.0 175.0 180.0 185.0 190.0
+5 100.0 175.8 200.0
+150.0 165.0 220.0 170.0 170.0
+5 100.0 175.8 200.0
+140.0 145.0 150.0 155.0 160.0
+Sample Output
+For each test case, your program must print a line indicating the warning system's output, as follows:
+e |f any temperature in the list is less than the minimum temperature threshold L, print “TOO
+COOL”
+e Otherwise, if any temperature in the list is higher than the maximum temperature threshold H,
+print “TOO HOT"
+e Otherwise, if the average of all temperatures in the test case is higher than the warning
+threshold A, print “WARNING”
+e Otherwise, print “OK”
+TOO COOL
+WARNING
+TOO HOT
+OK
+© 2025 Lockheed Martin Corporation. All Rights Reserved.

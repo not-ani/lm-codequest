@@ -1,0 +1,59 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 59: When | Say Lockheed, You Say Martin!
+Difficulty: Easy
+Originally Published: Code Quest 2017
+Problem Background
+When | say LOCKHEED, you say MARTIN!
+
+LOCKHEED ...... MARTIN!
+LOCKHEED ...... MARTIN!
+Problem Description
+We are very enthusiastic about working for Lockheed Martin. We would like you to join in the
+enthusiasm by writing a program which exclaims LOCKHEED for an input number which is a multiple
+of 3, MARTIN for an input number which is a multiple of 7, and LOCKHEEDMARTIN for an input
+number which is a multiple of both 3 and 7.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+
+e Asingle number.
+10
+1
+3
+7
+5
+9
+10
+11
+21
+42
+52
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Sample Output
+For each input number:
+
+e |f the number is a multiple of 3, output LOCKHEED.
+
+e |fthe number is a multiple of 7, output MARTIN.
+
+e |f the number is a multiple of both 3 and 7, output LOCKHEEDMARTIN.
+
+e Otherwise, just output the number which was read in.
+1
+LOCKHEED
+MARTIN
+5
+LOCKHEED
+10
+11
+LOCKHEEDMARTIN
+LOCKHEEDMARTIN
+52
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

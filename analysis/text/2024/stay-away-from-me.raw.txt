@@ -1,0 +1,112 @@
+                   From Lockheed Martin Code Quest Academy
+                                                 ®
+                                                             https://lmcodequestacademy.com
+
+
+Problem 243: Stay Away from Me!
+Difficulty: Hard
+
+Author: Dr. Francis Manning, Syracuse, New York, United States
+
+Originally Published: Code Quest 2024
+
+Problem Background
+
+self-driving cars, satellites in outer space, or any number of other things. When working on a two-
+
+other eventually. However, we live in a three-
+the motion of two things as a straight line, checking for intersections     and thus possible collisions
+is a bit more difficult.
+
+Problem Description
+In a two-dimensional space, a line is usually represented by an equation that defines a starting point
+on the Y-axis and a slope; for example, 𝑦 = 4 + 2𝑥 represents a line that crosses the Y-axis at (0,4) and
+                                                      s in three-dimensional space with a set of three
+parametric equations, like so:
+                                                𝑥 = 𝑎 + 𝑖𝛼
+                                                𝑦 = 𝑏 + 𝑗𝛼
+                                                𝑧 = 𝑐 + 𝑘𝛼
+
+For example, these equations represent two lines:
+
+                        Line 1                                                Line 2
+                        𝑥 = 2𝛼                                             𝑥 = −5 + 2𝛽
+                     𝑦 = −1 + 4𝛼                                           𝑦 = 10 − 2𝛽
+                      𝑧 = 6 − 2𝛼                                          𝑧 = −10 + 4𝛽
+
+                       set of equations contains the same variable, 𝛼 (alpha) for line 1, and 𝛽 (beta) for
+line 2.                                                                                   -dimensional
+equation, in that we can use them to determine if the two lines intersect.
+
+Once we have the equations for two lines, we can combine them to form three equations that can be
+used to detect if the lines intersect, and if so, where. Using the examples from above:
+                               2𝛼 = −5 + 2𝛽 → 2𝛼 − 2𝛽 = −5 ∶ 𝐸𝑄1
+                             −1 + 4𝛼 = 10 − 2𝛽 → 4𝛼 + 2𝛽 = 11 ∶ 𝐸𝑄2
+                             6 − 2𝛼 = −10 + 4𝛽 → 2𝛼 + 4𝛽 = 16 ∶ 𝐸𝑄3
+
+
+                                                        © 2024 Lockheed Martin Corporation. All Rights Reserved.
+                 From Lockheed Martin Code Quest Academy
+                                               ®
+                                                           https://lmcodequestacademy.com
+
+
+
+used algebra to get both 𝛼 and 𝛽 on the same side. This results in three equations which we can use.
+Specifically, we can use the equations EQ1 and EQ3 to get a value for 𝛽.
+the coefficients for 𝛼 cancel out nicely, but remember that you can use any pair of equations,
+multiplying both sides of one or both
+                                             𝐸𝑄1 − 𝐸𝑄3
+                                   (2𝛼 − 2𝛽) − (2𝛼 + 4𝛽) = −5 − 16
+                                             −6𝛽 = −21
+                                                𝛽 = 3.5
+
+With this known, we can substitute this value back into any of the EQ equations and determine a value
+for 𝛼; in this example, 𝛼 is 1. Now we can plug the values for both 𝛼 and 𝛽 into EQ2 (the equation we
+                   to see if they make sense:
+                                             4𝛼 + 2𝛽 = 11
+                                          4 ∗ 1 + 2 ∗ 3.5 = 11
+                                               4 + 7 = 11
+                                                11 = 11
+
+Excellent! The equation makes sense. This means that the two lines will intersect
+where? You can use the values for either 𝛼 or 𝛽
+collision point. If your attempt to solve the third equation
+                            int in space. Whew!
+
+The lines represented in each test case are guaranteed to intersect at no more than one point; put
+another way, the two sets of equations will represent two distinct lines.
+
+Sample Input
+                                        received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include two lines containing
+six numbers separated by commas. These numbers represent the values a, b, c, i, j, and k
+(respectively) for the equations that represent a line in three-dimensional space.
+2
+0,-1,6,2,4,-2
+-5,10,-10,2,-2,4
+1,2,3,2,3,4
+5,5,5,5,0,5
+
+Sample Output
+For each test case, your program must determine if the pair of lines defined in the test case intersect.
+
+
+
+                                                      © 2024 Lockheed Martin Corporation. All Rights Reserved.
+                From Lockheed Martin Code Quest Academy
+                                              ®
+                                                          https://lmcodequestacademy.com
+
+  •   If the lines intersect, print a single line containing the x,y,z coordinates of the point of
+      intersection, separating values with commas. Round values to two decimal places and include
+      any trailing zeros.
+  •   If the lines do not intersect, print a single line containing
+2.00,3.00,4.00
+Miss
+
+
+
+
+                                                     © 2024 Lockheed Martin Corporation. All Rights Reserved.
+

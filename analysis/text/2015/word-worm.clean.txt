@@ -1,0 +1,53 @@
+=== PAGE 1 ===
+Problem 16: Word Worm
+Problem Background
+The goal of a word search is simple: find words in a block of letters either up, down, left, right, or
+diagonally. We have all played this game hundreds of times. But this isn't your run-of-the-mill word
+maze. Today you will search for a word worm that bends its way in any direction through a block of
+letters. The worm may even overlap itself. Don't let him get away!
+Problem Description
+Word worms can move left, right, up, down, and diagonally. Word worms can also overlap other word
+worms [even itself).
+Here is an example of a word worm spelling the word LOCKHEED:
+ADEKHEQ
+BXEHKIJIR
+JTLOCKD
+RPIGNAH
+TENEFHM
+JUOPLNT
+As another example, the following could be used to spell the word BANANA:
+BAN
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Aline containing two positive integers, separated by a space.
+o R, representing the number of rows in the puzzle.
+o C, representing the number of columns in the puzzle.
+e R lines, each containing C space separated capital letters.
+e A positive number N representing the number of words to follow.
+e Nines, each containing a single word in all capital letters. These are words to search for in the
+puzzle.
+© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+1
+67
+ADEKHEQ
+BXEHKIJIR
+JILOCKD
+RPIGNAH
+TENEFHM
+JUOPLNT
+4
+LOCKHEED
+PLANE
+JET
+ENGINE
+Sample Output
+Your program should print the list of words that were found in the grid, in the order they were listed in
+the input file. If a word could not be found, do not print it out.
+LOCKHEED
+JET
+ENGINE
+
+© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.

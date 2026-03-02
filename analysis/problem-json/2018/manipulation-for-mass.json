@@ -1,0 +1,75 @@
+{
+  "problemId": 77,
+  "year": 2018,
+  "slug": "manipulation-for-mass",
+  "title": "Manipulation for Mass",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 76.22,
+  "tokenCount": 202,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 2/15; legacy 2/4, 15 points) with tags [algebra] and secondary signals in [none].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 70: Manipulation for Mass rT |\n\nSSS SSS Se",
+    "problem_background": "Raphael is trying to find the mass of certain objects, but he doesn't have access to a scale. Oh no!\nRaphael, however, remembers his chemistry teacher once explaining how you can find the mass of an\nobject using density and volume. Raphael has the density and volume of each of his objects, yet he\ncan't seem to remember how to relate the two to find mass.",
+    "problem_description": "Using the formula: Density = Mass / Volume\nWrite a program to find the mass of each of Raphael's objects.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne The object's density followed by the object's volume separated by a single space.\n4\n5.00 3.75\n6.00 2.00\n18.00 3.01\n57.30 9.02",
+    "sample_output": "Your program should print out the mass of each object rounded to two decimal places. Each number\nshould have two decimal places even if it consists of trailing zeros.\n18.75\n12.00\n54.18\n516.85\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

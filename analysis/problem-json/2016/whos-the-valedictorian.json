@@ -1,0 +1,90 @@
+{
+  "problemId": 130,
+  "year": 2016,
+  "slug": "whos-the-valedictorian",
+  "title": "Who's the Valedictorian?",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 89.33,
+  "tokenCount": 438,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation",
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 29,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 10/15; legacy 2/4, 25 points) with tags [sorting] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 29 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation, Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 30: Who's the Valedictorian?",
+    "problem_background": "Being named valedictorian of the graduating class is a great honor. While different\nschools may use slightly different methods of determining the valedictorian, grade point average [GPA]\nis often the primary measure.",
+    "problem_description": "You have been entrusted to identify the valedictorian of each high school graduating class, based on\nGPA, using the following guidelines:\n1. The valedictorian shall be the student with the highest GPA.\n2. Possible grades and their grade values are:\na. A=4 points\nb. B=3 points\nc. C=2 points\nd. D=1 point\n\n3. Credit hours for a class can range from 1 to 4 hours.\n\n4. Grade points for a single course = the grade value multiplied by its credit hours.\n\n5. GPA = total grade points divided by total credit hours.\n\n6. |f 2 or more students have identical GPAs, the student with the highest total credit hours Is the\nwinner. This is the only tiebreaker you need; there will not be a case where two or more\nstudents have identical highest GPAs as well as the same number of credit hours.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Aline containing the name of the school\n\ne Aline containing a positive integer, N, representing the number of students in the class\n\ne N lines containing information about each student's courses, in the following format:\n\no The name of the student, which will contain only upper- and lowercase letters\no Acolon [:]}\no Course records separated by commas. Each course record consists of a letter grade [A,\nB, C or D) followed by a number (1, 2, 3, or 4) representing the number of credit hours for\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nthat course. Each student will have a positive number of course records, and the number\nmay vary from student to student within a class.\n3\nEast High School\n2\nJared: A4,B3,C1,A2,C4,A2,B4\nLauren:B4,A4,A3,A1,C4,C2,A3,A4\nNorth High School\n4\nJohn:D1,A2,A4,A3,A4,C2,A4,C2\nPaul:B4,B3,B4,A4,A2,A4,C1\nGeorge:A3,A4,C1,C2,B4,A1\nRingo: A4,B4,A3,B3,A2,B2\nWest High School\n3\nEmma:A3,B4,B4,A4,A4,A3,C1,A3,A1\nMatt:C4,A4,A4,A3,A2,A2,A1\nKatie:A1,A3,A3,B4,A4,A3,C2,A4",
+    "sample_output": "For each test case, your program should print a single line containing the name of the school, a space,\nan equals sign (=], and another space, followed by the name of the valedictorian. Both names should\nbe printed as they appeared in the input.\nEast High School = Lauren\nNorth High School = John\nWest High School = Katie\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

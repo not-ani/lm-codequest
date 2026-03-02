@@ -1,0 +1,84 @@
+{
+  "problemId": 190,
+  "year": 2021,
+  "slug": "threes-company",
+  "title": "Three's Company",
+  "difficultyLevel": "4",
+  "points": 150,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 683,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 25,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "statement given above will be true if at least one of the inputs A, B, or C is true, and at least one of the",
+    "greater than or equal to 2."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L3 tricky, score 7/15; legacy 4/4, 150 points) with tags [logic] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 25 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 155:",
+    "problem_background": "Computer programs are complicated. However, analyzing just how complicated computer programs\nare - determining their computational complexity - is a fundamental topic in computer science.\nDifferent classes of computational complexity exist, and one of the biggest unproven questions in\ncomplexity analysis deals with the class known as NP problems. An NP problem is one where it is\nbelieved that an algorithm solving the problem must take an amount of time that grows faster than a\npolynomial compared to the size of the input. That is, if a is a constant and n is the size of the input,\nthe time needed to solve the problem increases faster than the value of na. Many of the most difficult\nLockheed Martin Code Quest problems fall into this category.\n\nAs complicated as these problems are to solve, verifying that a particular solution is correct is not as\ndifficult. NP problems have a property where verifying a provided solution can be completed in\npolynomial s 3-satisfiability or 3-SAT.",
+    "problem_description": "3-SAT problems start with a logical statement grouped in a specific manner. The statement includes\n\nbelow:\n A or B or C\n\nEach triplet is then joined together with a logical AND to form the full logical statement. For example:\n (A or B or C) and (!D or !E or !F)\n\nNote that the ! character appears here as a negation; !D is true when D is false.\n\nSolving a 3-SAT problem requires\nstatement given above will be true if at least one of the inputs A, B, or C is true, and at least one of the\ninputs D, E, and F is false. As long as some combination of possible inputs matches those criteria, the\nanswer in this case is yes; if no such combination of inputs is valid, the answer is no.\n\nFor example, consider if that statement were placed in an if statement in your programming language.\nThe 3-\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nA 3-SAT can have more than two triplets; in each case, the members within a triplet are joined using a\nlogical OR, and each triplet is joined with a logical AND to form the complete statement.\n\nYour team must create a program that can build a given 3-SAT statement and test it against several\ninputs to determine if the problem is solvable. Be careful; the true/false inputs will be provided in",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers separated by spaces:\n o The first integer, T, represents the number of triplets in the 3-SAT statement. T will be\n greater than or equal to 2.\n o The second integer, I, represents the number of inputs to test against the final\n statement.\n • T lines containing three input values, separated by spaces, representing the triplets that will\n form the 3-SAT statement. Each line represents a single triplet, and each input value will\n consist of a single uppercase letter. Letters may be prefaced with an exclamation point (!),\n indicating that that input should be negated when added to the 3-SAT statement. Within each\n test case, the letters used will start with A and will not skip any letters, however the letters may\n not be presented in alphabetical order.\n • I lines, each containing 3T input values to be\n tested against the 3-SAT statement. A value of 0\n Values are presented in alphabetical order; the first value represents the value of A; the\n second, the value of B, and so on.\n1\n2 4\nA B C\n!D !E !F\n1 0 0 1 1 0\n1 1 1 1 1 1\n0 0 0 0 0 0\n1 1 1 0 0 0",
+    "sample_output": "For each test case, your program must output one line for each set of values to be tested, containing\n - .\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nTRUE\nFALSE\nFALSE\nTRUE\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

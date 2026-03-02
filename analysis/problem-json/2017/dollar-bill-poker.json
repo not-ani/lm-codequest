@@ -1,0 +1,85 @@
+{
+  "problemId": 36,
+  "year": 2017,
+  "slug": "dollar-bill-poker",
+  "title": "Dollar Bill Poker",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 88.28,
+  "tokenCount": 419,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "algebra-and-arithmetic",
+    "sports-and-game-logic"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 16,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "<SERIAL NUMBER> = <BEST HAND>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 7/15; legacy 3/4, 75 points) with tags [strings] and secondary signals in [Sorting And Ordering, Algebra And Arithmetic, Sports And Game Logic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 55: Dollar Bill Poker",
+    "problem_background": "How about a friendly game of poker? Don't worry — no poker experience Is required. For our game we\naren't playing the traditional way with a deck of cards. Rather, you will be reading serial numbers\nfrom dollar bills from our cyber bank and determining the best possible poker hand based on the\ndigits of that serial number.",
+    "problem_description": "Pay close attention to the following rules as they vary slightly from actual poker.\ne Zeroes in the serial number are to be ignored and cannot be used in making your hand\ne You may use a maximum of 5 digits from the 8 digit serial number\ne You may reorder the digits (e.g. in order to form a \"straight\"}\ne Each set of serial numbers may produce multiple possible poker hands, but you are to Identify\nonly the best hand based on the hand ranks below\nPossible Poker Hands in Highest to Lowest Rank:\nFIVE OFA Five occurrences of the same digit 77777\nKIND\nFOUR OF A Four occurrences of the same digit 8888\nKIND\nFULL HOUSE | Three occurrences of one digit and two occurrences of 22255\nanother digit\nSTRAIGHT Five sequential, contiguous digits 34567\nTHREE OF A Three occurrences of the same digit 444\nKIND\nTWO PAIR Two occurrences of one digit and two occurrences of 6611\nanother digit\nPAIR Two occurrences of one digit\nHigh Digit The highest single digit found 9\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing an 8 digit serial number.\n11\n14912276\n99027737\n39217860\n59977643\n58276501\n77437751\n@3999299\n12145671\n12340076\n98764115\n11223344",
+    "sample_output": "For each test case, your program should output one line containing the serial number and the best\nhand achieved in the following format. The best hand should be displayed in all caps. In the event that\nthe best hand is a high digit, print the digit.\n<SERIAL NUMBER> = <BEST HAND>\n14912276 = TWO PAIR\n99027737 = FULL HOUSE\n39217860 = 9\n59977643 = STRAIGHT\n58276501 = PAIR\n77437751 = FOUR OF A KIND\n@3999299 = FIVE OF A KIND\n12145671 = THREE OF A KIND\n12340076 = 7\n98764115 = STRAIGHT\n11223344 = TWO PAIR\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

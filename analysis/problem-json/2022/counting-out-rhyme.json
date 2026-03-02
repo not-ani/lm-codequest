@@ -1,0 +1,81 @@
+{
+  "problemId": 242,
+  "year": 2022,
+  "slug": "counting-out-rhyme",
+  "title": "Counting-out Rhyme",
+  "difficultyLevel": "3",
+  "points": 45,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 85.9,
+  "tokenCount": 379,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "• N, the number of people in the group. Each person is identified by a unique number between 1"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 1/15; legacy 3/4, 45 points) with tags [logic] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 172: Counting-out Rhyme",
+    "problem_background": "Everyone remembers from their childhood - often-\nnonsensical rhyme used to select or eliminate one person from a group. In the United States and\n meenie\ngoes:\n\nHana, man, mona, mike;\nBarcelona, bona, strike;\nHare, ware, frown, vanac;\nHarrico, warico, we wo, wac!\n\nAs each word is spoken, the speaker points to one person in the group in turn. Upon reaching the end\nof the rhyme, whomever is being pointed at is eliminated from the group. The rhymer starts the rhyme\nagain, pointing at the next person in line for the first word, and so on until only one person remains.",
+    "problem_description": "Everyone knows that the real trick in using these rhymes is knowing who to start with so you d\neliminate yourself\n\n 1. Hana 5. Barcelona 4. Ware 3. Warrico\n 2. Man 1. Bona 5. Frown 4. We\n 3. Mona 2. Strike 1. Vanac 5. Wo\n 4. Mike 3. Hare 2. Harrico 1. Wac!\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n Hana Vanac\n 1 Bona Wac!\n\n Barcelona Man\n Frown 5 2 Strike\n Wo Harrico\n\n Mike Mona\n Ware 4 3 Hare\n We Warrico\n\nO But if you\n\n #5 (the next person in line), eliminating #3; #5 also\nstarts round three, which eliminates #5; then you start the fourth round with yourself, and eliminate\n\nGiven the number of people in your group and the number of words in your counting rhyme, write a\nprogram that can determine who you should start counting with in order to guarantee that you are the\nlast person standing.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with\ntwo positive integers separated by spaces:\n\n • N, the number of people in the group. Each person is identified by a unique number between 1\n and N inclusive; you are #1.\n • K, the number of words in your counting rhyme\n2\n5 16\n6 8",
+    "sample_output": "For each test case, your program must print the number of the person with whom you should start\ncounting in the first round to guarantee that you are not eliminated in any round.\n4\n5\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,73 @@
+Problem 168: Power to Persevere
+
+Problem Background
+When we look at building an automated machine to travel and explore beyond the current reach of
+human exploration - whether that be under the sea, into the caldera of a volcano, or somewhere
+beyond our atmosphere - understanding the limits and capabilities of our device is paramount to the
+successful execution of the mission. If the machine breaks down in such an extreme environment, you
+
+operators need to understand what challenges are beyond its abilities.
+
+NASA is working with Lockheed Martin to design a new lunar rover for future unmanned missions to
+
+ te the
+specifications to see if the designs could possibly work.
+
+Problem Description
+
+speed (measured in revolutions per minute, RPM); each revolution requires a certain amount of power
+
+ and propulsion systems are able to get the rover to its destination, and if so, how long it
+will take to get there.
+
+There are a few formulas which will help you make these determinations:
+
+ • Circumference of a circle: 𝐶 = 𝜋𝑑
+ o 𝑑 = diameter of the circle
+ • Power (measured in watts): 𝑃 = 𝐼𝑉
+ o 𝐼 = Current (measured in amperes)
+ o 𝑉 = Voltage (measured in volts)
+
+ 6 watts of power to complete one
+revolution, and has a speed of 10 RPM. It takes the motor 6 revolutions to turn a 15 cm-diameter
+wheel. The rover needs to travel a distance of 5 meters. Each rotation of the wheel allows the rover to
+move a distance of 47.12 cm; so, over a distance of five meters (500 cm), this requires about 10.61
+rotations of the wheel. This in turn requires 63.66 revolutions of the motor, which will take 6.367
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.
+
+minutes. Each revolution of the motor draws 6 watts of power, so the motor will draw a total of 381.96
+watts over the course of the mission. Dividing this by the voltage (12 V) shows us that we need a total
+of 31.83 amps of current to provide that amount of power. Multiplying this by the time of the mission
+gives us the total energy that must be provided by the power systems, 202.6616 ampere minutes, or
+3.3777 ampere hours. As long as the power systems are able to supply this much current in that
+amount of time, the mission should be a success.
+
+Sample Input
+The first line of your prog received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing seven positive numbers, separated by spaces and representing (in order):
+
+ • The
+ • The number of motor revolutions required to complete a full rotation of the wheel
+ • The amount of power required to complete one revolution of the motor, in watts
+ • The speed of the motor, in revolutions per minute
+ • The available capacity of the power system, in ampere hours
+ • The voltage requirement of the motor
+ • The required distance the rover must travel, in meters
+2
+15 6 6 10 4 12 5
+12 8 12 10 24 12 8
+
+Sample Output
+For each test case, your program must print a single line with the following information:
+
+ • If the mission is possible with the given parameters:
+ o
+ o A space
+ o The time required for the rover to travel the given distance, in minutes rounded to four
+ decimal places. Include any trailing zeroes.
+Success 6.3662
+Fail
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.

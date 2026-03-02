@@ -1,0 +1,84 @@
+{
+  "problemId": 132,
+  "year": 2015,
+  "slug": "word-worm",
+  "title": "Word Worm",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "arrays",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 82.33,
+  "tokenCount": 312,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 24,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 39,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 9/15; legacy 3/4, 40 points) with tags [arrays, strings] and secondary signals in [Arrays And Indexing, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 24 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~39 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 16: Word Worm",
+    "problem_background": "The goal of a word search is simple: find words in a block of letters either up, down, left, right, or\ndiagonally. We have all played this game hundreds of times. But this isn't your run-of-the-mill word\nmaze. Today you will search for a word worm that bends its way in any direction through a block of\nletters. The worm may even overlap itself. Don't let him get away!",
+    "problem_description": "Word worms can move left, right, up, down, and diagonally. Word worms can also overlap other word\nworms [even itself).\nHere is an example of a word worm spelling the word LOCKHEED:\nADEKHEQ\nBXEHKIJIR\nJTLOCKD\nRPIGNAH\nTENEFHM\nJUOPLNT\nAs another example, the following could be used to spell the word BANANA:\nBAN",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing two positive integers, separated by a space.\no R, representing the number of rows in the puzzle.\no C, representing the number of columns in the puzzle.\ne R lines, each containing C space separated capital letters.\ne A positive number N representing the number of words to follow.\ne Nines, each containing a single word in all capital letters. These are words to search for in the\npuzzle.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n1\n67\nADEKHEQ\nBXEHKIJIR\nJILOCKD\nRPIGNAH\nTENEFHM\nJUOPLNT\n4\nLOCKHEED\nPLANE\nJET\nENGINE",
+    "sample_output": "Your program should print the list of words that were found in the grid, in the order they were listed in\nthe input file. If a word could not be found, do not print it out.\nLOCKHEED\nJET\nENGINE\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 92,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

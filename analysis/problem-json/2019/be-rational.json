@@ -1,0 +1,81 @@
+{
+  "problemId": 12,
+  "year": 2019,
+  "slug": "be-rational",
+  "title": "Be Rational",
+  "difficultyLevel": "4",
+  "points": 180,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 95,
+  "tokenCount": 627,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "geometry-and-trigonometry",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 4/4, 180 points) with tags [resource-packet] and secondary signals in [Cryptography And Encoding, Geometry And Trigonometry, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "From Lockhe - www.lmcodequestacademy.com\n\nProblem 128: Be Rational",
+    "problem_background": "Pi (𝜋\ndiameter, and has a number of interesting mathematical properties. One of these properties is the\nfact that it is irrational. Rational numbers are those that can be accurately defined with a proper\nfraction, be it as simple as 1⁄2 or as complicated as 123456789⁄987654321. Irrational numbers, like\n𝜋, 𝜋 written before as 22⁄7 or 333⁄106, but these are just\napproximations; they 𝜋.\n\nTo represent 𝜋 accurately as a fraction, you have to use an infinitely-long series of nested fractions,\n\n 1\n 𝜋 = 3+\n 1\n 7+ 1\n 15 + 1\n 1 + 292+⋱\n\nYou might be wondering where those numbers are coming from; they are calculated using this\nprocess. Take the number you wish to represent as a continued fraction and discard the portion to the\nleft of the decimal point (in the case of 𝜋\nthis number to determine the denominator for the next level. Continue repeating until you reach the\ndesired level:\n 𝜋 = 3.1415926535 …\n 𝜋 = 3 + 0.1415926535 …\n 1\n 𝜋 = 3+\n 7.0625133104 …\n 1\n 𝜋 = 3+\n 1\n 7+\n 15.9965932606 …\n 1\n 𝜋 = 3+\n 1\n 7+ 1\n 15 + 1.0034183849 …\n\nThese integer values that appear a\ncontinued fraction. Since 𝜋 is an irrational number, it has an infinitely long list of these terms.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n From Lockhe - www.lmcodequestacademy.com\n\n y number can\nbe represented this way! The main difference is that with a rational number, you will eventually get an\nexact integer, and be forced to stop. For example, if we use only two decimal places for 𝜋, we only get\nthe terms 3, 7, and 7 (see below).\n 14\n 3.14 = 3 + 0.14 = 3 +\n 100\n 1\n 3.14 = 3 +\n 100\n 14\n 1\n 3.14 = 3 +\n 2\n 7 + 14\n 1\n 3.14 = 3 +\n 1\n 7 + 14\n 2\n 1\n 3.14 = 3 +\n 1\n 7+7\n\ncomputers store numbers rking with decimal\nnumbers. Attempting to calculate continued fractions with decimal numbers will usually fail; in this\ncase, the initial decimal value of 0.14 may end up being recorded as something like 0.1400000000012 -\nthose extra decimal places will throw off your calculations and prevent the algorithm from terminating\nwhen expected. Converting the decimal to a fraction first allows us to work with integers, which can be\nrecorded and calculated accurately.",
+    "problem_description": "In this problem, you will need to calculate the first ten terms of the continued fractions of a list of\n\nirrational number in full), not all of these numbers will actually have ten terms. If this happens, simply\nprint as many terms that do exist.\n\nAs mentioned in the last paragraph of the background section, we strongly recommend converting any\ndecimals to fractions before attempting to do your calculations. Attempting to calculate a continued\nfraction with decimal values will likely result in incorrect answers.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line,\ncontaining a positive decimal number.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n From Lockhe - www.lmcodequestacademy.com\n4\n3.14\n3.14159\n3.1415926535\n1.6180339887",
+    "sample_output": "For each test case, your program must print the first ten integer terms of the continued fraction\nrepresentation of the given number, on a single line, with each term separated by a space. If a\ncontinued fraction has fewer than ten terms, print all of them.\n3 7 7\n3 7 15 1 25 1 7 4\n3 7 15 1 292 1 1 6 2 13\n1 1 1 1 1 1 1 1 1 1\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 51,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

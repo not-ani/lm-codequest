@@ -1,0 +1,84 @@
+{
+  "problemId": 9,
+  "year": 2019,
+  "slug": "around-and-around",
+  "title": "Around and Around",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 81.89,
+  "tokenCount": 304,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "dates-and-time",
+    "cryptography-and-encoding",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "in less than 12 minutes. During his entire flight, which lasted just short of five hours, Glenn travelled a",
+    "Altitudes will be greater than or equal to 160 (the lowest possible orbital height for Earth)."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [algebra, resource-packet] and secondary signals in [Dates And Time, Cryptography And Encoding, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 94: Around and Around",
+    "problem_background": "In 1962, John Glenn completed a historic spaceflight, orbiting the\nEarth three times in a small spacecraft. This flight was one of\nmany that paved the way for an era of space exploration,\neventually leading to the moon landings just seven years later.\n\nrequired very precise calculations to ensure that he remained in\n\nEarth.\n\nThe reason\n n orbital speed of 17,544\nmiles per hour (28,234.8 kilometers per hour). This is fast enough to travel from New York to London\nin less than 12 minutes. During his entire flight, which lasted just short of five hours, Glenn travelled a\ntotal distance of 75,679.3 miles (121,794 kilometers).\n\nYour task today is to determine how far an object in orbit at a particular height will travel during a\nsingle orbit of Earth.",
+    "problem_description": "Your program will be given the altitude of an object orbiting around Earth at the equator. Using this\ninformation, your program must calculate the total distance travelled by that object during a single\norbit. It will help you to know that the circumference of the Earth at the equator is 40,075 kilometers.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will consist of a single line,\n\nAltitudes will be greater than or equal to 160 (the lowest possible orbital height for Earth).\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n3\n160\n200\n265",
+    "sample_output": "For each test case, your program must output the distance travelled by an object orbiting around the\nequator at the given altitude in kilometers. Each value should be rounded to the nearest tenth of a\nkilometer (one decimal place).\n41080.3\n41331.6\n41740.0\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

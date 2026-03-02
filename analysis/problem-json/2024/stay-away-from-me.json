@@ -1,0 +1,85 @@
+{
+  "problemId": 351,
+  "year": 2024,
+  "slug": "stay-away-from-me",
+  "title": "Stay Away From Me",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 648,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 8/15; legacy 4/4, 75 points) with tags [algebra] and secondary signals in [Cryptography And Encoding, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Zero-value handling; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 243: Stay Away from Me!",
+    "problem_background": "self-driving cars, satellites in outer space, or any number of other things. When working on a two-\n\nother eventually. However, we live in a three-\nthe motion of two things as a straight line, checking for intersections and thus possible collisions\nis a bit more difficult.",
+    "problem_description": "In a two-dimensional space, a line is usually represented by an equation that defines a starting point\non the Y-axis and a slope; for example, 𝑦 = 4 + 2𝑥 represents a line that crosses the Y-axis at (0,4) and\n s in three-dimensional space with a set of three\nparametric equations, like so:\n 𝑥 = 𝑎 + 𝑖𝛼\n 𝑦 = 𝑏 + 𝑗𝛼\n 𝑧 = 𝑐 + 𝑘𝛼\n\nFor example, these equations represent two lines:\n\n Line 1 Line 2\n 𝑥 = 2𝛼 𝑥 = −5 + 2𝛽\n 𝑦 = −1 + 4𝛼 𝑦 = 10 − 2𝛽\n 𝑧 = 6 − 2𝛼 𝑧 = −10 + 4𝛽\n\n set of equations contains the same variable, 𝛼 (alpha) for line 1, and 𝛽 (beta) for\nline 2. -dimensional\nequation, in that we can use them to determine if the two lines intersect.\n\nOnce we have the equations for two lines, we can combine them to form three equations that can be\nused to detect if the lines intersect, and if so, where. Using the examples from above:\n 2𝛼 = −5 + 2𝛽 → 2𝛼 − 2𝛽 = −5 ∶ 𝐸𝑄1\n −1 + 4𝛼 = 10 − 2𝛽 → 4𝛼 + 2𝛽 = 11 ∶ 𝐸𝑄2\n 6 − 2𝛼 = −10 + 4𝛽 → 2𝛼 + 4𝛽 = 16 ∶ 𝐸𝑄3\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nused algebra to get both 𝛼 and 𝛽 on the same side. This results in three equations which we can use.\nSpecifically, we can use the equations EQ1 and EQ3 to get a value for 𝛽.\nthe coefficients for 𝛼 cancel out nicely, but remember that you can use any pair of equations,\nmultiplying both sides of one or both\n 𝐸𝑄1 − 𝐸𝑄3\n (2𝛼 − 2𝛽) − (2𝛼 + 4𝛽) = −5 − 16\n −6𝛽 = −21\n 𝛽 = 3.5\n\nWith this known, we can substitute this value back into any of the EQ equations and determine a value\nfor 𝛼; in this example, 𝛼 is 1. Now we can plug the values for both 𝛼 and 𝛽 into EQ2 (the equation we\n to see if they make sense:\n 4𝛼 + 2𝛽 = 11\n 4 ∗ 1 + 2 ∗ 3.5 = 11\n 4 + 7 = 11\n 11 = 11\n\nExcellent! The equation makes sense. This means that the two lines will intersect\nwhere? You can use the values for either 𝛼 or 𝛽\ncollision point. If your attempt to solve the third equation\n int in space. Whew!\n\nThe lines represented in each test case are guaranteed to intersect at no more than one point; put\nanother way, the two sets of equations will represent two distinct lines.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines containing\nsix numbers separated by commas. These numbers represent the values a, b, c, i, j, and k\n(respectively) for the equations that represent a line in three-dimensional space.\n2\n0,-1,6,2,4,-2\n-5,10,-10,2,-2,4\n1,2,3,2,3,4\n5,5,5,5,0,5",
+    "sample_output": "For each test case, your program must determine if the pair of lines defined in the test case intersect.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n • If the lines intersect, print a single line containing the x,y,z coordinates of the point of\n intersection, separating values with commas. Round values to two decimal places and include\n any trailing zeros.\n • If the lines do not intersect, print a single line containing\n2.00,3.00,4.00\nMiss\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 82,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

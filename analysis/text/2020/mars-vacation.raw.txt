@@ -1,0 +1,58 @@
+                                                            - www.lmquestacademy.com
+
+Problem 7: Mars Vacation
+Difficulty: Medium
+
+Author: Louis Ronat, Denver, Colorado, United States
+
+Problem Background
+Missions operating in orbit or on the surface of Mars require contact with the Earth to receive
+instructions and to transmit data. Lockheed Martin works with NASA to support some of these
+missions, including the Mars Reconnaissance Orbiter. Unfortunately, the Sun can make this difficult
+                                                                            conjunction
+the communication link with those robots, giving them a well-earned vacation.
+
+Problem Description
+                              ates representing the positions of Earth and Mars. The Sun will be located
+at the origin; (0,0). Your team needs to write a program to determine whether the robots on Mars are
+getting a vacation, based on whether a solar conjunction is taking place. According to NASA, a solar
+conjunction occurs whenever the angle between a line from Earth to Mars and a line from Earth to the
+Sun is less than two degrees.
+
+
+
+
+Calculating an angle in an unknown triangle can be done using the law of cosines:
+
+                                        𝑐 2 = 𝑎2 + 𝑏 2 − 2𝑎𝑏 ∗ cos 𝜃
+
+By calculating the lengths of a, b, and c using the provided coordinates and the diagram above, you
+                                              -in inverse cosine function to find the value of the angle θ.
+
+Sample Input
+                                   ut, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include four decimal
+values, separated by spaces:
+
+   •   The X coordinate of Earth
+   •   The Y coordinate of Earth
+   •   The X coordinate of Mars
+   •   The Y coordinate of Mars
+
+                       © 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                     - www.lmquestacademy.com
+2
+91.613 0.0 0.0 144.95
+64.78 64.78 -102.495 -102.495
+
+Sample Output
+For each test case, your program must print
+communication between Earth and Mars or the                                    .
+WORKING HARD
+VACATION
+
+
+
+
+                    © 2020 Lockheed Martin Corporation. All Rights Reserved.
+

@@ -1,0 +1,84 @@
+{
+  "problemId": 383,
+  "year": 2025,
+  "slug": "cdrl-delivery-date",
+  "title": "CDRL Delivery Date",
+  "difficultyLevel": "4",
+  "points": 85,
+  "tags": [
+    "dates-times",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 735,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 18,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L4 hard, score 10/15; legacy 4/4, 85 points) with tags [dates-times, lockheed-martin] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 268: CDRL Delivery Date",
+    "problem_background": "A Contract Data Requirements List (CDRL] is an item that is due to the customer by a certain date.\nOften these dates are a certain number of calendar days before or after the date of a certain event.\nTeams must know not only by which date the item is due to the customer, but because the end dates\ncan fall on a weekend or holiday, the team must ensure the deliverable date is a valid workday.\nIn order to ensure that all documents are delivered on time, Lockheed Martin Enterprise Operations Is\ndeveloping a tool for planning out project deadlines, and your team has been asked to help.",
+    "problem_description": "Your program should calculate the date the CDRL is due, and if the date falls on a weekend (Saturday\nor Sunday] or holiday, the due date should be adjusted based on the following guidance. The CDRL will\nbe due either before or after a designated date of an event. The date of the event and whether the\nCDRL Is due before or after that event is given as input.\n\ne |faCDRL due date is due after the event, and the due date falls on a weekend or holiday, you\nwill need to adjust that date to be the closest non-holiday weekday after the previously\ncalculated due date.\n\ne |faCDRL due date is due before the event, and the due date falls on a weekend or holiday, you\nwill need to adjust that date to the closest non-holiday weekday before the previously\ncalculated due date.\n\ne |faCDRL due date is calculated to be a holiday which also falls on a Saturday or Sunday, the\nholiday observance date will need to be treated as a holiday.\n\no If a holiday falls on a Saturday, the holiday observance date will be the preceding Friday.\n\no If a holiday falls on a Sunday, the holiday observance date will be the following Monday.\nLockheed Martin has provided a list of holidays which are considered undeliverable dates. Some\nholiday dates are consistent every year, while others are dependent on a specific day in a month which\nmay change every year. Since your program will be used going forward, your program must account\nfor these different dates for any year. These holiday dates will need to be calculated dynamically\nduring your program's runtime. All the CDRLs are related to contracts that involve employees from\nmultiple different countries. So, holidays celebrated in a variety of countries are included in the list.\nBelow is the list of holidays that need to be evaluated during your program's CDRL due date\ncalculation.\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nCommemoration Day of CAM October 15\ngato |e",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline with three values, separated by a space. The three values are defined as follows:\no The date of the event in format YYYY/MM/DD.\no The word \"BEFORE\" or \"AFTER\" in all capital letters, which represents if the CDRL is\ndue before or after the event date.\no Apositive integer, which represents the number of days before or after the event date\nthat the CDRL Is due. 18\n2028/03/25 AFTER 71\n2025/10/03 BEFORE 104\n2028/04/22 AFTER 87\n2025/12/09 BEFORE 38\n2030/09/26 BEFORE 48\n2026/01/15 AFTER 100\n2028/09/28 AFTER 47\n2030/10/31 BEFORE 142\n2027/01/05 BEFORE 146\n2025/10/29 BEFORE 36",
+    "sample_output": "For each test case, your program must print the date the CDRL is due in the format YYYY/MM/DD. The\nmonth and day must contain two characters. If the CDRL date had to be adjusted due to being a\nweekend or holiday, print the adjusted due date with the word \"ADJUSTED [+/-] 'X' DAY(S)\" in all\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ncapital letters separated from the date by a space, where X is the number of days adjusted from the\noriginal calculated due date. If the date was only adjusted one day, state \"DAY\" rather than \"DAYS\".\n2028/06/05 ADJUSTED + 1 DAY\n2025/06/28 ADJUSTED - 1 DAY\n2028/07/18\n2025/10/38 ADJUSTED - 2 DAYS\n2030/08/08 ADJUSTED - 1 DAY\n2026/04/27 ADJUSTED + 2 DAYS\n2028/11/14\n2030/06/11\n2026/08/12\n2025/09/23\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 103,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

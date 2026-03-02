@@ -1,0 +1,68 @@
+                   From Lockheed Martin Code Quest Academy
+                                                 ®
+                                                               https://lmcodequestacademy.com
+
+
+Problem 231: Collision Flare Gun
+Difficulty: Easy
+
+Author: Carlos Sepúlveda, Orlando, Florida, United States
+
+Originally Published: Code Quest 2024
+
+Problem Background
+Lockheed Martin is testing two new compounds, with a consistency very similar to clay, that when they
+come into contact will ignite after a short delay and produce a very bright blue light capable of
+illuminating a large area and that can be visible from miles away. Since neither compound is
+                                             inary approach will be safer for use on ships compared to
+the flammable materials currently used to make flares.
+
+The tests have now moved on to various delivery methods that could potentially replace traditional
+flares in large ship vessels. You have been
+Two synchronized pneumatic guns will shoot the compounds into the air with predefined trajectories
+that will make them collide at a known point; as a result, they will ignite in the air after a short delay.
+
+Problem Description
+Once the compounds collide, we need to know their final velocity so we can know where exactly they
+will be in the air as they ignite. Using the formula for inelastic collisions below, your team needs to
+write a program that can determine this final velocity of the mixed compound given the initial
+velocities (𝑣1 and 𝑣2 ) and masses (𝑚1 and 𝑚2 ) of the two original compounds.
+                                                     𝑚1 𝑣1 + 𝑚2 𝑣2
+                                             𝑉=
+                                                      𝑚1 + 𝑚2
+
+Sample Input
+                                      received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line,
+containing the following values separated by commas:
+
+   •   A decimal value representing 𝑣1 , the initial velocity of the first compound in meters/second
+   •   A decimal value representing 𝑚1 , the mass of the first compound in kilograms
+   •   A decimal value representing 𝑣2 , the initial velocity of the second compound in meters/second
+   •   A decimal value representing 𝑚2 , the mass of the second compound in kilograms
+
+
+
+
+                                                           © 2024 Lockheed Martin Corporation. All Rights Reserved.
+                 From Lockheed Martin Code Quest Academy
+                                               ®
+                                                           https://lmcodequestacademy.com
+
+3
+1,2,3,4
+1,2.5,1.2,2.5
+1.1,2.2,3.3,4.4
+
+Sample Output
+For each test case, your program must print a single line containing the final velocity, in meters per
+second, of the combined mass. Round values to two decimal places and include any trailing zeroes.
+2.33
+1.10
+2.57
+
+
+
+
+                                                       © 2024 Lockheed Martin Corporation. All Rights Reserved.
+

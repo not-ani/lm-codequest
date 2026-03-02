@@ -1,0 +1,78 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Problem 57: Tic Tac Toe
+Difficulty: Hard
+Originally Published: Code Quest 2017
+Problem Background
+Tic Tac Toe is a classic game of logic where the placement of X's and O’s determines your ultimate
+fate! Okay, so maybe it isn’t that dramatic but it can be pretty frustrating to lose. The good news is
+that it is possible to calculate the best next move possible.
+Adversarial search is an area of artificial intelligence where the computer [Al] is planning ahead in a
+world where other agents (players, usually human] are planning against it. This is a common problem
+found in game theory. Simple games such as tic-tac-toe and checkers are known as zero-sum games
+of perfect information. Zero-sum games are games In which one player's gain Is exactly balanced by
+an equal loss to the other player. The most common artificial intelligence algorithm implemented for
+these types of games is called minimax. Minimax is an algorithm designed to look at the entire game-
+space and to minimize the possible losses in a worst case scenario. Because games, such as Tic-Tac-
+Toe, are zero-sum games, minimizing the loss condition will lead to an Al victory over the player (or in
+the worst case, a draw).
+Problem Description
+Minimax is evaluated using a tree of all possible board states from the current state of the game to all
+ending states. For example, at the start of a game of Tic-Tac-Toe, there are 9 child states [for one
+each move the Al can make}. Under each of those states are 8 more states representing the moves
+the opponent can make. The leaf nodes of the tree can be evaluated based upon whether the player
+won the game, had a draw game, or lost the game. These utility values are then calculated back up
+through the tree, minimizing values on the opponents turn (this assumes the opponent always plays
+the best possible move] and maximizing values on the Al’s turn. Then, if the Al always picks the
+highest value move, the Al is playing perfectly for the given state of the game board.
+The logic for calculating the minimax score for a particular state of tic-tac-toe is as follows:
+
+e lf the Al won the game: +1
+
+e lf the Al lost the game: -1
+
+e lf the game was a draw: 0
+
+e lf it's the Al’s turn and the game isn't over: choose the maximum value all of child nodes
+
+e lf it's the opponent's turn and the game isn’t over: choose the minimum value of all child nodes
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Jon has been losing a lot of tic-tac-toe games recently. He's asked you to make him a program where
+he can input the current state of the board and have the artificial intelligence tell him the best move to
+he should make for his current situation. Assume Jon is always X’s and the opponent is always O's. X
+plays first.
+To pick the best move for Jon use the following logic:
+e |fthere’s a winning move, pick it
+e Otherwise, pick the highest scoring move based upon the minimax algorithm
+e If two moves have the same score or are otherwise equivalent, such as two winning moves, use
+the following ranking of the Tic-Tac-Toe spaces to determine which one should be used:
+1 2 3
+4 6
+7 8 9
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Three lines that each contain three characters, representing the Tic-Tac-Toe board. Asterisks
+are empty spaces.
+2
+00X
+X*O
+*AK
+2K KK
+2K KK
+2K KK
+Sample Output
+Your program should output the board with the optimal move played as calculated by the minimax
+algorithm.
+00X
+X*O
+X*X
+X**
+2K KK
+2K KK
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

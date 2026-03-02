@@ -1,0 +1,82 @@
+{
+  "problemId": 299,
+  "year": 2023,
+  "slug": "the-bottom-line",
+  "title": "The Bottom Line",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 81.78,
+  "tokenCount": 302,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "sales between the two companies.",
+    "In both of the first two cases, X should be a positive integer indicating the difference in sales between"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 2/15; legacy 2/4, 10 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 200: The Bottom Line",
+    "problem_background": "Competition is key in business! The bottom line Is, if sales are up, companies are happy. The top two\naircraft companies have just reported their sales for the year. Who will come out on top?",
+    "problem_description": "Your program should compare the number of aircraft sold by each company and determine who sold\nthe most aircraft. Your program will be given two numbers, representing the number of aircraft sold\nby Cassowary Craft and Lead Balloons Ltd, respectively. It should then print a report comparing the\nsales between the two companies.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line,\ncontaining two positive integers, representing:\n\ne The number of aircraft sold by Cassowary Craft\n\ne The number of aircraft sold by Lead Balloons Ltd\n3\n22 9\n6 14\n12 12",
+    "sample_output": "For each test case, your program must print a single line of text, as follows:\n\ne lf Cassowary Craft sold more aircraft, print \"Cassowary Craft sold X more aircraft\"\n\ne |f Lead Balloons Ltd sold more aircraft, print \"Lead Balloons Ltd sold X more aircraft\"\n\ne lf both companies sold the same number of aircraft, print \"Cassowary Craft and Lead Balloons\n\nLtd sold the same number of aircraft\"\nIn both of the first two cases, X should be a positive integer indicating the difference in sales between\nthe companies.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nCassowary Craft sold 13 more aircraft\nLead Balloons Ltd sold 8 more aircraft\nCassowary Craft and Lead Balloons Ltd sold the same number of aircraft\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

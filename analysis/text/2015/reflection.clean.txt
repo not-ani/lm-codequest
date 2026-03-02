@@ -1,0 +1,119 @@
+=== PAGE 1 ===
+Problem 19: Reflection MK | 4
+Problem Background
+Reflections — you deal with them on a daily basis when you look in the mirror or drive a car. In your
+math classes, you may have dealt with functions that get reflected. Today, we will be dealing with
+pictures that will be reflected (sort of).
+
+Problem Description
+You will be given a picture built out of ASCII characters, and you will be asked to build the reflection of
+the picture you are given in one of three ways:
+
+e Around the x axis: for this type of reflection, you will flip the picture up and down. Be careful
+not to add extra spaces at the ends of lines during this type of reflection.
+
+e Around the y axis: for this type of reflection, you will flip the picture left and right. Since the
+starting picture will be left justified, your reflected picture should be right justified.
+
+e Around the line y=x: for this type of reflection, the x values and y values are switched. This type
+of reflection is how you find the inverse of a function in mathematics. For our purposes, the
+origin will be the top Left of the picture.
+
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+
+e A positive number N representing how tall the picture is.
+
+e Nines, containing the picture. The lines may vary in length, so you will need to take this into
+account when preforming the reflection.
+
+e The last line of the test case will contain one of these three strings:
+
+o X-if you should reflect the picture up and down.
+
+o Y-ifyou should reflect the picture left and right.
+
+o INVERSE - if you should switch the x and y values.
+
+© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+3
+19
+1\ _/!\
+!! Ir \
+!! Ir \
+!! trot
+!! trot
+!! trot
+!! trot
+!! trot
+!! I! /
+!! I! /
+1/ \!/
+—\O BL
+! 1/
+/0000 0000 0000 0000 /!
+/00000000000000000000000/ /
+/00000000000000000000000/ /
+/C=__ /_/
+X
+6
+/___| | | /__ \ I} | —\ | | | |
+| | — Ill! tl ll. — IL tl) Ie —!l!—_l|
+| | J-\/J 2 VU_ENI LT TILLEY ew tet) La LN LI I 7 I
+Pll) tcl t 7 PIT Ir) LANL NIL PENN OT CI KML LI
+\ NY NV LIN VAL LIVIN IE WAL VL_LILIVAL_C)
+Y
+8
+_>-. _ oS
+>-.\.-'_ UO -/
+yt NVI" Ks
+S/S/\/S \J NY (DN
+\ \/ \/ \S!IL (D/
+J N\A OR
+ele ee
+>-' "=<
+INVERSE
+Sample Output
+Your program should print the appropriate picture after the specified reflection.
+© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+/C=_
+/00000000000000000000000/ /
+/00000000000000000000000/ /
+/0000 0000 0000 0000 /!
+ee !/
+_\
+'/ \!/
+!! _!! /
+!! Il /
+!! trot
+!! trot
+!! trot
+!! trot
+!! trot
+!! tr\
+!! tr \
+!\ _/!\
+| | || \_ | tI \_/ [| |
+Plo tI LT LI ed I LI I | |
+PIlo-//bIL/\_L47 2 PIE ILE NLL TL LL LN PCL NL | |
+IN \« [LC] OVA EE LEN EW IT LT TIE EZ Ie Le ILL I
+VN AIL ZANT IEW IATL ENA JAIL LN ZN
+> >»
+-- /\ --
+\VV/\./
+-"\/.-
+_\/\/_
+_/\IN\_
+-/\.-
+/\/.\
+w <tl<e >
+cK, re.
+— -C-L
+, DD"
+\/
+© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.

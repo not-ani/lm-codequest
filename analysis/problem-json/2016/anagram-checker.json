@@ -1,0 +1,83 @@
+{
+  "problemId": 5,
+  "year": 2016,
+  "slug": "anagram-checker",
+  "title": "Anagram Checker",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.61,
+  "tokenCount": 353,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 18,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 6/15; legacy 2/4, 20 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nAnagrams\nProblem 28: Anagram Checker C\nProblem Background SILENT\nAn anagram is a type of word play, the result of rearranging the letters of a\nword or phrase to produce a new word or phrase using all of the original letters exactly once. For\nexample, the word STOP can be rearranged into the words TOPS and POTS. An individual who creates\nanagrams is called an \"anagrammatist.\"",
+    "problem_background": "",
+    "problem_description": "You have been hired by Anagrammy to create an anagram checker program that they can use to\ndetermine whether words submitted by their users are anagrams or not, for the purposes of\ndetermining a monthly contest winner. Anagrammy only wants to check word anagrams in their\nanagram checker, and not deal with phrases, for their first release. Anagrammy needs your help in\norder to officially release their website. Keep in mind that in order to really be considered an anagram,\nthe two words have to be different!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include a single line containing two\nwords separated by a pipe character (|). Words will contain uppercase letters only.\n11\nSTOP | POTS\nADMIRER|MARRIED\nCAT | DOG\nCREATIVE | REACTIVE\nLISTEN | SILENT\nANGERED| ENRAGED\nELVIS| LIVES\nRUN|FLY\nDEDUCTIONS | DISCOUNTED\nPATERNAL | PARENTAL\nMIKE|MIKE",
+    "sample_output": "For each test case, your program should identify if the words are anagrams or not. If they are, your\nprogram should print the words as they were read from the input, followed by \"= ANAGRAM\",\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nOtherwise, your program should print the words as they were read from the input, followed by \" = NOT\nAN ANAGRAM\".\n\nSTOP|POTS = ANAGRAM\nADMIRER|MARRIED = ANAGRAM\nCAT|DOG = NOT AN ANAGRAM\nCREATIVE|REACTIVE = ANAGRAM\nLISTEN|SILENT = ANAGRAM\nANGERED|ENRAGED = ANAGRAM\nELVIS|LIVES = ANAGRAM\nRUN|FLY = NOT AN ANAGRAM\nDEDUCTIONS|DISCOUNTED = ANAGRAM\nPATERNAL|PARENTAL = ANAGRAM\nMIKE|MIKE = NOT AN ANAGRAM\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,89 @@
+{
+  "problemId": 192,
+  "year": 2019,
+  "slug": "bring-john-glenn-home",
+  "title": "Bring John Glenn Home",
+  "difficultyLevel": "4",
+  "points": 210,
+  "tags": [
+    "algebra",
+    "cryptography"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 90.18,
+  "tokenCount": 459,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "data-management-and-aggregation",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "grid-simulation",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 9/15; legacy 4/4, 210 points) with tags [algebra, cryptography] and secondary signals in [Cryptography And Encoding, Data Management And Aggregation, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Grid Simulation, Record Aggregation using Array List, Hash Map, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Zero-value handling; Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 151: Bring John Glenn Home",
+    "problem_background": "-American woman\nworking at NASA during the Mercury missions. At that time in history, computers were still\n lex calculations to\nensure that missions were executed successfully. Despite her crucial contributions to the program,\nJohnson faced a great deal of discrimination from her colleagues. Only recently have Johnson and her\nfellow African-American colleagues received due recognition for their work in space exploration; she\nwas awarded the Presidential Medal of Freedom in 2015, and the Congressional Gold Medal in 2019.\nKatherine Johnson died in 2020 at the age of 101.\n\nIn one key scene of the movie, Johnson descr",
+    "problem_description": "t, you solve the equation for the given initial values,\nthen step to the next value based on the slope of the line calculated.\n\n sin(𝑥)\n 𝑦 = 𝑓(𝑥) = ∫ 𝑑𝑥\n 𝑥\n\nthis function, which is:\n sin(𝑥)\n 𝑓 ′ (𝑥) =\n 𝑥\n\n 𝑦𝑛 = 𝑦𝑛−1 + ℎ ∗ 𝑓 ′ (𝑥𝑛−1 )\n\nIn this formula, 𝑥 and 𝑦 represent coordinates on a grid, and ℎ is the step size used for the\napproximation; the amount by which 𝑥 increases during each step\nstart with a set of initial values, 𝑥0 and 𝑦0 . Whenever the value for 𝑥 is 0, assume that 𝑓 ′ (0) = 1.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n using the initial values of:\n𝑥0 = −1.5𝜋, 𝑦0 = −2, ℎ = .3.\n\nThis table and chart show how the values of 𝑥 and 𝑦 change following each step of the equation, and\nhow they compare to the actual solution to this equation.\n sin 𝑥𝑛−1\n 𝑛 𝑦𝑛 = 𝑦𝑛−1 + ℎ ∗ ( ) 𝑥𝑛 = ℎ + 𝑥𝑛−1\n 𝑥𝑛−1\n 0 -2 -1.5 = -4.7124\n 1 -2.0637 -4.4124\n 2 -2.1286 -4.1124\n 3 -2.1888 -3.8124\n 4 -2.2377 -3.5124\n 5 -2.2687 -3.2124\n 6 -2.2753 -2.9124\n\nformula given above.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line, with\nthe following values, separated by spaces:\n\n • 𝑥0 , a number representing the initial 𝑥 value.\n • 𝑦0 , a number representing the initial 𝑦 value.\n • ℎ, a number representing the constant step value.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n • 𝑛, a positive integer representing the total number of iterations to perform.\n2\n1 5 0.5 6\n-.54 0 0.01 8",
+    "sample_output": "For each test case, your program must print a single line containing the value of 𝑦𝑛 , the value of 𝑦\nobtained after performing 𝑛 iterations. Values should be rounded to 3 decimal places, not including\nany trailing zeroes.\n6.074\n0.077\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

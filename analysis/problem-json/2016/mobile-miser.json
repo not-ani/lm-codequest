@@ -1,0 +1,80 @@
+{
+  "problemId": 85,
+  "year": 2016,
+  "slug": "mobile-miser",
+  "title": "Mobile Miser",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "money"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.72,
+  "tokenCount": 373,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 25,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "Problem 29: Mobile Miser E>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 2/4, 10 points) with tags [money] and secondary signals in [Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 29: Mobile Miser E>\n\n'ee —",
+    "problem_background": "Nobody likes a miser! Whether you are riding in a cab or eating out, tipping is something that service\nindustry workers count on for their livelihood. However, sometimes people do the math wrong in their\nheads, and workers that did a good job get stuck with a tip that's too little. Your task is to help stop\nthis bad mental math epidemic.",
+    "problem_description": "Your program will read a file with various bill amounts from fine dining restaurants and calculate the\ngratuity as a percentage of the bill. As is customary in U.S. restaurants, gratuity typically ranges from\n15%-20% of the bill, so your program needs to calculate the gratuities at the 15%, 18% and 20% levels\n(rounded to the nearest cent) and display this in the output. You will get no points for claiming bad\nservice and leaving a 0% tip on the bill!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include a single line containing the\namount of the bill, formatted with a leading dollar sign ($] and two decimal places.\n4\n$73.26\n$16.38\n$89.34\n$287.36",
+    "sample_output": "For each test case, your program should print four lines of text, as follows:\n\ne The phrase \"Total of the bill: \", followed by the bill amount, as provided in the input\n\ne The phrase \"15% = $\", followed by the calculated 15% tip.\n\ne The phrase \"18% =$\", followed by the calculated 18% tip.\n\ne The phrase \"20% =$\", followed by the calculated 20% tip.\nFor all values, round to two decimal places and include any trailing zeroes.\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\nTotal of the bill: $73.26\n\n15% = $10.99\n\n18% = $13.19\n\n20% = $14.65\n\nTotal of the bill: $16.38\n\n15% = $2.46\n\n18% = $2.95\n\n20% = $3.28\n\nTotal of the bill: $89.34\n\n15% = $13.40\n\n18% = $16.08\n\n20% = $17.87\n\nTotal of the bill: $287.36\n\n15% = $43.10\n\n18% = $51.72\n\n20% = $57.47\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

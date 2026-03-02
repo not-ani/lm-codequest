@@ -1,0 +1,84 @@
+{
+  "problemId": 52,
+  "year": 2016,
+  "slug": "gcas",
+  "title": "GCAS",
+  "difficultyLevel": "3",
+  "points": 60,
+  "tags": [
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 94.89,
+  "tokenCount": 538,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 35,
+  "sampleOutputLines": 16,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 39,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 3/4, 60 points) with tags [machine-learning] and secondary signals in [Machine Learning And Classification, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 35 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~39 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 34: GCAS",
+    "problem_background": "Pilots have a lot to think about! In order to make their job a bit easier, you have been tasked to\ndevelop a \"Ground Collision Avoidance System\" (GCAS] for the brand new F-X program. This system is\nresponsible for providing an audible warning to the pilot if they are in danger of colliding with the\nground. To do this, the GCAS maintains digital maps of terrain data and predicts the aircraft's flight\npath.",
+    "problem_description": "As soon as the aircraft takes off, the GCAS becomes active. Your program will be responsible for\nreading sensor data containing the current altitude of the aircraft as well as the ground elevation\nalong the aircraft's current path. You will use this data to decide how the GCAS will interact with the\npilot.\nThe GCAS is a predictive tool - meaning it can't know what the pilot intends to do in the next time unit.\nTherefore, its best guess is to calculate the change In altitude that the aircraft experienced in the\ncurrent time unit and assume that the same change will happen in the next time unit.\nThe GCAS should work like this:\n\ne If the system thinks that the aircraft will crash in the next time unit, it should print \"PULL UP!\"\n\ne lf the system does not anticipate a crash but the aircraft is 500 ft. or less above the current\nground elevation, it should print \"Low Altitude!\"\n\ne lf the system does not anticipate a crash and the aircraft has more than 500 ft. of altitude above\nthe current ground elevation, it should print \"ok\".",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Apositive integer N representing how long the flight is in time units.\n\ne N lines, each containing the current altitude of the plane as well as the next time unit's ground\nelevation separated by a comma.\n\ne The aircraft has 0 altitude at takeoff, and the ground elevation at takeoff and in the first time\nunit is 0. You will need these values for your calculations in the first time unit. Remember that\nyour program will be reading current altitude but future ground elevation.\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n1\n10\n500, 300\n1000,500\n1250,750\n1500,1250\n1500,1750\n2000,1750\n2500, 2000\n2250, 2100\n2150,1800\n1900 ,1000\n\n3000\n\n2500\n\n2000\n\n1500\n\n1000\n\n500\n\n)\n2 3 4 5 6 7 8 9 10 11\n—HAltitude 0 500 1000 1250 1500 1500 2000 2500 2250 2150 1900\n—t—Elevation 0 0 300 500 750 1250 1750 1750 2000 2100 1800 1000\nGraph of Example Data\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===",
+    "sample_output": "For each of the N time units in the aircraft's flight, the GCAS should print one of the following lines\naccording to the rules given above:\n\ne PULL UP!\n\ne Low Altitude!\n\ne ok\nLow Altitude!\nok\nok\nok\nPULL UP!\nLow Altitude!\nok\nPULL UP!\nLow Altitude!\nLow Altitude!\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

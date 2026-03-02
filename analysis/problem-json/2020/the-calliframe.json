@@ -1,0 +1,82 @@
+{
+  "problemId": 118,
+  "year": 2020,
+  "slug": "the-calliframe",
+  "title": "The Calliframe",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 84.84,
+  "tokenCount": 360,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 27,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "• A word or phrase should be between 5 and 32 characters, inclusive."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 3/4, 50 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 6: The Calliframe",
+    "problem_background": "Maelo is a visual artist known for creating calligrams - an image\ncreated from words or phrases related to the subject being depicted.\nArtists are always trying to innovate and come up with new designs,\nhowever, and Maelo has an idea for a new art trend: The Calliframe. A\nCalliframe is an art frame in which the design is a word or phrase that\ncan be read forward and backward around the frame.",
+    "problem_description": "Maelo r\nphrase to determine if it can be used to form a Calliframe according to these rules:\n\n • A word or phrase should be between 5 and 32 characters, inclusive.\n • Only uppercase and lowercase letters are valid characters.\n\nIf a word or phrase meets these rules, your program should build the layout of the Calliframe. A\nCalliframe is a square in which the first and last letters of the word or phrase appear on the corners.\nThe word or phrase will read forwards when read across the top and down the left side of the frame,\nbut will read backwards when read across the bottom or down the right side of the frame. The interior\nof the frame should contain only spaces.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a word or phrase to be evaluated. These may contain any printable US ASCII character.\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n5\nCodeQuest\nAir\nProgramming\nLov3 is 1n 7he @ir\nThe Black Mamba",
+    "sample_output": "For each test case, your program must determine if the word or phrase can be made into a Calliframe\n . If it\ncan, print the resulting layout of the Calliframe as described above.\nCodeQuest\no s\nd e\ne u\nQ Q\nu e\ne d\ns o\ntseuQedoC\nNot a Calliframe\nProgramming\nr n\no i\ng m\nr m\na a\nm r\nm g\ni o\nn r\ngnimmargorP\nNot a Calliframe\nNot a Calliframe\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

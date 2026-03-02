@@ -1,0 +1,92 @@
+{
+  "problemId": 354,
+  "year": 2024,
+  "slug": "air-terminator-control",
+  "title": "Air Terminator Control",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "dates-times",
+    "lockheed-martin",
+    "machine-learning"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.52,
+  "tokenCount": 606,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "data-management-and-aggregation",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 52,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "o At least 12 data points: LOW",
+    "o At least 24 data points: MEDIUM",
+    "o At least 36 data points: HIGH",
+    "o At least 4 continuous data points: LOW",
+    "o At least 8 continuous data points: MEDIUM",
+    "o At least 12 continuous data points: HIGH",
+    "o Entered on at least 4 separate occasions: MEDIUM",
+    "o Entered on at least 8 separate occasions: HIGH"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 8/15; legacy 4/4, 75 points) with tags [dates-times, lockheed-martin, machine-learning] and secondary signals in [Machine Learning And Classification, Data Management And Aggregation, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 52 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 246: Air Terminator Control",
+    "problem_background": "You're working with Lockheed Martin Missiles & Fire Control and the Royal Air Force to develop an\nartificial intelligence system to monitor protected airspace around the British Isles. While eventually\nthe system will be able to make judgements about encroaching aircraft on its own, it needs to be\ntrained to know what to look for first. For now, your team is going to write an algorithm that uses a\nchecklist system to determine the threat level of an aircraft. The system will eventually compare these\nassessments with those made by security analysts to determine how to make assessments of its own.",
+    "problem_description": "The AI system and your algorithm will be provided with tracking information for a series of aircraft that\nhave been observed flying in and around protected airspace. Every 15 minutes, the radar system\nreports the aircraft that are currently within that protected airspace. Your data will consist of the\ntimes at which each aircraft was observed. Gaps in these times for example, if an aircraft was\nobserved at 01:00 and again at 01:30, but not at 01:15 indicate that the aircraft left, then re-entered\nprotected airspace.\n\nUsing this information, you must determine the threat level associated with that aircraft (NONE, LOW,\nMEDIUM, or HIGH) using the following criteria:\n\n • If the aircraft's transponder identifies it as a friendly aircraft, it poses no threat (NONE).\n Otherwise, the aircraft has a minimum threat level of NONE, but that may be increased by other\n conditions in this list.\n • The total number of data points within protected airspace affects the minimum threat level:\n o At least 12 data points: LOW\n o At least 24 data points: MEDIUM\n o At least 36 data points: HIGH\n • The length of the longest continuous series of data points within protected airspace affects the\n minimum threat level:\n o At least 4 continuous data points: LOW\n o At least 8 continuous data points: MEDIUM\n o At least 12 continuous data points: HIGH\n • The number of times the aircraft entered protected airspace affects the minimum threat level:\n o Entered on at least 4 separate occasions: MEDIUM\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n o Entered on at least 8 separate occasions: HIGH",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing the following values, separated by a space:\n o A Boolean value indicating if the aircraft is (TRUE), or is not (FALSE), identified as\n friendly\n o A positive integer, N, representing the number of data points recorded for the aircraft\n • N lines, each containing a time in 24-hour HH:MM format, representing the times at which the\n aircraft was observed within protected airspace. Times are given in chronological order and\n have a minimum interval of 15 minutes.\n\nDue to the length of the sample input, it is presented on the next page to avoid breaking across pages.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n4\nTRUE 6\n12:00\n12:15\n12:30\n12:45\n13:00\n13:15\nFALSE 6\n12:00\n12:15\n12:30\n12:45\n13:00\n13:15\nFALSE 14\n09:15\n09:30\n09:45\n11:00\n11:15\n11:30\n11:45\n12:00\n12:15\n12:30\n12:45\n15:30\n15:45\n16:00\nFALSE 9\n07:15\n07:45\n08:30\n09:00\n11:00\n12:15\n13:45\n14:30\n15:00",
+    "sample_output": "For each test case, your program must print a single line containing one of the words NONE, LOW,\nMEDIUM, or HIGH, representing the threat level presented by the aircraft.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nNONE\nLOW\nMEDIUM\nHIGH\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

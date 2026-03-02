@@ -1,0 +1,86 @@
+{
+  "problemId": 345,
+  "year": 2024,
+  "slug": "searching-for-a-sign",
+  "title": "Searching for a Sign",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "lockheed-martin",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 582,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 12,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Case sensitivity and normalization",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "up to three words before the keyword and up to five words after the keyword, all within the same",
+    "• R lines containing the reference text to be searched against. Lines may contain up to 80"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 9/15; legacy 3/4, 50 points) with tags [lockheed-martin, strings] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Case sensitivity and normalization; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 237: Searching for a Sign",
+    "problem_background": "- near daily\nbasis -\nto scan through large amounts of text in order to find sentences that include that keyword. Most\nsearch engines help the user to determine ho\ncontext - the text surrounding the keyword that provides additional information as to what is being\ndiscussed.",
+    "problem_description": "Information Technology division to help create a\nnew search engine for company policies, news articles, and other internal information. To try to\nimprove the performance of the search engine, your team will conduct several searches on common\nsearch terms in advance, then save the results of those searches to be presented to users whenever\nthey wish to do a search using those same terms.\n\nYour search engine will need to provide context with each of its search results, highlighting the search\nkeyword within that context. Your team has decided that the best way to provide this context is to show\nup to three words before the keyword and up to five words after the keyword, all within the same\nsentence. The keyword itself should be highlighted by placing asterisks on either side of it.\n\nFor example, if someone were to use the search engine on the previous paragraph to search for the\n\n in this sentence, so we include both of those words. The\n\n ame *sentence.*\n\nthere is more to the sentence in the corresponding direction.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nIn the event that the keyword appears more than once in a sentence, treat each appearance as a\nseparate search result, with its own context (which may include a non-highlighted keyword). For\nexample, searching that same pa\nsentence:\n\n Your\n\nwords by spaces or the start or end of a line. A sentence ends with a period (.), question mark (?), or\nexclamation point (!). Remember to ignore punctuation when searching for keywords, however; note\nthe second example above\nthe sentence.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, R, representing the number of lines of reference text\n • R lines containing the reference text to be searched against. Lines may contain up to 80\n characters each, including letters, spaces, and punctuation symbols. Sentences may be spread\n across multiple lines of text.\n • A line containing a single keyword to search for within the reference text. Keywords contain\n lowercase letters only. Searches are not case-sensitive.\n1\n4\nThis is a sample sentence within a sample paragraph. All of this is\nfurther held within a sample input. Below this is the section about\nthe sample output. Remember that your program must work on this sample\ninput and output as well as the secret, \"official\" input and output.\nsample",
+    "sample_output": "For each test case, your program must print the search results for the given keyword, one result per\nline, in the order in which they appear in the reference text. Results should contain an appropriate\namount of context, as described above, and should highlight the keyword with asterisks (*). Text\nshould otherwise remain as shown in the reference text.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\nThis is a *sample* sentence within a sample paragraph.\n...sentence within a *sample* paragraph.\n...held within a *sample* input.\n...section about the *sample* output.\n...work on this *sample* input and output as well...\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

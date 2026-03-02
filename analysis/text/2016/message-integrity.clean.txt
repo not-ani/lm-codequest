@@ -1,0 +1,100 @@
+=== PAGE 1 ===
+: Exclusive-OR gate
+Problem 36: Message Integrity |
+a Ds Output
+a . Input,
+jofif tr |
+Problem Background rifof 1 |
+yi] o |
+You are on vacation in orbit around the planet Neptune. You are having so much
+fun that you are willing to let your inhibitions fly away with the solar wind and take a selfie to send to
+your relatives on Earth. Your space phone can send the image to Earth; however, since Neptune and
+Earth are so far away from each other, radiation interference can corrupt the data. Furthermore, in
+order to not tie up the space phone network, data must be sent in small chunks. Luckily for you,
+technology has advanced to the point that messages are received in the order they are sent. Because
+of the potential for interference, the space phone receiver on Earth may need to ask your space phone
+for parts of the image multiple times depending on interference and data corruption. Aspace phone
+company, Luca Industries, uses the Patriot Protocolto ensure message integrity.
+Problem Description
+Each Message [M] from your phone has Information [I] and a Remainder (R). Together they form what
+is known as the Luca Industries Data Chunk.
+The Luca Industries Data Chunk
+$a nnn nnn nn ne nee ene nee ee ee eee t
+| Message |
+| Information | Remainder |
+}1 1 12 0 12 1 1 06'f]0 060 1 |
+ee eo
+The protocol provides a way for the message to the receiver to ensure with a high degree of certainty
+that there was no data corruption. This is done by adding extra digits [the remainder] to the end of the
+message.
+The sender and receiver of any transmission using the Luca Industries Patriot Protocoluse a pre-
+defined polynomialas part of the protocol. We call this the Patriot Protocol Polynomial, or P3 for
+short. Forthis problem, your P3 Is:
+1011
+When sending a message from your space phone, this polynomialis used to determine the remainder
+to append to the information for each message. This is done using binary long division of the message
+by the polynomial. The length of the remainder is the length of the polynomial minus one.
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+Encoding
+The following example shows how we would encrypt the data 11101110 using the Patriot Protocol:
+Data Remainder
+}1 1 12 0 12 14 1 0/0 08 @f
+}1 08 1 1 | | <- P3
+}e@ 1 0 1 12 1 1 0/0 8 @f
+| 1 011 | | <- PB
+|e ® @ @ @ 1 1 0/808 8 @f|
+| 1 @ afi | <- P3
+|e ® @ @ @ @® 1 1/1 0 @f
+| 1 of]1 1 | <- P3
+|e ® @ @ @ @© @ 1/80 1 @f
+| 1|/e 1 1a <- PB
+|}e@ ® @ @ @ @© @© @|8@ @ 1| <- Remainder
+The remainder 001 is then appended to the message yielding the Luca Industries Data Chunk
+11101110001
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+Decoding
+The receiving side performs the same binary long division. If the data integrity was maintained, there
+should be no remainder after division. Otherwise, we can assume there was data corruption during
+transmission.
+Data Remainder
+}1 1 12 0 12 14 1 0/0 08 14]
+}12 @ 1 1 | | <- PB
+}e@ 1 0 1 12 14 14 0/0 08 14]
+| 1 @® 1 41 | | <- PB
+|e ® @ @ @ 1 1 0/808 8 14]
+| 1 @ 1/1 | <- PB
+|}e ® @ @ @ @® 1 1/1 0 14
+| 1 @{|1 1 | <- PB
+|e ® @ @ @ @© @ 14/80 1 14
+| 1|/e@ 2 1 |) <- P3
+}e ® @ @ @ @ @ @/0@ @ @| <- All zeroes!
+Notice that the P3 always slides to a positionwhere Its leftmost bit is beneath the leftmost bit in the
+data that contains a1. Also notice that the divisionis done using the exclusive or function on the bits
+of the data and the P3 {meaning a 1 results if either the P3 or the data contains a 1, but not if both or
+neither do).
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle 11 digit pre-encoded Luca Industries Data Chunk.
+5
+11001101110
+10000111010
+10101011110
+10000110111
+11001111000
+Sample Output
+For each test case, your program should either output "ok" if the data was not found to be corrupt, or
+"corrupt" if it was.
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 4 ===
+ok
+corrupt
+corrupt
+corrupt
+ok
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved

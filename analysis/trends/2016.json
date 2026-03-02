@@ -1,0 +1,96 @@
+{
+  "year": 2016,
+  "problem_count": 17,
+  "average_estimated_minutes": 31.6,
+  "top_primary_topics": [
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 4,
+      "percentage": "23.5%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "topic": "recursion-and-backtracking",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "topic": "sorting-and-ordering",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "topic": "arrays-and-indexing",
+      "count": 1,
+      "percentage": "5.9%"
+    },
+    {
+      "topic": "simulation-and-state",
+      "count": 1,
+      "percentage": "5.9%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 6,
+      "percentage": "35.3%"
+    },
+    {
+      "pattern": "direct-implementation",
+      "count": 4,
+      "percentage": "23.5%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 4,
+      "percentage": "23.5%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "pattern": "grid-simulation",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "pattern": "record-aggregation",
+      "count": 3,
+      "percentage": "17.6%"
+    },
+    {
+      "pattern": "binary-bit-logic",
+      "count": 2,
+      "percentage": "11.8%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 6,
+      "percentage": "35.3%"
+    },
+    {
+      "difficulty": "3",
+      "count": 8,
+      "percentage": "47.1%"
+    },
+    {
+      "difficulty": "4",
+      "count": 3,
+      "percentage": "17.6%"
+    }
+  ]
+}

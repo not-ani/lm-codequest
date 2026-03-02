@@ -1,0 +1,43 @@
+- www.lmcodequestacademy.com
+
+Problem 92: Caught Speeding
+
+Problem Background
+You are driving a little too fast, and a police officer pulls you over.
+He needs to determine how big your speeding ticket should be;
+
+happens to be your birthday.
+
+Problem Description
+Your program should compute the ticket you are going to receive based on the speed you were
+travelling:
+
+ • If your speed is between 61 and 80 inclusive, you get a small ticket.
+ • If your speed is 81 or higher, you get a big ticket.
+
+If today is your birthday, all of these numbers are increased by 5 (for example, you can drive up to 65
+without getting a ticket).
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will consist of a single line,
+including two values separated by spaces:
+
+ • A positive integer representing your speed
+3
+60 false
+82 false
+83 true
+
+Sample Output
+For each test case, your program must print a single line, as follows:
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+
+ • Print
+no ticket
+big ticket
+small ticket
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

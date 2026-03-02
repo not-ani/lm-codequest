@@ -1,0 +1,80 @@
+{
+  "problemId": 188,
+  "year": 2021,
+  "slug": "thats-odd",
+  "title": "That's Odd",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 73.17,
+  "tokenCount": 147,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 3/15; legacy 2/4, 15 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 132:",
+    "problem_background": "Checking to see if a number is even or odd is a surprisingly common task in computer programming.\nFor example, languages that do not provide Boolean data types can use even or odd integers in place\nof true or false.",
+    "problem_description": "Write a program that can determine if a number is even or odd. Even numbers are integers that are\nevenly divisible by 2 - that is, no remainder is left after the division. Any integer that is not even is odd.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining an integer.\n3\n0\n1\n2",
+    "sample_output": "For each test case, your program must print\neven, or .\nEVEN\nODD\nEVEN\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

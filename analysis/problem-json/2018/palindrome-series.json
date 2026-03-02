@@ -1,0 +1,81 @@
+{
+  "problemId": 95,
+  "year": 2018,
+  "slug": "palindrome-series",
+  "title": "Palindrome Series",
+  "difficultyLevel": "2",
+  "points": 35,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 79.39,
+  "tokenCount": 259,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 2/4, 35 points) with tags [strings] and secondary signals in [Arrays And Indexing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 76: Palindrome Series\nProblem Background Ba ndl\nA palindrome Is a word, a number, or a sequence of symbols or I Rina W\nelements which reads the same forward or backward [case is not\nsensitive meaning 'a' is the same as 'A'].\nFor example, the following are palindromes:\n\ne Madam\n\ne Civic\n\ne AbBa\n\ne §123321\n\ne = $a3*3A$",
+    "problem_background": "",
+    "problem_description": "You have been tasked to write a program to determine whether a given series of words, numbers, or\nsequences of symbols or elements are all palindromic.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Aline containing a positive integer N representing the number of words that follow.\n\ne N lines, each containing a word, a number, or a sequence of symbols or elements.\n2\n4\nMadam\nAbBa\n123321\n$a3*3A$\n5\nRadar\naBAb\nsagas\nwoW\n12345\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "For each test case your program should print one of the following:\n\ne lf every item in the series is a palindrome, print: True\n\ne lf not every item in the series is a palindrome, print: False - n1, n2, ...\nWhere n1, n2, and so on are the non-palindromic items found in the series. The first item in the series\nshould be number 1.\nTrue\nFalse - 2, 5\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,85 @@
+{
+  "problemId": 70,
+  "year": 2015,
+  "slug": "leap-year",
+  "title": "Leap Year",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "dates-times"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.11,
+  "tokenCount": 362,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Leap-year or calendar boundaries",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "to correct the difference between the calendars.",
+    "telling the difference between common years and leap years:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 9/15; legacy 2/4, 10 points) with tags [dates-times] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Leap-year or calendar boundaries; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 13: Leap Year\nFEBRUARY 2012\n5 67 8 9 1011\n19 20 21 22 23 24 25\nProblem Background aaa\nNot all years are created equal. Every now and then [approximately every four years], we get an extra\nday to enjoy because of a leap year. Leap years occur because we need to keep the calendar year in\nsync with the astronomical year [which is 365.24 days long], so we insert an extra day (February 29th]\nto correct the difference between the calendars.",
+    "problem_background": "",
+    "problem_description": "Most of the world uses the Gregorian calendar to keep track of the calendar year. The Gregorian\ncalendar was first used in the year 1582, so there were no leap years before that time. Under this\ncalendar system, years that are not leap years are called common years. Here is the pseudo code for\ntelling the difference between common years and leap years:\ne lf the year is prior to 1582, then it is a common year\ne Else if the year Is not divisible by 4 then it is a common year\ne Else if the year Is not divisible by 100 then it is a leap year\ne Else if the year Is not divisible by 400 then it is a common year\ne Else the year is a leap year\nYour task is to write a program that will tell whether or not a given year was a leap year.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive integer, N, representing the number of years that will follow.\ne Nines, each containing one year per line.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n1\n1984\n3\n1999\n2001\n4000",
+    "sample_output": "For each test case, your program should output one line containing Yes if the year was (or will be] a\nleap year, or No if the year was not a leap year.\nYes\nNo\nNo\nYes\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

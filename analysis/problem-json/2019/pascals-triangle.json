@@ -1,0 +1,83 @@
+{
+  "problemId": 96,
+  "year": 2019,
+  "slug": "pascals-triangle",
+  "title": "Pascal's Triangle",
+  "difficultyLevel": "3",
+  "points": 80,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 86.22,
+  "tokenCount": 382,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "cryptography-and-encoding",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "numbers to add together. Row 2 is the first row to contain a number greater than 1, with the numbers",
+    "single non-negative integer less than or equal to 60, representing the index number of a row in"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 2/15; legacy 3/4, 80 points) with tags [resource-packet] and secondary signals in [Geometry And Trigonometry, Cryptography And Encoding, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Negative numbers/sign handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 125:",
+    "problem_background": "range of interesting mathematical properties\nwith here. In most of the Western world, the triangle is named after\nFrench mathematician Blaise Pascal in honor of his work on the\ntriangle, but the formation of the triangle itself and some of its\nproperties were well known long before Pascal came along. As a result,\n\n(Italy, after Niccolò Fontana Tartaglia), among others.\n\nDespite its numerous qualities and names, constructing the triangle is relatively simple. The triangle\nconsists of a series of rows, in which each row is used to create the next. The first row, row 0, consists\nof a single number 1. Each subsequent row adds an additional number, creating a pyramid shape,\nwhere each number is the sum of the two above it (blank values from outside the triangle are\nconsidered to be 0). As a result, row 1 consists of two numbers, 1 and 1, since there are no other\nnumbers to add together. Row 2 is the first row to contain a number greater than 1, with the numbers\n1, 2, and 1; the center cell is the value of both cells from the previous row added together.\n\nWhile its construction is simple, the numbers in the triangle grow in magnitude very quickly and can\nbecome unmanageable if building a triangle by hand. Even computers can begin to run into problems\nafter too many rows!",
+    "problem_description": "Your team must write a program that ca\nTriangle. Remember that row 0 contains only the number 1; the image above shows the numbers\n\nnumber; this is one of many patterns that may help you solve this problem!) Also keep in mind that the\n\nlanguage, that could prove difficult.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of you received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line containing a\nsingle non-negative integer less than or equal to 60, representing the index number of a row in\n\n3\n3\n4\n7",
+    "sample_output": "For each test case, your program must output\nTriangle. Each test case must be printed on a separate line.\n3\n6\n35\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,120 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Problem 53: A Virtual Issue
+Difficulty: Medium
+Originally Published: Code Quest 2017
+Problem Background
+Virtual Reality [VR] has exploded into the consumer market in recent years due to advances in
+technology and falling costs. Originally focused on gaming experiences, these VR headsets have
+rapidly expanded into many different industries where they are used throughout design, engineering
+and manufacturing activities. Your team is in charge of developing a Virtual Reality tool for engineers
+creating satellites and spacecraft.
+Problem Description
+One of the biggest challenges in modern VR applications is maintaining high enough performance to
+avoid reprojection. Reprojection is an algorithm for maintaining a responsive VR experience when
+performance is low, but causes a number of undesired artifacts such as judder {which can cause
+motion sickness). Due to the amount of data your VR application will be displaying, you've decided to
+implement an adaptive quality algorithm to minimize reprojection.
+Typically, a VR application needs to generate 90 frames [images] per second to maintain a smooth
+experience. This gives the system approximately 11.1 milliseconds maximum to process each frame.
+You will be given the time [in milliseconds] that the system took to render each of the previous 3
+frames, and the current quality level. Your program should print the quality level to be used by the VR
+application for the next frame.
+Adaptive Quality Algorithm:
+Your program will need to decide what to do based on the three previous frame processing times. You
+will have the following four data points:
+
+e Frame 0 = Two frames ago (ms)
+
+e Frame 1= Frame Before Last (ms)
+
+e Frame 2 = Last Frame (ms)
+
+e Quality Level = Ranges from1to 10
+Since your VR program would like to have at least 90 frames per second, the target time per frame is:
+
+r iP Time ( )- 1000 (ms in 1 second)
+argetFrameTime (ms/frame = ——30Cframesy (frames)
+Your algorithm will also take into account the following threshold values:
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+e LowThreshold = 70% xX TargetFrameTime
+
+e ExtrapolateThreshold = 85% x TargetFrameTime
+
+e HighThreshold = 90% xX TargetFrameTime
+
+Your program should implement the following quality algorithm:
+
+1. If the last frame was critical (greater than the high threshold], reduce the quality level by 2.
+
+2. Otherwise, if the last frarne was greater than the extrapolate threshold, calculate the linear
+extrapolation values for the two lines going through frame 2 [the first is frame 0 to frame 2, the
+second is frame 1 to frame 2}. The formula given below may be helpful to you. If the maximum
+of those two values is greater than the high threshold, reduce the quality level by 2.
+
+3. Otherwise, if all three of the previous frames have values less than the low threshold, increase
+the quality level by 1.
+
+4. Otherwise, keep the quality level the same.
+
+X— Xy
+Extrapolated Value y = f(x) = y, +——— X (2. — y)
+X2— X14
+Where (x1,y1) and (x2, yz) are the known frame time data points
+Regardless of the outcome of the algorithm above, the quality level cannot be set below 1 or above 10;
+it should be constrained to fit within those values.
+Consider the first example input below. If we consider the first data point to be time 0, the second to
+be time 1, and the third to be time 2, then we can extrapolate the value for time 3 two different ways:
+
+e The first way, we use times 0 and 2 to predict that the value for time 3 would be 10.25.
+
+e The second way, we use times 1 and 2 to predict that the value for time 3 would be 10.3.
+
+e For our calculations, we use the larger value, which is 10.3. The graph below illustrates this
+process:
+
+10.3
+10.25
+10.2
+10.15
+10.1 :
+10.05 gt
+10 —
+9.95 ptt
+99 os
+9.85 a
+98 o
+0 1 2 3
+Example of Extrapolation Technique
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+
+e Asingle line containing the following values, separated by spaces:
+o Three positive decimal values representing the time it took to process each of the
+previous three frames, earliest first. Times will have a precision of tenths of a
+millisecond.
+
+o Aninteger ranging between 1 and 10 representing the current quality level.
+4
+9.8 9.9 10.1 7
+6.9 7.8 6.5 3
+9.1 8.9 9.5 8
+7.6 7.3 7.7 5
+Sample Output
+For each set of inputs, output the new quality level the VR application should use.
+5
+3
+6
+6
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

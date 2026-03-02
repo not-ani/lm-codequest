@@ -1,0 +1,82 @@
+{
+  "problemId": 103,
+  "year": 2018,
+  "slug": "rock-paper-scissors",
+  "title": "Rock, Paper, Scissors",
+  "difficultyLevel": "2",
+  "points": 40,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.28,
+  "tokenCount": 365,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "sports-and-game-logic",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L2 standard, score 4/15; legacy 2/4, 40 points) with tags [logic] and secondary signals in [Sports And Game Logic, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 73: Rock, Paper, Scissors \"Scissors *\neats paper\nProblem Background *y, ce\nRock, Paper, Scissors is a simple game typically played head to head )\nby two players. The players in unison say \"rock, paper, scissors\" and\nsimultaneously form one of those three shapes with their hand. The\nwinner is determined by comparing hands where ROCK beats SCISSORS, SCISSORS beats PAPER,\nand PAPER beats ROCK.",
+    "problem_background": "",
+    "problem_description": "For this problem, you are going to be determining the winner of a series of ROCK/PAPER/SCISSORS\nshowdowns. Simple, right? However, to make this more interesting, we are going to allow for a\nrandom number of players in each round (2 or more).\nPay close attention to the following rules when determining the winner of each round:\ne ROCK beats SCISSORS\ne SCISSORS beats PAPER\ne PAPER beats ROCK\ne lf there is not a single winner, the result is \"NO WINNER\"\nConsider these examples:\ne |Ina4player game with hands of ROCK, SCISSORS, ROCK, ROCK the result is \"NO WINNER\"\nbecause the 3 people with ROCK each beat SCISSORS, but tie with each other.\ne |Ina4 player game with hands of ROCK, PAPER, ROCK, ROCK the winner is \"PAPER\" because\nthe single player with PAPER beats all other players with ROCK.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne 2ormore letters from the set of R, P, or S [representing ROCK, PAPER or SCISSORS} in any\nsequence separated by single spaces.\nNote: The letters (R, P and S} will always be upper case and can occur more than once in a round.\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n10\nRS\nRPRR\nRPS\nPSPSPRPSSR\nPPP\nSRSSSSSSSSSSSSSSSS5S\nPR\nRSR\nSPP\nss",
+    "sample_output": "For each test case, your program should output the single winner in the form \"ROCK\", \"PAPER\" or\n\"SCISSORS\" (upper case], or \"NO WINNER\" if no single winner prevails.\nROCK\nPAPER\nNO WINNER\nNO WINNER\nNO WINNER\nROCK\nPAPER\nNO WINNER\nSCISSORS\nNO WINNER\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

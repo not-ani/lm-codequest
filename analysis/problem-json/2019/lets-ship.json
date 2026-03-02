@@ -1,0 +1,90 @@
+{
+  "problemId": 71,
+  "year": 2019,
+  "slug": "lets-ship",
+  "title": "Let's Ship",
+  "difficultyLevel": "4",
+  "points": 270,
+  "tags": [
+    "data-management",
+    "money"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.36,
+  "tokenCount": 984,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "dates-and-time",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 35,
+  "sampleOutputLines": 21,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "the company offering the route, the cities the route serves, the distance between those cities, and",
+    "carriers between cities. You may assume there is no time or cost penalty for switching carriers.",
+    "o A positive decimal number, representing the distance between the two cities in miles."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 4/4, 270 points) with tags [data-management, money] and secondary signals in [Data Management And Aggregation, Dates And Time, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 35 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 131:",
+    "problem_background": "Shipping has been around since the beginning of time. Moving objects from one location to another is\nthe basis for economies and corporations around the world. Although the mode of transportation has\nchanged greatly, the general concept has not. In this problem, you will need to write a program to\ndetermine the quickest or cheapest route for an item to be shipped from one location to another.",
+    "problem_description": "Your program will be given information about a list of shipping routes offered by several approved\nlogistics companies, as well as a list of shipping orders that need to be fulfilled. Your program must\nidentify the best route to use for each shipping order based on whether the order needs the fastest or\ncheapest route.\n\nYour company uses six different logistics companies to handle its shipping. Each company can handle\nair and ground transportation, but each company has different costs, speeds, and weight limits for\neach mode of transportation. This information is summarized in the table below.\n\n • Cost is dollars per mile shipped per pound of weight\n • Speed is the number of minutes needed to travel one mile\n • Weight (Wt.) Limit is in pounds; a carrier cannot transport a package in excess of this limit by\n this method. A blank cell indicates the carrier has no weight limit for that mode of\n transportation.\n\n Air Ground\n Company\n Cost Speed Wt. Limit Cost Speed Wt. Limit\n A $0.0105 0.16 500 $0.003 1.1 5000\n B $0.012 0.125 1000 $0.0035 1.0 2000\n C $0.095 0.165 100 $0.002 1.05\n D $0.025 0.15 $0.0025 1.25 2500\n E $0.040 0.13 750 $0.004 1.15\n F $0.067 0.145 $0.0015 0.95 3000\n\nYour program will receive a list of shipping routes provided by each company. Each route will specify\nthe company offering the route, the cities the route serves, the distance between those cities, and\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\nwhether items shipped by that route can travel by air, ground, or both. Several companies may offer\nthe same route. All routes are bidirectional - if Company A offers a route from Denver to New York\nCity, they will ship items from Denver to New York City or from New York City to Denver.\n\nAfter the list of available routes, your program will receive a list of shipping orders that must be\n\nwhether the package should travel by the fastest or cheapest route. Since it will not always be possible\nto find a carrier to deliver directly from the origin to the destination, it is perfectly reasonable to switch\ncarriers between cities. You may assume there is no time or cost penalty for switching carriers.\n\nFor example, if the following routes are available:\n\n • Company A - Orlando to Fort Worth - Air or Ground\n • Company B - Fort Worth to Denver - Air\n\nIn order to ship a package from Orlando to Denver, you would need to switch from Company A to\nCompany B in Fort Worth. If you are look\noption for the first leg of the journey; if cheapest, you would travel by ground first.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\n • A line containing two positive integers, separated by spaces:\n o The first integer, R, represents the number of routes available in this test case.\n o The second integer, O, represents the number of shipping orders in this test case. All\n shipping orders within a test case use the same route map.\n • A total of R lines containing the following information about shipping routes. Each piece of\n information is separated by spaces.\n o An uppercase letter, A through F, representing the shipping company that offers this\n route.\n o Three uppercase letters representing the airport code of the first city on this route.\n o Three uppercase letters representing the airport code of the second city on this route.\n (Remember that all routes go in both directions)\n o An uppercase letter A, G, or B, indicating that items may be shipped on this route via air\n only, ground only, or by both methods, respectively.\n o A positive decimal number, representing the distance between the two cities in miles.\n • A total of O lines containing the following information about shipping orders. Each piece of\n information is separated by spaces.\n o Three uppercase letters representing the airport code of the origin city\n o Three uppercase letters representing the airport code of the destination city\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n o A positive integer representing the weight of the package in pounds\n o An uppercase letter C or F, indicating that the package should travel by the cheapest or\n fastest available route, respectively.\n1\n5 2\nA MCO FTW B 1118.8\nB FTW DEN A 768.6\nC FTW DEN G 768.6\nC FTW BWI B 1397.3\nD DEN BWI G 1663.6\nMCO DEN 100 C\nDEN BWI 200 F",
+    "sample_output": "For each test case, your program must output the complete route to be used for each shipping order\nin the following format:\n\n spaces:\n o The three-uppercase-letter airport code of the origin city\n o\n o The three-uppercase-letter airport code of the destination city\n o\n o\n package by that route.\n route. Remember that costs are calculated by package weight and distance.\n\nBoth hours and costs must be rounded to the nearest hundredth value (two decimal places). Include\nany trailing zeros (e.g. 2.00 is correct; 2 is not).\nMCO to FTW by ground with Company A\nFTW to DEN by ground with Company C\nTotal Hours: 33.96\nTotal Cost: $489.36\nDEN to FTW by air with Company B\nFTW to BWI by ground with Company C\nTotal Hours: 26.05\nTotal Cost: $2403.56\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

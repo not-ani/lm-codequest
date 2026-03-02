@@ -1,0 +1,84 @@
+{
+  "problemId": 170,
+  "year": 2021,
+  "slug": "bigger-is-better",
+  "title": "Bigger is Better",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "lockheed-martin",
+    "sorting"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 73.83,
+  "tokenCount": 159,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [lockheed-martin, sorting] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 133: Bigger Is Better",
+    "problem_background": "a LOT of teams, and we could use some help identifying the highest score. If only there were a group",
+    "problem_description": "Your team will be given a list of numbers representing scores from Code Quest teams, and must\nidentify the highest score in the list. Be careful, however; we warned you there are a lot of teams!",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a list of integers representing team scores, each separated by spaces.\n3\n1 2 3 4\n30 15 20 10\n55 10 45 60 15 45 25 30",
+    "sample_output": "For each test case, your program must print a line containing the highest integer (closest to positive\ninfinity) present in the given list.\n4\n30\n60\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

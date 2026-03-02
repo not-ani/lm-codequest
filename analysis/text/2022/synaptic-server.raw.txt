@@ -1,0 +1,141 @@
+           From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+
+Problem 177: Synaptic Server
+Difficulty: Hard
+
+Author: Joe Worsham, Colorado Springs, Colorado, United States
+
+Originally Published: Code Quest 2022
+
+Problem Background
+Lockheed Martin has been contracted by the United States Army to build a new self-driving troop
+transport. Your team has been assigned to build a street sign identification system for the transport.
+Your system is required to take a low-resolution photograph of a street sign and output a string
+indicating the type of sign in the picture; one of:
+
+   •   STOP_SIGN
+   •   YIELD
+   •   LANE_ENDS
+   •   SPEED_LIMIT
+   •   CROSSWALK
+
+This is harder than it sounds, because no two pictures will be the same. The position of the transport,
+the time of day, poor weather, or even graffiti on the sign can prevent an accurate identification.
+However, your algorithm must be able to overcome these problems, because a wrong answer could be
+disastrous!
+
+Writing a traditional function to solve this problem would be nearly impossible, but you know a team of
+humans could identify signs very easily. This creates an ideal setup for a class of algorithms called
+
+of known sample data.
+
+Problem Description
+Your lead engineer suggests using a neural network to solve this problem. A neural network is a
+machine learning algorithm loosely based on the structure of the brain. There are two main
+components to a neural network: neurons and layers. Neurons are the fundamental computing unit
+within a neural network, and are grouped into a series of many layers.
+
+Each neuron in a neural network contains a list of weights (𝑤
+                                                            ⃗⃗ ) and a single bias value (𝑏). These
+numbers make neurons configurable, allowing the computer or engineer to adjust those values as the
+compute
+
+collected into a single list and sent as the inputs to each neuron in the next layer. The image on the
+
+
+
+                                                       © 2022 Lockheed Martin Corporation. All Rights Reserved.
+           From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+next page illustrates the layout of a neural network and how these inputs and outputs are passed
+between layers.
+
+
+
+
+Each neuron uses the following formula to calculate its output value.
+                                                           𝑁
+
+                                         𝑦 = max⁡ (0, 𝑏 + ∑ 𝑥𝑖 𝑤𝑖 )
+                                                          𝑖=0
+
+In this formula:
+
+   •   𝑦
+   •   max( ) is a function that returns the larger of the two numbers given to it
+   •   𝑏
+   •   Σ is a summation operator; it indicates that the portion of the equation after it must be repeated
+       for each value of 𝑖 from 0 through 𝑁 inclusive, and that all of those values must then be added
+       together to form a single number.
+   •   𝑁 is the number of inputs for the neuron; this is equal to the number of neurons in the previous
+       layer
+   •   𝑥 is a list (containing 𝑥0 , 𝑥1 , … , 𝑥𝑁 ) with the input values for the neuron (the outputs from all
+       neurons in the previous layer, in order)
+   •   ⃗⃗ is a list (containing 𝑤0 , 𝑤1 , … , 𝑤𝑁
+       𝑤
+       neuron)
+
+This formula could also be written as:
+                                𝑦 = max(0, 𝑏 + 𝑥0 𝑤0 + 𝑥1 𝑤1 + ⋯ + 𝑥𝑁 𝑤𝑁 )
+
+
+                                                        © 2022 Lockheed Martin Corporation. All Rights Reserved.
+          From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+All neurons in the same layer share the same set of inputs; however, their unique weight and bias
+values ensure that every neuron produces a different output.
+
+
+numbers between 0.0 and 1.0 inclusive; each number in the list represents the grayscale value of a
+pixel in an 8-by-8 pixel image of a street sign. These neurons will produce outputs to be passed to the
+next layer, which will produce outputs to be passed to the next layer, and so on. The final layer will
+contain only five neurons, representing the five types of street sign to be identified, as follows:
+
+   1.   STOP_SIGN
+   2.   YIELD
+   3.   LANE_ENDS
+   4.   SPEED_LIMIT
+   5.   CROSSWALK
+
+The outputs produced by each of these five neurons represent how confident the network is that the
+corresponding sign is the correct answer. Your system needs to determine which output value is the
+highest and return that string as the final answer.
+
+Fortunately, your lead engineer was able to locate data from several pre-trained neural networks;
+your team has to test all of these networks to see how well they perform.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+   •    A line containing a positive integer greater than or equal to 3, L, representing the number of
+        layers in the neural network.
+   •    A line containing L positive integers, separated by spaces, representing the number of neurons
+        in each layer of the network. The last integer in this list, representing the output layer, will
+        always be 5. Other integers may range from 6 to 128, inclusive.
+   •    L lines containing the decimal bias and weight values of each neuron in the layer. Values will be
+        separated by spaces. For each neuron in the layer, one weight value will be provided for each
+                                                                                                 five neurons that receives
+        six inputs would list values as follows:
+                     𝑤0,0 ⁡𝑤0,1 ⁡𝑤0,2 ⁡𝑤0,3 ⁡𝑤0,4 ⁡𝑤0,5 ⁡𝑏0 ⁡𝑤1,0 ⁡𝑤1,1 𝑤1,2 ⁡𝑤1,3 ⁡𝑤1,4 ⁡𝑤1,5 ⁡𝑏1 …⁡𝑤4,4 ⁡𝑤4,5 ⁡𝑏4
+   •    A line containing 64 decimal numbers between 0.0 and 1.0 inclusive and separated by spaces,
+        representing the pixel values to be given as the inputs to all neurons in the first layer.
+
+The sample input for this problem is too large to publish in this description. Please download the
+sample input from the Code Quest Academy website.
+
+
+
+
+                                                                © 2022 Lockheed Martin Corporation. All Rights Reserved.
+          From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+Sample Output
+For each test case, your program must print a line containing the name of the street sign with the
+highest confidence level calculated by the neural network. Street signs should be printed exactly as
+shown in the description above.
+SPEED_LIMIT
+YIELD
+
+
+
+
+                                                      © 2022 Lockheed Martin Corporation. All Rights Reserved.
+

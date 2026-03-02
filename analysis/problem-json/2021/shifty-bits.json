@@ -1,0 +1,84 @@
+{
+  "problemId": 187,
+  "year": 2021,
+  "slug": "shifty-bits",
+  "title": "Shifty Bits",
+  "difficultyLevel": "4",
+  "points": 135,
+  "tags": [
+    "binary",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 651,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "arrays-and-indexing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "scientific notation (as shown below) if the absolute value is greater than 99999.99999 or less than"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 4/4, 135 points) with tags [binary, lockheed-martin] and secondary signals in [Strings And Text Processing, Arrays And Indexing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 158: Shifty Bits",
+    "problem_background": "Ground stations that command and control constellations of satellites must also be responsible for\ninterpreting data from those satellites. To make data easier to transmit, data values from multiple\nsources are often combined into a single data string thro\nreceived by a ground station, this data must be broken apart again so it can be properly analyzed; this",
+    "problem_description": "algorithm. Your system will receive commutated data as a hexadecimal string; this must be translated\ninto binary in order to properly separate the different\nthe hexadecimal string 0xB312C675 would be converted like so:\n\n Hex B 3 1 2 C 6 7 5\n Decimal 11 3 1 2 12 6 7 5\n Binary 1 0 1 1 0 0 1 1 0 0 0 1 0 0 1 0 1 1 0 0 0 1 1 0 0 1 1 1 0 1 0 1\n\nThere are three main elements needed to identify and decommutate a measurand:\n\n 1. A data type, which determines how the information will be interpreted.\n 2. An offset marking where the data starts. The right-most bit will have an index of 0; the offset\n indicates at which index your data begins.\n 3. The length of the measurand, or the number of bits it contains.\n\n Data Type Length Minimum Value Maximum Value\n int 2 to 32 bits -2,147,483,648 2,147,483,647\n uint (unsigned int) 1 to 24 bits 0 16,777,215\n float 32 bits 3.4E-38 3.4E38\n double 64 bits 1.7E-308 1.7E308\n\nYour programming language should have built-in functionality for converting binary values to float and\ndecimal numbers; we strongly recommend using that. For int and uint values, however, the bit length\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\nwill vary, and may require your own interpretation. For int values, remember that regardless of the\nlength of data, the leftmost bit will always indicate the sign of the value (positive = 0, negative = 1). Uint\nvalues will always be positive.\n\n an int measurand with a length of 6\nand an offset of 4:\n\n 1 0 1 1 0 0 1 1 0 0 0 1 0 0 1 0 1 1 0 0 0 1 1 0 0 1 1 1 0 1 0 1\n\n (−1 × (1 × 25 )) + (0 × 24 ) + (0 × 23 ) + (1 × 22 ) + (1 × 21 ) + (1 × 20 ) = ?\n −32 + 0 + 0 + 4 + 2 + 1 = −25",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A lin\n uppercase hexadecimal characters.\n • A line containing a positive integer, M, representing the number of measurands contained in\n the data string.\n • M lines, each containing the following information about one of the measurands to\n decommutate, separated by spaces:\n o A string indicating the data type of the measurand; one of int, uint, float, or double\n o A non-negative integer indicating the index offset at which the measurand begins\n o A positive integer indicating the length of the measurand in bits\n2\n0xDEADFACEBEEFBABE\n3\ndouble 0 64\nint 8 16\nuint 24 8\n0x0123456789ABCDEF\n2\nint 5 6\nfloat 16 32",
+    "sample_output": "For each test case, your program must print the value of each measurand in the order they were\npresented, one per line. Print doubles and floats to a precision of 5 decimal places; use lowercase\nscientific notation (as shown below) if the absolute value is greater than 99999.99999 or less than\n0.00001. When scientific notation is required, print the exponent as e+### or e-### (as applicable),\nwhere ### is the three-digit exponent used, including any leading zeroes.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n-1.19794e+148\n-4166\n190\n-17\n3704.60425\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

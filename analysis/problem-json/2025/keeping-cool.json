@@ -1,0 +1,84 @@
+{
+  "problemId": 368,
+  "year": 2025,
+  "slug": "keeping-cool",
+  "title": "Keeping Cool",
+  "difficultyLevel": "2",
+  "points": 30,
+  "tags": [
+    "lockheed-martin",
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 92.17,
+  "tokenCount": 489,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "For this problem, L < A< H for all test cases.",
+    "e |f any temperature in the list is less than the minimum temperature threshold L, print \"TOO"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L2 standard, score 4/15; legacy 2/4, 30 points) with tags [lockheed-martin, logic] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 253: Keeping Cool",
+    "problem_background": "Despite the amount of power they can produce, engines can be extremely delicate things. If they're not\nrunning in ideal conditions, they can gradually damage themselves to the point that they become\ncompletely useless. Care has to be taken to ensure that an engine Is well-maintained and running\nsmoothly to avoid disastrous results.",
+    "problem_description": "Lockheed Martin is developing a new temperature sensor to be installed in its fighter aircraft. This\nsensor will monitor the temperature of the aircraft's engine to ensure it's running at an ideal\nternperature. The sensor should set off warning alarms in any of the following situations:\ne |f any reading from the sensor is below a minimum temperature threshold; this means the\nengine isn't running as efficiently as it should, which may indicate damage\ne lf any reading from the sensor is above a maximum temperature threshold; this means the\nengine is running too hot and could become damaged quickly\ne If the average of a series of readings from the sensor is above a warning threshold; this means\nthe engine is running hotter than it should and may be receiving more damage over time,\npossibly due to overdue maintenance\nWrite a program that can accept a series of readings from the temperature sensor and display the\nappropriate output according to the rules above.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines of text:\ne Aline containing the following information, separated by spaces:\no A positive integer indicating the number of readings received from the sensor, N\no A positive decimal indicating the minimum temperature threshold, L\no A positive decimal indicating the warning threshold, A\no A positive decimal indicating the maximum temperature threshold, H\ne Aline containing N positive decimals separated by spaces, representing the sensor readings\nover a period of time\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nFor this problem, L < A< H for all test cases.\n4\n5 100.0 175.8 200.0\n99.0 112.0 140.0 155.0 170.0\n5 100.0 175.8 200.0\n170.0 175.0 180.0 185.0 190.0\n5 100.0 175.8 200.0\n150.0 165.0 220.0 170.0 170.0\n5 100.0 175.8 200.0\n140.0 145.0 150.0 155.0 160.0",
+    "sample_output": "For each test case, your program must print a line indicating the warning system's output, as follows:\ne |f any temperature in the list is less than the minimum temperature threshold L, print \"TOO\nCOOL\"\ne Otherwise, if any temperature in the list is higher than the maximum temperature threshold H,\nprint \"TOO HOT\"\ne Otherwise, if the average of all temperatures in the test case is higher than the warning\nthreshold A, print \"WARNING\"\ne Otherwise, print \"OK\"\nTOO COOL\nWARNING\nTOO HOT\nOK\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

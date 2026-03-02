@@ -1,0 +1,154 @@
+Problem 179: This Is Rocket Science
+
+Problem Background
+Lockheed Martin and the UK Space Agency are working together to develop a new system for
+deploying CubeSats - small satellites often used for scientific research. The Small Launch Orbital
+Manoeuvering Vehicle - or SL-OMV - can hold up to 6 CubeSats at a time and launch them at the
+optimal times and positions for their respective missions. This makes launching CubeSats
+considerably easier, particularly since CubeSats are usually too small to have any sort of propulsion
+systems of their own. That said, launching the satellites is still not an easy task.
+
+Problem Description
+Your team is working with the UK Space Agency to create a program to determine how much fuel
+must be loaded onto the SL-OMV for each mission. The navigational systems onboard the vehicle
+allow it to move as though on a two-dimensional grid. On each mission, the vehicle will have up to six
+CubeSats which must each be launched at a specific location on that grid while the vehicle is at a
+complete stop relative to the grid. This ensures that each CubeSat is placed into the appropriate orbit
+for its mission. However, the vehicle must also launch each CubeSat at a specific time to ensure that
+
+concern, and can cause catastrophic damage not just to the colliding objects, but also to other
+satellites in nearby orbits.
+
+The SL-OMV has four thrusters, each allowing it to accelerate along either the X or Y axis. Each
+thruster provides a constant acceleration of 1 m/s2 while it is being fired. Keep in mind that the vehicle
+is operating in space - with no air resistance or other friction to slow it down, the vehicle will continue
+to move at a constant rate of speed once its thrusters are shut off. This means you must fire the
+opposite thruster(s) to slow the vehicle down or cause it to reverse direction.
+
+ -OMV must launch a CubeSat at coordinates (3,3) within 5 seconds. It
+starts at coordinates (0,0) moving at 0 m/s (note that all speeds shown here are relative to the grid; in
+reality, orbital speeds are measured in kilometers per second). Getting to the launch coordinates is
+easy; a short burst on both the positive X and positive Y thrusters will cause the vehicle to start moving
+in the right direction; once it approaches the launch coordinates, bursts on the negative thrusters of
+equal duration will cause it to stop on target. However, a short 0.1 second burst on each thruster
+ s no way it would arrive in time to be able to launch the
+CubeSat without interfering with other satellites.
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.
+
+launched after 5 seconds. Once we get the launch
+amount of time and fuel to slow it back down again. This means we can focus simply on the first half of
+the trip; the speeding up. Once we determine how much fuel is needed to reach halfway, we can
+simply double our calculations to get the total amount of fuel required to speed up and slow down.
+
+L
+coordinates (1.5,1.5) after 2.5 seconds. Part of this time (𝑡1 seconds) will be spent firing our thrusters;
+once we get to the necessary speed, we can stop firing, and simply coast for the remaining time (𝑡2
+seconds). Since our total journey will take 2.5 seconds, 𝑡2 = 2.5 − 𝑡1 .
+
+The distance travelled by a moving object can be calculated using this formula:
+ 1 2
+ 𝑥= 𝑎𝑡 + 𝑢𝑡 + 𝑥0
+ 2
+Here, 𝑥 represents distance, 𝑎 represents acceleration, 𝑡 represents time, and 𝑢 represents the
+ initial velocity (before it started accelerating). 𝑥0 represents the starting position of the object.
+ 𝑎 is equal to 1 m/s2, and 𝑢 is 0. Once we stop accelerating, 𝑎 becomes 0, and
+𝑣 𝑣 final velocity).
+
+ 1
+ 𝑥1 = 𝑎𝑡 2
+ 2 1
+ 𝑥2 = 𝑣𝑡2
+ 𝑥 = 𝑥1 + 𝑥2
+ 𝑡 = 𝑡1 + 𝑡2
+
+need to know; velocity can be calculated by multiplying your acceleration by the amount of time you
+spend accelerating. In other words, we can replace 𝑣 with 𝑎𝑡1 and not have to worry about its actual
+value.
+
+With all of this knowledge, we can finally combine all of our knowledge into a single equation that we
+can solve to determine how long the thrusters need to be fired.
+ 𝑥 = 𝑥1 + 𝑥2
+ 1
+ 𝑥 = 𝑎𝑡1 2 + 𝑣𝑡2
+ 2
+ 1
+ 𝑥= 𝑎𝑡 2 + 𝑎𝑡1 (2.5 − 𝑡1 )
+ 2 1
+ 1
+ 𝑥= 𝑎𝑡 2 + 2.5𝑎𝑡1 − 𝑎𝑡1 2
+ 2 1
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.
+ 𝑎 = 1; 𝑥 = 1.5
+ 1.5 = 2.5𝑡1 − 0.5𝑡1 2
+ 0 = −0.5𝑡 2 + 2.5𝑡 − 1.5
+
+its own. By rearranging it into the format shown above, the equation is now something called a
+quadratic equation; an equation of the form 0 = 𝑎𝑥 2 + 𝑏𝑥 + 𝑐. The equation below can be used to solve
+this type of equation:
+
+ −𝑏 ± √𝑏 2 − 4𝑎𝑐
+ 𝑥=
+ 2𝑎
+ −2.5 ± √2.52 − (4 ∗ −0.5 ∗ −1.5)
+ 𝑡=
+ 2 ∗ −0.5
+ −2.5 ± √6.25 − 3
+ 𝑡=
+ −1
+ 𝑡 = 2.5 ± √3.25
+ 𝑡 = 0.6972 𝑜𝑟 4.3027
+
+This equation always gives two answers, but the interesting thing about it is you can always pick
+whichever answer makes sense for your situation. In this case, 4.3 seconds would be far too much
+
+hand, firing the thrusters for 0.6972 seconds fits very nicely into our timeframe, and should allow us to
+reach the launch coordinates on time.
+
+Keep in mind, though, this only covers half the trip; we also have to fire the opposite thrusters for
+ been focused on movement along the X
+axis during these calculations; the calculations would need to be repeated for movement along the Y
+ numbers end up being
+the same. This results in a final thruster burn time of 2.7888 seconds (0.6972 seconds in each
+direction) to go from our starting position of (0,0) to our launch coordinates of (3,3) in exactly five
+seconds.
+
+Again, your team will need to calculate how much fuel (measured in seconds of burn time) will be
+required in order to bring the SL-OMV launch vehicle to each of the provided launch coordinates in the
+specified amount of time, coming to a complete stop each time.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.
+ • A line containing information about the initial state of the launch vehicle. This information
+ includes the following values, separated by spaces:
+ o A positive integer less than or equal to 6, S, representing the number of CubeSats on
+ board
+ o An integer representing the starting X coordinate (in meters)
+ o An integer representing the starting Y coordinate (in meters)
+ • S lines containing information about the launch parameters for each CubeSat on board the
+ launch vehicle, listed in the required launch order. This information includes the following
+ values, separated by spaces:
+ o An integer representing the launch X coordinate (in meters)
+ o An integer representing the launch Y coordinate (in meters)
+ o A non-negative decimal value representing the number of seconds the vehicle must take
+ to travel from its previous location to these coordinates
+2
+2 0 0
+3 3 5.0
+5 5 3.0
+2 0 0
+1 7 10.0
+5 3 6.0
+
+Sample Output
+For each test case, your program must print the minimum amount of fuel required to launch the
+CubeSats in the order listed with the given launch parameters. Fuel amounts should be measured in
+seconds of burn time, rounded to two decimal places, and include any trailing zeroes.
+6.79
+4.77
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.

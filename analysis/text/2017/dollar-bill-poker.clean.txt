@@ -1,0 +1,64 @@
+=== PAGE 1 ===
+Problem 55: Dollar Bill Poker
+Problem Background
+How about a friendly game of poker? Don't worry — no poker experience Is required. For our game we
+aren't playing the traditional way with a deck of cards. Rather, you will be reading serial numbers
+from dollar bills from our cyber bank and determining the best possible poker hand based on the
+digits of that serial number.
+Problem Description
+Pay close attention to the following rules as they vary slightly from actual poker.
+e Zeroes in the serial number are to be ignored and cannot be used in making your hand
+e You may use a maximum of 5 digits from the 8 digit serial number
+e You may reorder the digits (e.g. in order to form a "straight"}
+e Each set of serial numbers may produce multiple possible poker hands, but you are to Identify
+only the best hand based on the hand ranks below
+Possible Poker Hands in Highest to Lowest Rank:
+FIVE OFA Five occurrences of the same digit 77777
+KIND
+FOUR OF A Four occurrences of the same digit 8888
+KIND
+FULL HOUSE | Three occurrences of one digit and two occurrences of 22255
+another digit
+STRAIGHT Five sequential, contiguous digits 34567
+THREE OF A Three occurrences of the same digit 444
+KIND
+TWO PAIR Two occurrences of one digit and two occurrences of 6611
+another digit
+PAIR Two occurrences of one digit
+High Digit The highest single digit found 9
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line containing an 8 digit serial number.
+11
+14912276
+99027737
+39217860
+59977643
+58276501
+77437751
+@3999299
+12145671
+12340076
+98764115
+11223344
+Sample Output
+For each test case, your program should output one line containing the serial number and the best
+hand achieved in the following format. The best hand should be displayed in all caps. In the event that
+the best hand is a high digit, print the digit.
+<SERIAL NUMBER> = <BEST HAND>
+14912276 = TWO PAIR
+99027737 = FULL HOUSE
+39217860 = 9
+59977643 = STRAIGHT
+58276501 = PAIR
+77437751 = FOUR OF A KIND
+@3999299 = FIVE OF A KIND
+12145671 = THREE OF A KIND
+12340076 = 7
+98764115 = STRAIGHT
+11223344 = TWO PAIR
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

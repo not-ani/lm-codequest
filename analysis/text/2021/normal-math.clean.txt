@@ -1,0 +1,98 @@
+- www.lmcodequestacademy.com
+
+Problem 139: Normal Math
+
+Problem Background
+Regardless of how advanced computer graphics are, it all boils down to a bunch of numbers. Graphics
+engines make use of large tables of numbers, called matrices, in order to keep track of every detail
+being rendered on your screen. Rotating, moving, or zooming into or out of an image can be
+represented by performing a number of mathematical operations on the matrix representing that
+
+work to ensure it is correct.
+
+Lockheed Martin Aeronautics is trying to develop an augmented reality system to help train people to
+maintain the aircraft they create. However, the team working on the graphics overlays are having
+difficulty keeping things oriented the right way when th
+error-detection system to help identify where the problem is coming from.
+
+Problem Description
+A computer graphics expert has suggested you calculate the Frobenius Norm of each matrix you
+create for use in the AR system. This is a number that can be used to identify when changes have
+
+ 𝑚 𝑛
+ 2
+ ‖𝐴‖𝐹 = √∑ ∑|𝑎𝑖𝑗 |
+ 𝑖=1 𝑗=1
+
+ element in
+the matrix, squaring them, adding them all together, then taking the square root of that sum. For
+
+ 3 −2
+ 𝐴=[ ]
+ 4 5
+
+ |3| = 3 |−2| = 2 |4| = 4 |5| = 5
+
+ 32 = 9 22 = 4 42 = 16 52 = 25
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+
+ 9 + 4 + 16 + 25 = 54
+
+ ‖𝐴‖𝐹 = √54 ≈ 7.35
+
+ ual values, any
+attempt to simply move the numbers in the matrix around - as might be done when rotating or
+translating it - will result in a matrix with the same Frobenius Norm. Scaling the values in a matrix
+(which might be done when zooming into or out of an image) will produce a different Frobenius Norm,
+but it will be equal to the original Frobenius Norm multiplied by the scale value.
+ 5 4
+ 𝐴𝑅 = [ ]
+ =2 3
+ ‖𝐴𝑅 ‖𝐹 ≈ 7.35
+ 12 −8
+ 𝐵 =𝐴∗4= [ ]
+ 16 20
+ ‖𝐵‖𝐹 = ‖𝐴‖𝐹 ∗ 4 ≈ 29.39
+
+As a result of this, the Frobenius Norm can be used to quickly identify the presence of errors in matrix
+ at least help you
+figure out where to start looking!
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ • A line containing two positive integers, M and N, separated by spaces, representing the number
+ of rows and columns (respectively) contained in a matrix. Values for both M and N will range
+ from 1 to 30 inclusive.
+ • M lines, each containing N integers, separated by spaces, representing the content of the
+ matrix.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+4
+2 2
+3 -2
+4 5
+2 2
+5 4
+-2 3
+2 2
+12 -8
+16 20
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output
+For each test case, your program must print the Frobenius Norm of the given matrix, rounded to two
+decimal places. Include any trailing zeroes.
+7.35
+7.35
+29.39
+16.88
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

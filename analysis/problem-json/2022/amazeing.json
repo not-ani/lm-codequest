@@ -1,0 +1,90 @@
+{
+  "problemId": 254,
+  "year": 2022,
+  "slug": "amazeing",
+  "title": "aMAZEing",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "mazes"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.35,
+  "tokenCount": 534,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "dates-and-time",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 34,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "one cell is also the left edge of the next cell. Dashes (-) and pipes (|) are used between the plus signs",
+    "• A right angle bracket (>) will replace",
+    "brackets (> or <), as described above.",
+    "| | >",
+    "< | | | | |",
+    "> | | | |"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L4 hard, score 11/15; legacy 4/4, 100 points) with tags [mazes] and secondary signals in [Strings And Text Processing, Dates And Time, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 34 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 184: aMAZEing",
+    "problem_background": "English word meaning delirium or delusion. While mazes and labyrinths are not really the same, they\nare frequently used synonymously. A labyrinth is usually many winding, curved passages, while mazes\nare more like a puzzle and have many dead ends. We have ancient Greek mythology with heroes\nescaping from monsters in a labyrinth. The English built hedge mazes in the gardens of many of their\ncastles. Today, many farmers will build mazes in corn fields after the harvest.\n\npath through a simple rectangular maze?",
+    "problem_description": "You will be provided with some rectangular mazes and will have to write a program to read the maze\n\ntraversed to move from entrance to exit. Moves are only made horizontally and vertically, and of\ncourse may not be made through walls.\n\n -by-4 horizontal rectangle of characters, bounded on\neach corner by a plus sign (+). Each cell shares its edges with its neighbors; that is, the right edge of\none cell is also the left edge of the next cell. Dashes (-) and pipes (|) are used between the plus signs\n\nindicating an open space you can pass through. The center of each cell will always contain two spaces.\nSee the example cells below:\n\n +--+--+ +--+\n | | | |\n +--+--+ + +\n\n Two fully closed cells, with walls on all sides A cell with the left and bottom edges open\n\nEach maze will have one entrance and one exit, which will both appear along an outer edge of the\n\none of the following sets of characters:\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n • A right angle bracket (>) will replace\n\n • right\n left edge.\n\nEach maze may have more than one viable path from the entrance to the exit; again, your goal is to\nfind the shortest path, and report how many cells you had to step through along the way.",
+    "input": "",
+    "output": "",
+    "sample_input": "standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by a space, representing the height of the\n maze diagram in lines, H, and its width in printed characters, W, respectively.\n • H lines, each W characters long, representing the maze diagram. These lines may contain\n dashes (-\n brackets (> or <), as described above.\n\nTo avoid breaking across multiple pages, the sample input is provided on the next page.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n2\n11 16\n+vv+--+--+--+--+\n| | |\n+--+ +--+ +--+\n| | | |\n+ +--+ +--+ +\n| |\n+ +--+--+ +--+\n| | |\n+--+ + +--+ +\n| | >\n+--+--+--+--+--+\n11 31\n+--+--+--+--+--+--+--+--+--+--+\n< | | | | |\n+--+ +--+ +--+ + + + + +\n| | | | | |\n+ +--+ + +--+--+--+--+--+ +\n| | | | |\n+ +--+--+--+ + + +--+ +--+\n| | | | |\n+--+ + +--+--+ +--+ +--+ +\n> | | | |\n+--+--+--+--+--+--+--+--+--+--+",
+    "sample_output": "For each test case, your program must print the number of cells traversed when moving from\nentrance to exit.\n9\n31\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 112,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

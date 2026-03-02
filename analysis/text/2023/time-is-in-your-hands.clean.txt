@@ -1,0 +1,100 @@
+=== PAGE 1 ===
+Problem 221: Time Is in Your Hands
+Problem Background
+With a global company like Lockheed Martin, we have employees scattered around the globe. Of
+course, we want to use the best people on each team to provide the best skills for our customers. As
+such, you could have team members in various locations around the world that need to meet virtually.
+Lockheed Martin is hiring you to develop a scheduling application. Following agile development
+methods, you'll work towards smaller goals over the course of several short "sprints," gradually
+building up to a fully functional application. For your first sprint, your goal is to determine the local
+time for various members of a team.
+Problem Description
+For this problem, you'll be focused on an international team of eight members, listed below.
+Elizabeth Smith Arizona Time Not observed Not observed
+Phoenix, AZ, USA (UTC-7)
+Jane Sprey Eastern Standard 02:00, second Sunday —- 02:00, first Sunday of
+Bethesda, MD, USA Time (UTC-5]} of March November
+Freya Anderson Greenwich Mean 01:00, last Sunday of 02:00, last Sunday of
+Edinburgh, Scotland, UK | Time (UTC+0) March October
+Alika Bolade West Africa Time Not observed Not observed
+Lagos, Nigeria (UTC+1)
+Ahmed Hassan Eastern European Not observed Not observed
+Cairo, Egypt Time (UTC+2]
+Sri Agarwal Indian Standard Not observed Not observed
+Mumbai, India Time (UTC+5')
+Haruki Sato Japan Standard Not observed Not observed
+Tokyo, Japan Time (UTC+9]
+Rick Thomas Australian Eastern 02:00, first Sunday of 03:00, first Sunday of
+Melbourne, VIC, Australia | Std. Time (UTC+10} | October April
+All time zones are defined with an offset in hours from Universal Coordinated Time, or UTC.
+Converting between time zones Is done by combining the offsets of both time zones and adding that
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+number to the time; for example, when it's midnight (00:00) in Bethesda (UTC-5], it's 10:30 in Mumbai
+(UTC+51/).
+Certain time zones also observe Daylight Savings Time [DST] during the summer months. This adds
+an additional offset of UTC+1 to that time zone during the specified period. For example, in December,
+Melbourne has an offset of UTC+11, not UTC+10. This shift comes into effect immediately at the stated
+time and date; when DST starts in Edinburgh, the time jumps directly from 00:59 to 02:00; when it
+ends, it reverts from 01:59 back to 01:00 {causing 01:00 to occur twice that day).
+For each meeting you'll be asked to schedule, you'll be given a team member's name, when they want
+to meet [in their local time], and with whom they want to meet. Then, for each of those people, you'll
+need to report their local time so they know when the meeting is. You'll have to compute the time
+across those different time zones, and will need to account for DST if it applies for a team member's
+location and time of the year.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line of text,
+containing the following information, separated by spaces:
+
+e The last name (surname] of the meeting organizer, as shown in bold text in the table above.
+
+e The date of the meeting in the organizer's local time, expressed in YYYY-MM-DD format. All
+dates will be Saturday, January 1, 2022 or later.
+
+e The time of the meeting in the organizer's local time, expressed in 24-hour HH:MM format.
+
+e Alist of one or more additional last names {surnames}, indicating the desired meeting
+attendees. Names will be listed in alphabetical order and will appear as shown in bold text in
+the table above.
+
+2
+
+Sprey 2022-03-14 @9:0@ Agarwal Anderson Bolade Hassan Sato Smith Thomas
+Sato 2022-03-29 15:45 Agarwal Anderson Bolade Hassan Thomas
+
+Sample Output
+
+For each test case, your program must print output in the following format:
+
+e Aline containing the phrase "<Organizer>'s Meeting:", replacing <Organizer> with the last
+name [surname] of the meeting organizer
+
+e One line for each person attending the meeting, including the meeting organizer, listed in
+alphabetical order by last name [surname]. Each line should include the following information,
+separated by spaces:
+
+o The last name [surname] of the attendee
+o The date of the meeting in the attendee's time zone, in YYYY-MM-DD format
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+o The time of the meeting in the attendee's time zone, in 24-hour HH:MM format
+Sprey's Meeting:
+Agarwal 2022-03-14 18:30
+Anderson 2022-03-14 13:00
+Bolade 2022-93-14 14:00
+Hassan 2022-03-14 15:00
+Sato 2022-03-14 22:00
+Smith 2022-03-14 06:00
+Sprey 2022-03-14 09:00
+Thomas 2022-03-15 00:00
+Sato's Meeting:
+Agarwal 2022-03-29 12:15
+Anderson 2022-03-29 @7:45
+Bolade 2022-03-29 07:45
+Hassan 2022-03-29 08:45
+Sato 2022-03-29 15:45
+Thomas 2022-03-29 17:45
+© 2023 Lockheed Martin Corporation. All Rights Reserved.

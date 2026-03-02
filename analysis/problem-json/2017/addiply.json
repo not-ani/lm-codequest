@@ -1,0 +1,79 @@
+{
+  "problemId": 2,
+  "year": 2017,
+  "slug": "addiply",
+  "title": "Addiply",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 75.78,
+  "tokenCount": 194,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 1/15; legacy 2/4, 5 points) with tags [algebra] and secondary signals in [Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 44: Addiply",
+    "problem_background": "Nowadays if you put two things together you need to come up with a cool name to describe the two\nthings together, like Bennifer or Brangelina. In this problem, you will deal with the concepts of\naddition and multiplication. You will Addiply!",
+    "problem_description": "Your task is to write a program which does simple addition and multiplication based on 2 input\nnumbers.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing two positive integers separated by aspace. The numbers will be small\nenough that they will not exceed the maximum integer size when multiplied together.\n3\n22\n5 4\n3 8",
+    "sample_output": "For each test case, your program should output 2 numbers: the first will be the result of adding the\ntwo input numbers, the other will be the result of multiplying the two input numbers. Separate your\ntwo answers with a single space.\n44\n9 20\n11 24\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

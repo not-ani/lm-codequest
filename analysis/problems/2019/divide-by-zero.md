@@ -1,0 +1,18 @@
+# 2019 - Divide By Zero (divide-by-zero)
+
+- Problem ID: 35
+- Legacy difficulty: 3
+- Modeled difficulty: L3 tricky (score 7/15, raw 7, P2/D0/A1/S2/E2)
+- Points: 70
+- Extraction: pdftotext (quality 89.61)
+
+- Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 3/4, 70 points) with tags [resource-packet] and secondary signals in [Dates And Time, Strings And Text Processing, Cryptography And Encoding].
+- Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.
+- Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.
+- Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~31 minutes under contest pressure.
+- Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.
+- Edge-case checklist: Zero-value handling; Cross-boundary transitions (day/month/year rollover).
+- Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99).
+
+- Output profile: Per-test-case output, usually one line per case in strict order.
+- Constraint signals: Multiple test cases indicate linear-per-case runtime expectations.

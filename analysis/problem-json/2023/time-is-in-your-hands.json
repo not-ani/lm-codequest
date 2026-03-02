@@ -1,0 +1,93 @@
+{
+  "problemId": 320,
+  "year": 2023,
+  "slug": "time-is-in-your-hands",
+  "title": "Time Is in Your Hands",
+  "difficultyLevel": "4",
+  "points": 130,
+  "tags": [
+    "dates-times",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 805,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 28,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "building up to a fully functional application. For your first sprint, your goal is to determine the local",
+    "Converting between time zones Is done by combining the offsets of both time zones and adding that",
+    "e Aline containing the phrase \"<Organizer>'s Meeting:\", replacing <Organizer> with the last"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 9/15; legacy 4/4, 130 points) with tags [dates-times, lockheed-martin, resource-packet] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation, Record Aggregation using Array List, Hash Map, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 221: Time Is in Your Hands",
+    "problem_background": "With a global company like Lockheed Martin, we have employees scattered around the globe. Of\ncourse, we want to use the best people on each team to provide the best skills for our customers. As\nsuch, you could have team members in various locations around the world that need to meet virtually.\nLockheed Martin is hiring you to develop a scheduling application. Following agile development\nmethods, you'll work towards smaller goals over the course of several short \"sprints,\" gradually\nbuilding up to a fully functional application. For your first sprint, your goal is to determine the local\ntime for various members of a team.",
+    "problem_description": "For this problem, you'll be focused on an international team of eight members, listed below.\nElizabeth Smith Arizona Time Not observed Not observed\nPhoenix, AZ, USA (UTC-7)\nJane Sprey Eastern Standard 02:00, second Sunday —- 02:00, first Sunday of\nBethesda, MD, USA Time (UTC-5]} of March November\nFreya Anderson Greenwich Mean 01:00, last Sunday of 02:00, last Sunday of\nEdinburgh, Scotland, UK | Time (UTC+0) March October\nAlika Bolade West Africa Time Not observed Not observed\nLagos, Nigeria (UTC+1)\nAhmed Hassan Eastern European Not observed Not observed\nCairo, Egypt Time (UTC+2]\nSri Agarwal Indian Standard Not observed Not observed\nMumbai, India Time (UTC+5')\nHaruki Sato Japan Standard Not observed Not observed\nTokyo, Japan Time (UTC+9]\nRick Thomas Australian Eastern 02:00, first Sunday of 03:00, first Sunday of\nMelbourne, VIC, Australia | Std. Time (UTC+10} | October April\nAll time zones are defined with an offset in hours from Universal Coordinated Time, or UTC.\nConverting between time zones Is done by combining the offsets of both time zones and adding that\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nnumber to the time; for example, when it's midnight (00:00) in Bethesda (UTC-5], it's 10:30 in Mumbai\n(UTC+51/).\nCertain time zones also observe Daylight Savings Time [DST] during the summer months. This adds\nan additional offset of UTC+1 to that time zone during the specified period. For example, in December,\nMelbourne has an offset of UTC+11, not UTC+10. This shift comes into effect immediately at the stated\ntime and date; when DST starts in Edinburgh, the time jumps directly from 00:59 to 02:00; when it\nends, it reverts from 01:59 back to 01:00 {causing 01:00 to occur twice that day).\nFor each meeting you'll be asked to schedule, you'll be given a team member's name, when they want\nto meet [in their local time], and with whom they want to meet. Then, for each of those people, you'll\nneed to report their local time so they know when the meeting is. You'll have to compute the time\nacross those different time zones, and will need to account for DST if it applies for a team member's\nlocation and time of the year.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line of text,\ncontaining the following information, separated by spaces:\n\ne The last name (surname] of the meeting organizer, as shown in bold text in the table above.\n\ne The date of the meeting in the organizer's local time, expressed in YYYY-MM-DD format. All\ndates will be Saturday, January 1, 2022 or later.\n\ne The time of the meeting in the organizer's local time, expressed in 24-hour HH:MM format.\n\ne Alist of one or more additional last names {surnames}, indicating the desired meeting\nattendees. Names will be listed in alphabetical order and will appear as shown in bold text in\nthe table above.\n\n2\n\nSprey 2022-03-14 @9:0@ Agarwal Anderson Bolade Hassan Sato Smith Thomas\nSato 2022-03-29 15:45 Agarwal Anderson Bolade Hassan Thomas",
+    "sample_output": "For each test case, your program must print output in the following format:\n\ne Aline containing the phrase \"<Organizer>'s Meeting:\", replacing <Organizer> with the last\nname [surname] of the meeting organizer\n\ne One line for each person attending the meeting, including the meeting organizer, listed in\nalphabetical order by last name [surname]. Each line should include the following information,\nseparated by spaces:\n\no The last name [surname] of the attendee\no The date of the meeting in the attendee's time zone, in YYYY-MM-DD format\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\no The time of the meeting in the attendee's time zone, in 24-hour HH:MM format\nSprey's Meeting:\nAgarwal 2022-03-14 18:30\nAnderson 2022-03-14 13:00\nBolade 2022-93-14 14:00\nHassan 2022-03-14 15:00\nSato 2022-03-14 22:00\nSmith 2022-03-14 06:00\nSprey 2022-03-14 09:00\nThomas 2022-03-15 00:00\nSato's Meeting:\nAgarwal 2022-03-29 12:15\nAnderson 2022-03-29 @7:45\nBolade 2022-03-29 07:45\nHassan 2022-03-29 08:45\nSato 2022-03-29 15:45\nThomas 2022-03-29 17:45\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

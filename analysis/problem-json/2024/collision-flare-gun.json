@@ -1,0 +1,87 @@
+{
+  "problemId": 338,
+  "year": 2024,
+  "slug": "collision-flare-gun",
+  "title": "Collision Flare Gun",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 85.4,
+  "tokenCount": 373,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 2/4, 5 points) with tags [algebra, lockheed-martin] and secondary signals in [Simulation And State, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 231: Collision Flare Gun",
+    "problem_background": "Lockheed Martin is testing two new compounds, with a consistency very similar to clay, that when they\ncome into contact will ignite after a short delay and produce a very bright blue light capable of\nilluminating a large area and that can be visible from miles away. Since neither compound is\n inary approach will be safer for use on ships compared to\nthe flammable materials currently used to make flares.\n\nThe tests have now moved on to various delivery methods that could potentially replace traditional\nflares in large ship vessels. You have been\nTwo synchronized pneumatic guns will shoot the compounds into the air with predefined trajectories\nthat will make them collide at a known point; as a result, they will ignite in the air after a short delay.",
+    "problem_description": "Once the compounds collide, we need to know their final velocity so we can know where exactly they\nwill be in the air as they ignite. Using the formula for inelastic collisions below, your team needs to\nwrite a program that can determine this final velocity of the mixed compound given the initial\nvelocities (𝑣1 and 𝑣2 ) and masses (𝑚1 and 𝑚2 ) of the two original compounds.\n 𝑚1 𝑣1 + 𝑚2 𝑣2\n 𝑉=\n 𝑚1 + 𝑚2",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line,\ncontaining the following values separated by commas:\n\n • A decimal value representing 𝑣1 , the initial velocity of the first compound in meters/second\n • A decimal value representing 𝑚1 , the mass of the first compound in kilograms\n • A decimal value representing 𝑣2 , the initial velocity of the second compound in meters/second\n • A decimal value representing 𝑚2 , the mass of the second compound in kilograms\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n3\n1,2,3,4\n1,2.5,1.2,2.5\n1.1,2.2,3.3,4.4",
+    "sample_output": "For each test case, your program must print a single line containing the final velocity, in meters per\nsecond, of the combined mass. Round values to two decimal places and include any trailing zeroes.\n2.33\n1.10\n2.57\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

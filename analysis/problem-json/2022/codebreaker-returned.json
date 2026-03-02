@@ -1,0 +1,85 @@
+{
+  "problemId": 246,
+  "year": 2022,
+  "slug": "codebreaker-returned",
+  "title": "Codebreaker Returned",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "cryptography",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.44,
+  "tokenCount": 676,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 25,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "• X lines, containing text to be analyzed. Lines may contain up to 2000 characters each, and can"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 6/15; legacy 3/4, 65 points) with tags [cryptography, lockheed-martin, resource-packet] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 176: Codebreaker Returned",
+    "problem_background": "In 2021, we presented a problem in which the National Security Agency had asked Lockheed Martin to\nhelp develop a frequency analysis database for cracking substitution ciphers. The Agency was so\n\nAs a reminder, substitution ciphers encrypt messages by replacing letters in the original message\nwith different letters, in an effort to hide the content of the message. A simple substitution cipher\n\nThese are generally regarded as weak ciphers, however, because in each language, certain letters\nappear more commonly than others. Vowels are particularly common because of how important they\nare to the language. These common letters serve as guideposts to anyone trying to break such a\ncipher; if you know the original message was in English, you can safely assume that the most common\n\nMore advanced ciphers take this into account and go to greater lengths to obscure the text; however,\nmore advanced frequency analysis can circumvent this. Rather than looking at individual letters,\nlooking at pairs or triplets of letters (known as digraphs and trigraphs) can provide even greater\ninsight and help with the identification of individual letters.",
+    "problem_description": "As mentioned above, the National Security Agency has asked Lockheed Martin to expand the\nfrequency analysis database created in 2021 to include an analysis of digraphs and trigraphs. A\ndigraph is a pair of letters that appear next to each other in the same word; a trigraph is a group of\nthree letters in the same word. As with letters, certain digraphs and trigraphs appear much more\ncommonly in certain languages, and certain combinations\n z\nmost common -\n\nWhen performing your analysis, keep in mind that digraphs and trigraphs do not cross word\nboundaries, and all punctuation and numbers should be removed prior to starting your analysis. For\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\nAs with the 2021 problem, your team will be analyzing a large amount of text in order to identify the\nrelative frequencies of the digraphs and trigraphs you find within that text. The relative frequency of a\nterm can be calculated using this formula:\n 𝑂𝑐𝑐𝑢𝑟𝑟𝑒𝑛𝑐𝑒𝑠 𝑜𝑓 𝑡𝑒𝑟𝑚\n 𝑅𝑒𝑙𝑎𝑡𝑖𝑣𝑒 𝑓𝑟𝑒𝑞𝑢𝑒𝑛𝑐𝑦 = ( ) × 100%\n 𝑇𝑜𝑡𝑎𝑙 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑡𝑒𝑟𝑚𝑠 𝑜𝑓 𝑡ℎ𝑒 𝑠𝑎𝑚𝑒 𝑡𝑦𝑝𝑒\n\nAs noted, keep the count of all digraphs and the count of all trigraphs separate when performing this\ncalculation.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, X, indicating the number of lines of text to be provided.\n • X lines, containing text to be analyzed. Lines may contain up to 2000 characters each, and can\n contain any US ASCII character.\n1\n3\nThe quick red fox jumps over the lazy brown dog.\nThe above sentence contains every letter in the English language.\nDon't forget to ignore punctuation and numbers; they're not relevant!",
+    "sample_output": "For each test case, your program must print the results of your analysis, first printing a single line for\neach digraph identified in the text, then printing a single line for each identified trigraph. Each list\nshould be presented in alphabetical order. Each line should contain the following information:\n\n • The digraph or trigraph, in uppercase\n • A colon (:)\n • A space\n • The relative frequency of the given term within the text provided in the test case, relative to\n other terms of the same type, rounded to three decimal places and including any trailing\n zeroes.\n • A percent sign (%)\n\nThe sample output is too large to print in full here; instead, a small selection of lines from the sample\noutput is presented in order to demonstrate the format. For the full sample output, please download\nthe file from the contest website.\nAB: 0.840%\nAG: 0.840%\n\n[...additional lines for AI through WN...]\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\nYR: 0.840%\nZY: 0.840%\nABO: 1.124%\nAGE: 1.124%\n\n[...additional lines for AIN through VAN...]\nVER: 2.247%\nYRE: 1.124%\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

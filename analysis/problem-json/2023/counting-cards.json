@@ -1,0 +1,84 @@
+{
+  "problemId": 306,
+  "year": 2023,
+  "slug": "counting-cards",
+  "title": "Counting Cards",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 644,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 12,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "names of at least two cards, separated by spaces. Card names contain three parts:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L2 standard, score 6/15; legacy 3/4, 40 points) with tags [sports] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 207: Counting Cards",
+    "problem_background": "You have been hired by Casino Royale in Las Vegas, Nevada to build an application that can determine\nwhether a player or dealer has won a hand of blackjack. Casino Royale will be using this application to\nsupport their electronic blackjack operations to determine whether to pay out a player or not based on\nwhether they have a winning hand. The rules of blackjack are provided below along with how to\ndetermine whether a player has won, tied, or lost against the dealer.",
+    "problem_description": "In the game of blackjack, the player and the dealer will both receive two cards from a shuffled deck of\ncards. After those cards are dealt to the player and the dealer, the player and dealer may both \"hit\" as\nmany times as they'd like to receive more cards, or \"stay\" to keep the cards they have. The objective of\nthe game is to make the sum of your card values as close to 21 as possible without going over 21. Ifa\nplayer or dealer makes 21 exactly, then they have a \"blackjack\" which cannot be beaten. If either the\nplayer or the dealer goes over 21, then they \"bust\" and lose the round.\nThe number cards (2 through 10) are worth the number displayed, face cards [i.e. Jack, Queen or King)\nare worth 10, and an Ace can be worth either 1 or 11 (whichever benefits the player or dealer more).\nFor example, if the player's first two cards are a Jack and an Ace, we would want to count the Ace as\n11 since 10+ 11 = 21 and the player would have a blackjack. If the player had already had a hand worth\n18, decided to hit and got an Ace, then the player would want to count it as 1, since counting it as 11\nwould put the player at 29 and they would bust.\nThe scoring of the game is settled using the following simple rules:\n\ne lf the player has a blackjack, they win, unless the dealer also has a blackjack, in which case the\n\ngame is atie.\n\ne lf the dealer busts and the player doesn't, then the player wins.\n\ne lf the player busts, the dealer wins.\n\ne lf neither player nor dealer busts, whoever is closest to 21 wins.\n\ne lf both the player and the dealer end up with the same score, the game is a tie.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines of text,\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\nrepresenting the player's final hand and the dealer's final hand, respectively. Each line will contain the\nnames of at least two cards, separated by spaces. Card names contain three parts:\n\ne The card rank, either a number from 2 through 10 inclusive or one of the rank names \"ACE\",\n\n\"JACK\", \"QUEEN\", or \"KING\"\n\ne The string \"_OF_\"\n\ne The name ofa suit of cards: \"CLUBS\", \"SPADES\", \"HEARTS\", or \"DIAMONDS\".\n3\nACE_OF_DIAMONDS 10 _OF_DIAMONDS\nQUEEN_OF_HEARTS ACE_OF_HEARTS\n5 _OF_HEARTS KING_OF_ DIAMONDS QUEEN_OF_DIAMONDS\n8 OF _CLUBS JACK _OF_HEARTS\n7_OF_CLUBS 10 OF_CLUBS\n6_OF_HEARTS JACK_OF_HEARTS KING_OF_HEARTS",
+    "sample_output": "For each test case, your program must printa single line containing the following information,\nseparated by spaces:\n\ne The string \"Player Score:\"\n\ne The total value of the player's cards\n\ne The string \"Dealer Score.\"\n\ne The total value of the dealer's cards\n\ne One of the strings \"Player Wins!\", \"Dealer Wins!\", or \"Tie!\", depending on the outcome of the\n\ngame.\nPlayer Score: 21 Dealer Score: 21 Tie!\nPlayer Score: 25 Dealer Score: 18 Dealer Wins!\nPlayer Score: 17 Dealer Score: 26 Player Wins!\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

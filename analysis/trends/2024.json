@@ -1,0 +1,96 @@
+{
+  "year": 2024,
+  "problem_count": 25,
+  "average_estimated_minutes": 37.8,
+  "top_primary_topics": [
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 6,
+      "percentage": "24.0%"
+    },
+    {
+      "topic": "sorting-and-ordering",
+      "count": 5,
+      "percentage": "20.0%"
+    },
+    {
+      "topic": "dates-and-time",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "topic": "strings-and-text-processing",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "topic": "recursion-and-backtracking",
+      "count": 2,
+      "percentage": "8.0%"
+    },
+    {
+      "topic": "simulation-and-state",
+      "count": 2,
+      "percentage": "8.0%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 10,
+      "percentage": "40.0%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 6,
+      "percentage": "24.0%"
+    },
+    {
+      "pattern": "binary-bit-logic",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "record-aggregation",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "direct-implementation",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "pattern": "recursion-backtracking",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "pattern": "frequency-counting",
+      "count": 2,
+      "percentage": "8.0%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 8,
+      "percentage": "32.0%"
+    },
+    {
+      "difficulty": "3",
+      "count": 7,
+      "percentage": "28.0%"
+    },
+    {
+      "difficulty": "4",
+      "count": 10,
+      "percentage": "40.0%"
+    }
+  ]
+}

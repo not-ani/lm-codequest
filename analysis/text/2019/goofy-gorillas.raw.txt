@@ -1,0 +1,30 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.|mcodequestacademy.com
+Problem 91: Goofy Gorillas
+Difficulty: Easy
+Author: Shelly Adamie, Fort Worth, Texas, United States
+Originally Published: Code Quest 2019 eas ie he, ;
+Problem Background ur i
+The local zoo’s most popular exhibit contains two gorillas. licattig ne Ni y;
+However, the gorillas can cause the zookeepers some issues. a * ‘ : rs
+We need to be able to alert the zookeepers of trouble in the = RE HE 7
+gorilla compound. -
+Problem Description — .
+Your program will be given information about whether each of the gorillas is smiling or not. We need
+to alert the zookeepers if both gorillas are smiling (which might mean they're causing trouble}, or if
+neither gorilla is smiling (which might mean they're about to fight). If only one gorilla is smiling,
+everything is probably ok.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing two boolean values (“true” or “false”] separated by spaces.
+2
+true false
+true true
+Sample Output
+For each test case, your program must output “true” if the zookeepers should be alerted about
+potential trouble, or “false” if everything seems ok.
+false
+true
+
+© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

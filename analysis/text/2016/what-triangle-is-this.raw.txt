@@ -1,0 +1,55 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Problem 27: What Triangle Is This?
+
+Difficulty: Easy
+
+Originally Published: Code Quest 2016
+
+Problem Background
+
+Do you know the Triangle Inequality Theorem? Just in case you don’t, here it is:
+
+The sum of the lengths of any two sides of a triangle is greater than the length of the third side.
+That sounds easy enough, right? Your Job is to write a program that can identify valid triangles.
+Problem Description
+
+Not only does your program need to determine if three sides can form a triangle - you also have to
+identify the type of triangle. There are three classifications of triangles:
+
+Equilateral
+
+All three sides are the same Two sides are the same length; | All three sides have different
+
+length the third is a different size lengths
+
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include a single line containing
+three positive integers representing side lengths, each separated by a comma and a Space.
+4
+
+20, 20, 23
+
+20, 20, 20
+
+20, 21, 22
+
+13, 14, 30
+
+Sample Output
+
+For each test case, your program should output a single line of text identifying the type of triangle:
+
+e “Nota Triangle” if the three sides cannot form a triangle, or
+e “Equilateral”, “Isosceles”, or “Scalene”, for the respective triangle types
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Isosceles
+Equilateral
+Scalene
+Not a Triangle
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.

@@ -1,0 +1,87 @@
+{
+  "problemId": 193,
+  "year": 2021,
+  "slug": "codebreaker",
+  "title": "Codebreaker",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "cryptography",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.44,
+  "tokenCount": 599,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 37,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Wrap-around behavior"
+  ],
+  "constraintSignals": [
+    "• X lines, containing text to be analyzed. Lines may contain up to 2000 characters each, and can"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 3/4, 50 points) with tags [cryptography, lockheed-martin, resource-packet] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling; Wrap-around behavior.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 142: Codebreaker",
+    "problem_background": "A substitution cipher is a cipher that replaces letters (or sometimes groups of letters) with other\nletters (or groups), effectively scrambling a message and making it illegible. For example, a Caesar\n\n aced with another letter a certain number of positions further down the\n\nbecomes E, and so on (X, Y, and Z wrap around to be replaced with A, B, and C respectively).\n\nPlaintext: ABCDEFGHIJKLMNOPQRSTUVWXYZ\n\nCaesar Shift 3: DEFGHIJKLMNOPQRSTUVWXYZABC\n\nSubstitution ciphers have a major vulnerability, however; some letters in the alphabet occur more\nfrequently than others. Vowels in particular (in English, A, E, I, O, and U) are very common letters in\nany language, because there are so few of them and yet they are required to make words\npronounceable. Certain consonants also occur more frequently than others (R, S, and T are much\nmore common in English than Q, X, and Z). By counting how often certain letters occur within a\nmessage encrypted with a substitution cipher, a cryptanalyst (codebreaker) might be able to crack the\ncipher. By creating a chart showing the relative frequency of each letter in the ciphertext and\ncomparing it against the average frequency of each letter in the expected language, a cryptanalyst can\nguess the substitutions used and begin to piece together the original message.",
+    "problem_description": "Lockheed Martin to help the National Security\nAgency develop a new frequency analysis database. You must write a program that is able to read in a\nlarge amount of text and count the number of occurrences of each letter of the English alphabet. It\nmust then print the relative frequency of each number in a list, for use in future codebreaking\nendeavors.\n\nThe relative frequency of a letter is determined by the following formula, and is expressed as a\npercentage value:\n 𝑂𝑐𝑐𝑢𝑟𝑟𝑒𝑛𝑐𝑒𝑠 𝑜𝑓 𝑙𝑒𝑡𝑡𝑒𝑟\n 𝑅𝑒𝑙𝑎𝑡𝑖𝑣𝑒 𝑓𝑟𝑒𝑞𝑢𝑒𝑛𝑐𝑦 = ( ) × 100%\n 𝑇𝑜𝑡𝑎𝑙 𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑙𝑒𝑡𝑡𝑒𝑟𝑠\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\ngiving it a relative frequency of (2 ÷ 13) × 100% = 15.38%. Punctuation and spaces should not be\ntaken into account when calculating relative frequencies. Uppercase and lowercase versions of a\nletter should be counted as the same letter.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, X, indicating the number of lines of text to be provided.\n • X lines, containing text to be analyzed. Lines may contain up to 2000 characters each, and can\n contain any US ASCII character.\n1\n3\nThe quick red fox jumps over the lazy brown dog.\nThe above sentence contains every letter in the English language.\nDon't forget to ignore punctuation and numbers; they're not relevant!",
+    "sample_output": "For each test case, your program must print a line for each letter in the English language, in order,\nusing the following format:\n\n • The letter, in uppercase\n • A colon (:)\n • A space\n • The relative frequency of that letter within the text provided in the test case, rounded to two\n decimal places and including any trailing zeroes\n • A percent sign (%)\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nA: 5.37%\nB: 2.01%\nC: 2.68%\nD: 2.68%\nE: 15.44%\nF: 1.34%\nG: 4.03%\nH: 4.03%\nI: 4.03%\nJ: 0.67%\nK: 0.67%\nL: 3.36%\nM: 1.34%\nN: 10.74%\nO: 8.05%\nP: 1.34%\nQ: 0.67%\nR: 6.71%\nS: 3.36%\nT: 10.74%\nU: 4.03%\nV: 2.68%\nW: 0.67%\nX: 0.67%\nY: 2.01%\nZ: 0.67%\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

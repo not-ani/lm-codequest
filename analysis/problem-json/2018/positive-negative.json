@@ -1,0 +1,80 @@
+{
+  "problemId": 100,
+  "year": 2018,
+  "slug": "positive-negative",
+  "title": "Positive-Negative",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 71.89,
+  "tokenCount": 124,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "Johnny has a fascination with numbers, however Johnny is unable to tell the difference between",
+    "Write a program to help Johnny differentiate between positive and negative numbers."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 1/15; legacy 2/4, 25 points) with tags [logic] and secondary signals in [Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 66: Positive/Negative atte\n+ yr",
+    "problem_background": "Johnny has a fascination with numbers, however Johnny is unable to tell the difference between\n\npositive and negative numbers.",
+    "problem_description": "Write a program to help Johnny differentiate between positive and negative numbers.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\n\ninteger representing the number of test cases. Each test case will include:\n\ne Asingle integer number, where number = 0.\n\n4\n\n389\n\n-389\n\n7689\n\n-5",
+    "sample_output": "For each number your program should print POSITIVE if the number is positive and NEGATIVE if the\n\nnumber is negative.\n\nPOSITIVE\n\nNEGATIVE\n\nPOSITIVE\n\nNEGATIVE\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,91 @@
+{
+  "problemId": 189,
+  "year": 2021,
+  "slug": "the-last-place-you-look",
+  "title": "The Last Place You Look",
+  "difficultyLevel": "4",
+  "points": 140,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.28,
+  "tokenCount": 813,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "actuality, a receiver needs signals from at least four different satellites to pinpoint its own location."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L4 hard, score 10/15; legacy 4/4, 140 points) with tags [resource-packet] and secondary signals in [Geometry And Trigonometry, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation, Sorting Ordering using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 154: The Last Place You Look",
+    "problem_background": "place you look. This is\ninvariably true, because once you find the item, you stop looking for it, but more often than not it\n\nguesswork somewhat and create some devices that can guarantee that whenever our items walk off\n\nGeopositioning tags were among the first products to make up the rapidly-\n n-place items that have a wide range of useful features added\nto them by virtue of a constant wireless internet connection. In this case, a keychain could have a\nsmall fob connected to it that contains a miniaturized GPS receiver. This fob constantly reports its\nlocation to an app on your smartphone, allowing you to easily find your keys if they should get lost. The\nconcept may sound simple, but a lot of software design goes into something like this.\n\nGPS, or Global Positioning Systems, rely on a network of satellites orbiting far above the earth. Each\nsatellite is able to track its position over the Earth, and constantly broadcasts its location and the\ncurrent time. A GPS receiver can use this information to determine how far away it is from the\n position. However, a signal from a single satellite is not enough to determine location; in\nactuality, a receiver needs signals from at least four different satellites to pinpoint its own location.\n\n ork. If a receiver only knows it is 10 miles\naway from point A, it could be located anywhere along the circumference of this circle:\n\n A 10 mi\n\neither of the two locations where these circles intersect:\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n A 10 mi\n B 15 mi\n\nOnce we add a third signal, we can get a better idea of our location. The receiver must be located at\nthe one point at which it can be the indicated distance from each of the three satellites:\n\n A 10 mi\n B\n 15 mi\n\n 12 mi\n C\n\nAgain, in practice, a receiver would actually need four satellite signals to confirm its location; since\nGPS satellites work in three dimensions (latitude, longitude, and altitude), you need four readings to\n\ndimensions.",
+    "problem_description": "Lockheed Martin is working on a set of devices that can work as a sort of local GPS to help aircraft\n\nsmall receiver tags that attach to tools. Since using latitude and longitude over an area as small as an\n\nsystem for use with these tags.\n\nThe hangar will be divided into a grid using an integer-based X,Y coordinate system. Receiver tags will\n\n to\nreach your destination while moving only vertically and horizontally, as though you were a taxi\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nnavigating city streets\ncell, marked with an X.\n\n 8 7 6 5 4 5 6 7 8\n 7 6 5 4 3 4 5 6 7\n 6 5 4 3 2 3 4 5 6\n 5 4 3 2 1 2 3 4 5\n 4 3 2 1 X 1 2 3 4\n 5 4 3 2 1 2 3 4 5\n 6 5 4 3 2 3 4 5 6\n 7 6 5 4 3 4 5 6 7\n 8 7 6 5 4 5 6 7 8\n\nAs you can see, each number creates a diamond pattern around the central X, approximating the\ncircles shown in the GPS diagrams above.\n\nmust determine the location of the receiver tag (and the tool to which it is attached).",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include nine integer values,\nseparated by spaces:\n\n • The X-coordinate of the first transmitter. This will be an integer value.\n • The Y-coordinate of the first transmitter. This will be an integer value.\n • The taxicab distance of the receiver from the first transmitter. This will be a positive integer\n value.\n • The X-coordinate of the second transmitter. This will be an integer value.\n • The Y-coordinate of the second transmitter. This will be an integer value.\n • The taxicab distance of the receiver from the second transmitter. This will be a positive integer\n value.\n • The X-coordinate of the third transmitter. This will be an integer value.\n • The Y-coordinate of the third transmitter. This will be an integer value.\n • The taxicab distance of the receiver from the third transmitter. This will be a positive integer\n value.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n3\n10 10 20 -5 -5 10 8 -8 16\n8 8 15 -10 5 10 6 -2 13\n-4 5 6 9 4 10 5 -4 14",
+    "sample_output": "For each test case, your program must print a single line containing the integer X- and Y-coordinates\nof the receiver tag, in (X,Y) format.\n(0,0)\n(-2,3)\n(1,6)\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

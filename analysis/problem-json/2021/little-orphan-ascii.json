@@ -1,0 +1,91 @@
+{
+  "problemId": 181,
+  "year": 2021,
+  "slug": "little-orphan-ascii",
+  "title": "Little Orphan ASCII",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.52,
+  "tokenCount": 770,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "simulation-and-state",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 46,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Maintaining these relationships between differe"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L4 hard, score 12/15; legacy 3/4, 75 points) with tags [data-management, lockheed-martin] and secondary signals in [Strings And Text Processing, Simulation And State, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 46 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "y - www.lmcodequestacademy.com\n\nProblem 144: Little Orphan ASCII\n\nAuthors: Cindy Gibson and Danny Lin, Greenville, South Carolina, United States",
+    "problem_background": "Databases are a critical part of many software systems. A database is sort of like a digital filing\ncabinet -\nprogram runs, it can add data to the database, modify it, or delete it. Many times, data records in your\ndatabase will refer to other data records. For example, a record about a library book may contain a\nreference to the library from which it was checked out.\n\nMaintaining these relationships between differe\ndatabases automatically manage data integrity -\n se\n\nsince closed and thus been removed from the database. Unless their records are updated or deleted,\nany books in the library are now orphaned. We know they exist, but we have no idea where they belong.\nThis can cause problems for a software application that expects every book to be neatly stored\nsomewhere on a library shelf.",
+    "problem_description": "Systems division to update its\n\nidentify any records that have become orphaned so they can be reported to the Army and investigated.\n\nThe main area of concern is three tables in the database, illustrated below:\n\nThe Work_Order\nequipment. Each work order contains one or more Work_Tasks, which detail the specific jobs that\nneed to be completed to fix the reported problem. Each work task requires a Part from the supply in\norder to be completed. These relationships can be seen by the lines extending from the Work_Task\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n y - www.lmcodequestacademy.com\n\nUnfortunately, when the database was set up, these relationships were not clearly defined. As a result,\nover time the database has become corrupted, leaving orphaned task data that refers to a non-\nexistent work order, a non-existent part, or both. Your task is to write a program that scans the\ndatabase to identify these orphaned records, so the Army can search through their physical paperwork\nto rebuild their maintenance records.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing three positive integers, separated by spaces:\n o W, representing the number of work orders in the database\n o T, representing the number of work tasks in the database\n o P, representing the number of parts in the database\n • W lines representing the data stored in the Work_Order table. Each line contains the following\n information, separated by commas (,):\n o A non-negative integer representing the ID value of the Work_Order. Each ID value will\n be unique amongst other Work_Order entries.\n o A text string (containing upper- and lower-case letters, spaces, and/or numbers)\n representing the title of the Work_Order\n o A date, in DD-MM-YYYY format, representing the date on which the Work_Order was\n reported.\n • T lines representing the data stored in the Work_Task table. Each line contains the following\n information, separated by commas (,):\n o A non-negative integer representing the ID value of the Work_Task. Each ID value will be\n unique amongst other Work_Task entries.\n o A non-negative integer representing the ID value of the associated Work_Order. This\n number may not appear in the provided Work_Order entries.\n o A non-negative integer representing the ID value of the associated Part. This number\n may not appear in the provided Part entries.\n o A text string (containing upper- and lower-case letters and/or spaces) representing the\n name of the technician assigned to this Work_Task.\n • P lines representing the data stored in the Part table. Each line contains the following\n information, separated by commas (,):\n o A non-negative integer representing the ID value of the Part. Each ID value will be\n unique amongst other Part entries.\n o A text string (containing upper- and lower-case letters, spaces, and/or numbers)\n representing the name of the Part.\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n y - www.lmcodequestacademy.com\n o A text string (containing upper- and lower-case letters, dashes, and/or numbers)\n representing the serial number of the Part.\n1\n3 4 3\n1,Dead Battery,29-04-2020\n3,Flat Tire,01-05-2020\n5,Door Jammed,02-05-2020\n1,1,2,John Doe\n2,2,4,Jane Doe\n3,3,5,James Doe\n4,4,7,Joan Doe\n2,Truck Axle,12-34\n4,Spare Tire,7890\n6,Thingiemabob,3-14159",
+    "sample_output": "For each test case, your program must print information about each Work_Task entry that contains\norphaned data. Entries with orphaned data should be printed in increasing numerical order by their ID\nvalue. Each line should include the following information, separated by spaces:\n\n • The ID number of the orphaned Work_Task entry\n • the\n invalid Work_Order ID\n2 MISSING WORK_ORDER 2\n3 MISSING PART 5\n4 MISSING WORK_ORDER 4 MISSING PART 7\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 123,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

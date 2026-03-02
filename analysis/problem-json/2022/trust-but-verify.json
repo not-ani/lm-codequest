@@ -1,0 +1,91 @@
+{
+  "problemId": 250,
+  "year": 2022,
+  "slug": "trust-but-verify",
+  "title": "Trust, But Verify",
+  "difficultyLevel": "4",
+  "points": 80,
+  "tags": [
+    "cryptography",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.36,
+  "tokenCount": 795,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "date-time-arithmetic",
+    "encoding-decoding",
+    "number-theory",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "• A line containing a string of text to be hashed, up to 2000 characters long. This line may contain"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L4 hard, score 12/15; legacy 4/4, 80 points) with tags [cryptography, lockheed-martin] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Date Time Arithmetic, Encoding Decoding, Number Theory, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 180: Trust, But Verify",
+    "problem_background": "A key issue in software design and development is the concept of data validation. How do you know if\nthe input data you are receiving has been tampered with? One of the primary mechanisms to\naccomplish this is by using a hash algorithm.\n\nA hash algorithm is a way of condensing any amount of data into a smaller byte array of a specific size.\nThese are one-way functions, so the original data cannot be reconstructed from the hash alone;\nadditionally, they are deterministic, meaning any given block of data will always produce the same\n - ther to put together data, but a\nnon-infinite number of hash values -\nresults in the same hash as another. These properties make these hash functions ideal for data\nvalidation.\n\nOnce a hash has been calculated for any particular set of data, that hash can be published as a\n Anyone can re-run the same hash algorithm on the source data, and if the result\nmatch the provided checksum, that proves the data has been tampered with.",
+    "problem_description": "(LMCIS) to\nimplement a new automated security process for verifying documents. Your program will receive a\nstring of text repre It must\ncalculate a hash of that data, then compare that hash against the one provided by a different server. If\n so Lockheed Martin employees\nknow not to open that document -\n\nLMCIS has developed a new hash algorithm for this purpose. (Note that this is actually a bad idea in\nreality; you should always use previously published and cryptographically secure hash algorithms\nwhenever one is needed to ensure the best security.) The hash algorithm works using the following\nprocess:\n\n 1. Convert the given text string to binary by replacing each character in the string with the binary\n equivalent shown in the ASCII table in the reference information, retaining any leading zeroes.\n .\n 2. divisible by 128.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n 3.\n 4. Initialize variables, called A, B, C, and D, to the 32-bit binary equivalents of the following\n numbers:\n a. A = 792,250,721\n b. B = 683,117,105\n c. C = 1,215,387,974\n d. D = 1,767,829,900\n 5. For each chunk (from step 3), calculate new values for A, B, C, and D as follows. M represents\n the current chunk; N represents the index of that chunk (first chunk has index 0, second has\n index 1, etc.).\n a. S = (B XOR D) AND (C OR (NOT B))\n b. S = A + S\n c. S = M + S\n d. Left rotate S by (N modulo 32) bits\n e. Set A = D, D = C, C = B, and B = S\n 6. Concatenate the final values of A, B, C, and D into a single binary string (in that order)\n 7. Convert the result into a 32-character hexadecimal string by replacing every four bits with the\n corresponding hex character (0000 = 0, 1111 = F, etc.)\n\n :\n\n • A OR B compares each bit in A and B in turn\n corresponding bit in the res\n • A AND B compares each bit in A and B in turn. If both bits in A and\n\n • A XOR B compares each bit in A and B in turn. If exactly\n\n • NOT A inverts the value of each bit in A. (e.g. NOT 10 = 01)\n • A + B adds the values of A and B together, then truncates the result to match the lengths of A\n and B. (e.g. 1111 + 1010 = 1001)\n • A left rotation of X bits moves the X most significant (leftmost) bits to the end of the number.\n (e.g. a left rotation of 1 bit for 101010 results in 010101; 2 bits results in 101010.)",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of you received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a string of text to be hashed, up to 2000 characters long. This line may contain\n any character listed in the US ASCII table in the reference information.\n • A line containing 32 uppercase hexadecimal characters representing the checksum hash to\n compare against.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n2\nThis is a sample string for which you will need to calculate a hash.\n45F1D2C216714CA65BE85211A364B2DB\nOnce calculated, compare the hash to the given hash and see if they match.\nC2935B67EE5204A671D231E94676C101",
+    "sample_output": "For each test case, your program must print\n\nTRUE\nFALSE\n\nTo assist with your debugging efforts, the text for the second test case should produce the hash value\nshown below. Please note that this is not part of the expected output:\n43A442826ED0CCB0E89B4160E76087B3\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 121,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 3,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

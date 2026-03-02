@@ -1,0 +1,62 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 81: Sieve of Eratosthenes ra] 3 DKS D7 DDD
+“NS ZY ZYZANES\
+Difficulty: Med
+Originally Published: Code Quest 2018 31 eaeee oun ere,
+1 98 SKK # Sed
+Problem Background PORK 8 SOORDDRK» P
+prime number is an integer whose only factors are one and 7A S73 9 9K DKK C79
+itself. There are two generally primitive methods to SCC 83 92S DC HCC 89 DC
+determine if a number is prime. You can select an arbitrary CdD DC DEC 97 De DCG
+number and test through factorization, or you can find a (NON NENA NEN SENS
+prime number through a number field sieve.
+A Greek mathematician by the name of Eratosthenes developed an algorithm that will find all prime
+numbers up to a specified limit. This algorithm is known as the Sieve of Eratosthenes.
+Problem Description
+The algorithm works by starting with the first prime number, 2, and then iteratively generating
+composite numbers from the prime number. A composite number is a number that can be written as
+a product of two other numbers, neither of which is itself. These composite numbers are then “sieved
+out” so they no longer need to be processed, because we already know they aren't prime.
+For example, let's say that we were working with the numbers up to and including 10. Our original
+prime candidate set would be {2, 3, 4, 5, 6, 7, 8, 9, 10}. Since 2 is first in the list, it must be prime. We
+can now eliminate every multiple of 2 from our prime candidates, leaving us with {3, 5, 7, 9}. Now 3is
+first in the list, so 3 is a prime number. We now eliminate multiples of 3, leaving us with {5, 7}.
+Continuing on, we find that 5 and 7 are both primes. The final set of primes between 1 and 10 is {2, 3,
+5, 7}.
+Your task is to implement the Sieve of Eratosthenes, even if you can't say it!
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e A positive integer N denoting the limit for the sieve inclusive}. N will be greater than or equal
+to 2, and will be less than or equal to 45,000.
+4
+2
+10
+50
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+98
+Sample Output
+Your program should output the following
+e For each prime number you find that eliminated other numbers from the list, print the size of
+the eliminated set in the following format:
+Prime <P> Composite Set Size: <Size>
+e At the end of each test case, print the set of primes separated by commas and contained In
+curly braces.
+{2}
+Prime 2 Composite Set Size: 4
+Prime 3 Composite Set Size: 1
+Prime 2 Composite Set Size: 24
+Prime 3 Composite Set Size: 7
+Prime 5 Composite Set Size: 2
+Prime 7 Composite Set Size: 1
+{2,3,5,7,11,13,17, 19,23, 29,31, 37,41, 43,47}
+Prime 2 Composite Set Size: 44
+Prime 3 Composite Set Size: 14
+Prime 5 Composite Set Size: 5
+Prime 7 Composite Set Size: 2
+{2,3,5,7,11,13,17,19,23, 29,31, 37,41, 43,47, 53,59, 61,67, 71,73, 79,83, 89}
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved

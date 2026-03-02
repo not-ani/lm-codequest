@@ -1,0 +1,66 @@
+- www.lmcodequestacademy.com
+
+Problem 148: Flip Flop
+
+Problem Background
+
+make a mistake somehow. When asked to code something in Python, he went to the zoo. When asked
+to write a program in Java, he brewed coffee. When asked to sort something alphabetically, he sorted
+
+numbers.
+
+it fal
+
+Problem Description
+Today your confounding coworker was asked to put a bunch of data into a table.
+ the data is
+transposed from where it should be. Each row in the table should actually be a column, and vice versa.
+Since y
+flipped around.
+ 1 5
+ 2 6 1 2 3 4
+ [ ]→[ ]
+ 3 7 5 6 7 8
+ 4 8
+As shown above, each table with X rows and Y columns needs to be flipped so it has Y rows and X
+
+Maybe you could write a program to do most of the work for you?
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ • A line containing two positive integers, separated by spaces:
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ o R
+ o C table
+ • R lines, each containing up to C table cells with integer values, separated by commas (,). Some
+ cells in the table may be empty.
+2
+5 2
+1,11
+2,12
+3,13
+4,14
+5,15
+4 6
+1,2,3,,5,6
+11,12,13,14,15,16
+21,,23,24,,26
+,32,,,35,
+
+Sample Output
+For each test case, your program must print
+Within each row, separate cells with commas (,) and keep empty cells empty.
+1,2,3,4,5
+11,12,13,14,15
+1,11,21,
+2,12,,32
+3,13,23,
+,14,24,
+5,15,,35
+6,16,26,
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

@@ -1,0 +1,85 @@
+{
+  "problemId": 114,
+  "year": 2019,
+  "slug": "stalling-out",
+  "title": "Stalling Out",
+  "difficultyLevel": "2",
+  "points": 40,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 87.27,
+  "tokenCount": 411,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "• If the average angle of attack reported by the sensors is at least 2.0°",
+    "• If the average angle of attack reported by the sensors is less than 2.0° higher than the",
+    "trusted. If, at any point, the difference between the two sensor readings exceeds 5.0°, the system",
+    "• If the difference between the sensor readings is greater than 5.0°",
+    "• Otherwise, if the average sensor reading is at least 2.0° greater than the critical angle of attack,"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L1 quick-win, score 3/15; legacy 2/4, 40 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 118: Stalling Out",
+    "problem_background": "Despite their size, airplanes are very delicate machines. They make use of the laws of aerodynamics to\n\ntrajectory can reduce the amount of air moving past its wings, reducing its lift and causing the aircraft\nto lose altitude. In extreme cases, an airplane can lose so much lift that it begins falling; this is known\nas a stall.\n\nWhile pilots are trained to avoid stalling, and to recover from a stall should one occur, some airplane\nmanufacturers have been adding safety mechanisms to warn pilots of an impending stall, or to\n\n airplane.\n\nAn angle of attack above this point will cause the airplane to lose lift and can lead to a stall; in this\n oid problems.",
+    "problem_description": "Your team has been tasked with designing an anti-\n\non the airplane, your system will need to determine the course of action to take, if any.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n • If the average angle of attack reported by the sensors is at least 2.0°\n critical angle of attack, the system should sound an alarm and begin bringing the\n nose downward to avoid a stall.\n • If the average angle of attack reported by the sensors is less than 2.0° higher than the\n critical angle of attack, the system should remain inactive.\n\nYour system uses two sensors to avoid erroneous data. Since the two sensors are placed on opposite\n\ndifferent readings may be an indication that the sensors have become misaligned and cannot be\ntrusted. If, at any point, the difference between the two sensor readings exceeds 5.0°, the system\nshould deactivate and turn on a warning light to notify the pilots that the system requires\nmaintenance.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with\nthree decimal numbers separated by spaces. These numbers indicate, respectively:\n\n • of attack, in degrees\n • -side sensor, in degrees\n • -side sensor, in degrees\n3\n15.5 13.2 14.1\n16.7 20.3 18.6\n16.5 14.2 19.3",
+    "sample_output": "For each test case, your program must print a single line, indicating the anti-\n\n • If the difference between the sensor readings is greater than 5.0°\n • Otherwise, if the average sensor reading is at least 2.0° greater than the critical angle of attack,\n\nOK\nALARM\nWARNING\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

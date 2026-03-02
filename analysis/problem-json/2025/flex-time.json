@@ -1,0 +1,83 @@
+{
+  "problemId": 366,
+  "year": 2025,
+  "slug": "flex-time",
+  "title": "Flex Time",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.39,
+  "tokenCount": 349,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 19,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "worked more than 40 hours, print the difference as positive. If less than 40, print the difference as",
+    "(positive or negative) between the hours worked and the expected goal of 40 hours."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 9/15; legacy 2/4, 25 points) with tags [lockheed-martin] and secondary signals in [Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 19 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 251: Flex Time",
+    "problem_background": "At Lockheed Martin, employees often work on very large and very important projects, ranging from\nfighter planes to satellites. In contrast, researchers at the Advanced Technology Labs [ATL] frequently\nhave tasks with short and aggressive timelines, and it's not unusual for an ATL'er to work on multiple\nprojects In the same week or even the same day! Because of this, it's absolutely vital to keep an\naccurate accounting of employees' working hours.\nLockheed Martin uses a timecard application to track time, with a standard 40-hour work week. Within\nthe timecard, employees can input the hours they have worked on separate projects throughout the\nday. If employees work more than 40 hours in a given week, they can be paid overtime or bank the\nexcess. If employees work less, they must make up the difference.",
+    "problem_description": "Your task is to write a program which, given the employee's weekly timecards for each project,\ndetermines the hours they have worked over or under the standard 40 hours a week. If the employee\nworked more than 40 hours, print the difference as positive. If less than 40, print the difference as\nnegative.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Asingle positive integer N indicating the number of projects the employee has worked on\n\ne N lines, each with exactly seven positive integers separated by spaces representing the number\n\nof hours the employee has worked on each day of the week for a given project\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n3\n101000001\n800550080\n8004042080\n1\n10 10 10 10 88 @\n4\n801200020\n77010000\n33020080\n01000020",
+    "sample_output": "For each test case, your program must print a line containing a single integer indicating the difference\n(positive or negative) between the hours worked and the expected goal of 40 hours.\n-1\n(2)\n5\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,79 @@
+{
+  "problemId": 54,
+  "year": 2015,
+  "slug": "grains-of-sand",
+  "title": "Grains of Sand",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "data-management"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 75.06,
+  "tokenCount": 181,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [data-management] and secondary signals in [Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 12: Grains of Sand .",
+    "problem_background": "You work for a beach authority who's decided to count every grain of sand on their beaches. Luckily\nfor you, there are other teams doing the actual counting.",
+    "problem_description": "Your responsibility is to sum up the counts from each of the teams. Unfortunately, their counts are\nmuch larger than what a computer can normally handle. You might want to search your programming\nlanguage's API for a library, class, or data type that can handle extremely large numbers.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne A positive integer, N, representing the number of teams counting sand.\n\ne Nines, each containing the number of grains of sand counted.\n1\n3\n23882732998014371873\n12198640218946090114\n18002450730261047954",
+    "sample_output": "For each test case, your program should output one line containing the sum of sand grains from all\nthe teams.\n54083823947221509941\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

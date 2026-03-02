@@ -1,0 +1,85 @@
+{
+  "problemId": 184,
+  "year": 2021,
+  "slug": "playing-with-polynomials",
+  "title": "Playing with Polynomials",
+  "difficultyLevel": "3",
+  "points": 30,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 704,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 15,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "representing polynomial expressions. Each line will contain between 2 and 9 (inclusive) integers",
+    "be printed if the exponent is less than or equal to 1. The letter x should not be printed if the"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 8/15; legacy 3/4, 30 points) with tags [algebra] and secondary signals in [Sorting And Ordering, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 147: Playing with Polynomials",
+    "problem_background": "polynomial expressions. These\nexpressions usually take a form similar to the one shown below:\n\n 𝑓(𝑥) = 𝑎 + 𝑏𝑥 + 𝑐𝑥 2 + 𝑑𝑥 3 + ⋯\n\nThe letters in this expression (except for 𝑥) represent the coefficients of each term in the equation.\nThe small numbers appearing above most of the 𝑥\nlike these are often used in physics; for example, the equation below can be used to find the distance\ntravelled by an accelerating object.\n\n 𝑑(𝑡) = 𝑥 + 𝑣𝑡 + 0.5𝑎𝑡 2\n\n polynomial expressions together to create an even larger\nexpression. Multiplying small polynomials can be done by hand without too much trouble, but very\nlarge ones can prove di",
+    "problem_description": "When multiplying polynomial expressions, each term in the first expression needs to be individually\n\nschool for multiplying two-term polynomials together. To demonstrate,\n(2𝑥 + 3𝑥 2 ) and (4𝑥 + 𝑥 2 ).\n\nThe letters in FOIL stand for First, Outer, Inner, and Last, indicating how the terms should be\nmultiplied together. We start with the first term in each expression:\n\n 2𝑥 ∗ 4𝑥 = 8𝑥 2\n\nJust as in normal multiplication, we multiply the coefficients together. The exponents over the 𝑥\n er that 𝑥 × 𝑥 =\n𝑥 .\n 2\n\nWe repeat this process with the three other pairs of terms; the outer terms (first term of the first\nexpression and second term of the second expression), the inner terms (second term of the first and\nfirst term of the second), and the last terms (of both expressions):\n 2𝑥 ∗ 𝑥 2 = 2𝑥 3\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n 3𝑥 ∗ 4𝑥 = 12𝑥 3\n 2\n\n 3𝑥 2 ∗ 𝑥 2 = 3𝑥 4\n\nEach of these new terms gets added together to form a new polynomial expression with four terms:\n (2𝑥 + 3𝑥 2 ) ∗ (4𝑥 + 𝑥 2 ) = 8𝑥 2 + 2𝑥 3 + 12𝑥 3 + 3𝑥 4\n\n see, there are two terms with an exponent of 3; 2𝑥 3 and\n12𝑥 3 . Since these terms have the same exponent, we can simplify the expression by simply adding\ntheir coefficients together. This results in a final answer of:\n (2𝑥 + 3𝑥 2 ) ∗ (4𝑥 + 𝑥 2 ) = 8𝑥 2 + 14𝑥 3 + 3𝑥 4\n\nThe FOIL method specifically applies to two-term polynomial expressions, but the same principle\napplies to polynomials with more terms. Each term in the first expression gets multiplied by each\nterm in the second expression; multiplying coefficients and adding exponents. Once all the terms have\nbeen multiplied, simplify the expression by adding together coefficients that share an exponent.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines\nrepresenting polynomial expressions. Each line will contain between 2 and 9 (inclusive) integers\nseparated by spaces, representing the coefficients of a polynomial expression. The first integer\nrepresents the coefficient paired with the exponent 0; the second, the coefficient paired with the\nexponent 1, and so on.\n2\n0 2 3\n0 4 1\n1 2 3 4\n0 5 6",
+    "sample_output": "For each test case, your program must print a single line containing the polynomial expression\nobtained by multiplying the two given expressions together. Each term in the polynomial with a non-\nzero coefficient should be printed in order of increasing exponent. These terms should be separated\nfrom other terms by a plus sign (+) or minus sign (-) (use a minus sign when the following coefficient is\nnegative), and should contain the following:\n\n • The integer coefficient. The coefficient should not be printed if its absolute value is equal to 1\n AND the exponent is not equal to 0.\n • The lowercase letter x, a caret (^), and the integer exponent. The caret and exponent should not\n be printed if the exponent is less than or equal to 1. The letter x should not be printed if the\n exponent is equal to 0.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n8x^2+14x^3+3x^4\n5x+16x^2+27x^3+38x^4+24x^5\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

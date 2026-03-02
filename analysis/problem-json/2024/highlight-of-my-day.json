@@ -1,0 +1,89 @@
+{
+  "problemId": 347,
+  "year": 2024,
+  "slug": "highlight-of-my-day",
+  "title": "Highlight of My Day",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "algebra",
+    "arrays",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.44,
+  "tokenCount": 825,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "dates-and-time",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 38,
+  "sampleOutputLines": 15,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "highlighting. Each element of this array contains three integer values, between 0 and 255 inclusive,",
+    "• If the pixel is part of the background but is adjacent - including diagonally - to at least one",
+    "(R,G,B) format, where R, G, and B are each integers between 0 and 255 inclusive.",
+    "in (R,G,B) format, where R, G, and B are each integers between 0 and 255 inclusive.",
+    "where R, G, and B are each integers between 0 and 255 inclusive."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 8/15; legacy 4/4, 90 points) with tags [algebra, arrays, lockheed-martin] and secondary signals in [Arrays And Indexing, Dates And Time, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 38 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 239: Highlight of My Day",
+    "problem_background": "In computer graphics, shaders are a special type of program that run directly on the GPU (Graphics\nProcessing Unit) in order to perform specific tasks often related to computer graphics or massively\nparallel computations like artificial intelligence neural networks.\n\nfor aircraft maintainers. The training software is required to highlight objects the maintainer is\nrequired to interact with in order to compete their task. Your team has been asked to develop a\ngraphics algorithm to accomplish this. The software is already able to generate graphics to show\nthese objects; your team just needs to highlight and outline them.",
+    "problem_description": "Your program will read in a highlight color followed by a pair of 2-dimensional arrays, representing an\n\nand each element represents a single pixel within the image.\n\n is used to identify which parts of the image contain the object you should be\nhighlighting. Each pixel will be represented by a 1 or a 0; a 1 indicates that that pixels is part of the\nobject, and a 0 indicates it is part of the background.\n\nThe second\nhighlighting. Each element of this array contains three integer values, between 0 and 255 inclusive,\nrepresenting the red, green, and blue color components (respectively) of that pixel. For example, a\npixel might be represented as 128,154,205 if it has a red component of 128, a green component of 154,\nand a blue component of 205. The highlight color will also be represented as a triplet of RGB\ncomponent values.\n\nYour algorithm must first determine which pixels should be modified, and to what degree, using the\nimage mask:\n\n • If the pixel is part of the object, it should have 50% (0.5) of the highlight color.\n • If the pixel is part of the background but is adjacent - including diagonally - to at least one\n object pixel, it will become part of the border and should have 100% (1.0) of the highlight color.\n • Other background pixels should have 0% (0.0) of the highlight color.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nOnce the percentage is determined, the result color of each pixel can be calculated according to the\nfollowing formulas, where 𝑃 represents the highlight percentage (determined above), 𝐶 represents the\ncurrent pixel color, 𝐻 represents the highlight color, and 𝑅 represents the result color. 𝐶, 𝐻, and 𝑅\nare each separated into their RGB color components; for example, 𝐶𝑟 , 𝐶𝑔 , and 𝐶𝑏 .\n\n 𝑅𝑟 = (1.0 − 𝑃) × 𝐶𝑟 + 𝑃 × 𝐻𝑟\n 𝑅𝑔 = (1.0 − 𝑃) × 𝐶𝑔 + 𝑃 × 𝐻𝑔\n 𝑅𝑏 = (1.0 − 𝑃) × 𝐶𝑏 + 𝑃 × 𝐻𝑏",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing an RGB color value, representing the highlight color. The value is provided in\n (R,G,B) format, where R, G, and B are each integers between 0 and 255 inclusive.\n • A line containing two positive integers, separated by spaces, representing the width, W, and\n height, H, of the image in pixels, respectively\n • H lines, each containing W\n • H lines, each containing W RGB color values separated by spaces. Each value will be provided\n in (R,G,B) format, where R, G, and B are each integers between 0 and 255 inclusive.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n2\n(128,128,0)\n6 6\n0 0 0 0 0 0\n0 0 0 0 0 0\n0 0 1 1 0 0\n0 0 1 0 0 0\n0 0 0 0 0 0\n0 0 0 0 0 0\n(255,128,230) (77,77,77) (102,102,255) (230,26,255) (102,51,51) (153,230,26)\n(128,255,128) (230,77,102) (26,26,179) (230,255,51) (204,77,179) (179,230,179)\n(255,77,102) (153,77,51) (102,77,255) (230,51,128) (26,179,204) (0,26,102)\n(77,102,179) (102,230,204) (102,179,51) (179,102,51) (77,77,77) (230,26,204)\n(102,230,179) (0,77,230) (0,26,230) (204,153,102) (153,153,179) (230,102,153)\n(230,128,128) (153,102,179) (77,102,179) (230,153,77) (26,153,204) (153,153,179)\n(51,51,255)\n5 5\n0 0 0 0 0\n0 0 1 0 0\n0 1 1 1 0\n0 0 1 0 0\n0 0 0 0 0\n(26,153,153) (26,128,26) (179,153,26) (179,102,51) (77,26,128)\n(179,128,26) (230,255,153) (102,204,230) (179,128,77) (77,26,26)\n(128,204,128) (51,0,77) (102,179,128) (179,204,230) (102,26,51)\n(204,26,102) (204,255,255) (77,128,230) (153,179,77) (128,51,230)\n(153,51,230) (77,128,102) (204,51,230) (204,204,0) (26,128,179)",
+    "sample_output": "For each test case, your program must print the RGB color values of each pixel in the resulting image,\nin the same H-by-W layout as given in the input. Each RGB color value should be in (R,G,B) format,\nwhere R, G, and B are each integers between 0 and 255 inclusive.\n(255,128,230) (77,77,77) (102,102,255) (230,26,255) (102,51,51) (153,230,26)\n(128,255,128) (128,128,0) (128,128,0) (128,128,0) (128,128,0) (179,230,179)\n(255,77,102) (128,128,0) (115,103,128) (179,90,64) (128,128,0) (0,26,102)\n(77,102,179) (128,128,0) (115,154,26) (128,128,0) (128,128,0) (230,26,204)\n(102,230,179) (128,128,0) (128,128,0) (128,128,0) (153,153,179) (230,102,153)\n(230,128,128) (153,102,179) (77,102,179) (230,153,77) (26,153,204) (153,153,179)\n(26,153,153) (51,51,255) (51,51,255) (51,51,255) (77,26,128)\n(51,51,255) (51,51,255) (77,128,243) (51,51,255) (51,51,255)\n(51,51,255) (51,26,166) (77,115,192) (115,128,243) (51,51,255)\n(51,51,255) (51,51,255) (64,90,243) (51,51,255) (51,51,255)\n(153,51,230) (51,51,255) (51,51,255) (51,51,255) (26,128,179)\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

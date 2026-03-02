@@ -1,0 +1,82 @@
+{
+  "problemId": 116,
+  "year": 2018,
+  "slug": "suffix",
+  "title": "SufFIX",
+  "difficultyLevel": "2",
+  "points": 45,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 77.72,
+  "tokenCount": 229,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L4 hard, score 10/15; legacy 2/4, 45 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 72: SufFIX th &p 85",
+    "problem_background": "English is a strange language. We say \"first,\" \"second,\" and \"third,\" but then almost every number\nafter that ends in \"th\" - \"fourth,\" \"fifth,\" \"sixth.\" Why can't they all be the same?",
+    "problem_description": "For this problem, someone has tried to \"fix\" a bunch of ordinal number abbreviations by changing\n\"Ist\" to \"Ith,\" \"2nd\" to \"2th,\" and so on, and we need you to fix them back. Ordinal numbers should\nend in suffixes as follows:\nIf the number ends with... ..its suffix should be...\nAayihing else\nSolve this quickly and you may end up in firth - | mean, first - place!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line with a potentially incorrect ordinal number: an integer followed by the letters \"th\".\n7\nith\n2th\n3th\n4th\n10th\n12th\n22th\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "For each test case, your program should print out the number with the correct ordinal suffix. If the\noriginal number was correct, you should print it out as written.\n1st\n2nd\n3rd\nAth\n10th\n12th\n22nd\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 103,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,85 @@
+{
+  "problemId": 309,
+  "year": 2023,
+  "slug": "fill-in-the-blanks",
+  "title": "Fill in the Blanks",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 92.5,
+  "tokenCount": 495,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "algebra-and-arithmetic",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 29,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 7/15; legacy 3/4, 50 points) with tags [data-management, lockheed-martin, strings] and secondary signals in [Data Management And Aggregation, Algebra And Arithmetic, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 29 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 210: Fill in the Blanks",
+    "problem_background": "Lockheed Martin is a large corporation and produces a huge amount of documents and letters on a\ndaily basis. Sometimes it's easier to use a pre-written template to generate these correspondences,\nrather than write them all out each time.",
+    "problem_description": "You're working with Lockheed Martin's Human Resources department to send letters out to\nprospective interns. You'll be provided with information about each candidate and the position they're\napplying for, which must be used to fill out a provided letter template. The template will include\nseveral fields which must be replaced with the relevant information to create a complete letter.\nBy the way, we are hiring! If you're interested in applying for an internship at Lockheed Martin, keep\nan eye on the Code Quest Academy website for information about upcoming Code Quest and\nCYBERQUEST internships. We look forward to seeing your resume!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing two positive integers separated by spaces; respectively,\n\no D, the number of lines of data that will be provided, and\noT, the number of lines of text in the letter template\n\ne D lines containing the data to be populated into the template. Each line will contain the name of\nthe field (which may contain upper- and lower-case letters and spaces], a colon (:], a space, and\nthe value of the field (which may contain any printable characters).\n\ne T lines containing the template to be filled out. Each line may contain any printable character;\nfields to be populated will be indicated by the use of square brackets containing the name of the\nrelevant field. Square brackets will not appear in any other context.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n1\n6 8\nCandidate Name: John Doe\nBusiness Area: Enterprise Operations\nJob Title: Software Engineer\nJob Description: engineer software\nStart Date: 6/1/2023\nManager Name: Jane Smith\nDear [Candidate Name],\nLockheed Martin [Business Area] is delighted to offer you the position\nof [Job Title]!\nAs part of this position, you will be expected to [Job Description]. We\nexpect that you will be able to start on [Start Date].\nWe look forward to seeing you on [Start Date] at the [Business Area]\noffices downtown.\nSincerely, [Manager Name]",
+    "sample_output": "For each test case, your program must print the provided message, with all fields replaced with their\ngiven values\nDear John Doe,\nLockheed Martin Enterprise Operations is delighted to offer you the position\nof Software Engineer!\nAs part of this position, you will be expected to engineer software. We\nexpect that you will be able to start on 6/1/2023.\nWe look forward to seeing you on 6/1/2023 at the Enterprise Operations\noffices downtown.\nSincerely, Jane Smith\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

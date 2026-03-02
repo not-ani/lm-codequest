@@ -1,0 +1,84 @@
+{
+  "problemId": 332,
+  "year": 2024,
+  "slug": "safety-perimeters",
+  "title": "Safety Perimeters",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "algebra",
+    "lockheed-martin",
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 86.02,
+  "tokenCount": 387,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "sorting-and-ordering",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 23,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Remember, you can use this formula to calculate the distance between two points:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 2/4, 20 points) with tags [algebra, lockheed-martin, logic] and secondary signals in [Simulation And State, Sorting And Ordering, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 23 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 225: Safety Perimeters",
+    "problem_background": "When working with a manufacturing process, safety is always everybody's top priority, including at\nLockheed Martin. Your team is helping to build a new manufacturing line for an experimental aircraft,\nand we need to ensure that there's a safe path through the line that ensures people won't come into\ncontact with our machines or other equipment.",
+    "problem_description": "You'll be given the location of one of our manufacturing robots on our production floor along with a\nminimum safe distance from that robot. You'll also be given a series of points representing points\nalong a proposed walking path through the production floor. For each of the points on the path, you'll\nneed to determine if it is at a safe distance from the manufacturing robot.\n\nRemember, you can use this formula to calculate the distance between two points:\n\n 𝑑 = √(𝑥2 − 𝑥1 )2 + (𝑦2 − 𝑦1 )2",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, N, representing the number of points along the path you\n will need to evaluate\n • A line containing the following information, separated by spaces:\n o An integer representing the X-coordinate of a manufacturing robot, in centimeters\n o An integer representing the Y-coordinate of a manufacturing robot, in centimeters\n o A positive integer representing the minimum safe distance from the robot, in\n centimeters\n • N lines containing the following information about points along the path, separated by a space:\n o An integer representing the point's X-coordinate in centimeters\n o An integer representing the point's Y-coordinate in centimeters\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n1\n6\n12 9 30\n1 5\n27 64\n32 19\n17 40\n37 45\n45 13",
+    "sample_output": "For each test case, your program must print a line for each point along the path in the order\npresented in the input, including:\n\n • The point's coordinates, in (X,Y) format\n • A space\n • The word \"SAFE\" if the point is at a safe distance from the robot, or the word \"DANGER\" if it is\n not.\n(1,5) DANGER\n(27,64) SAFE\n(32,19) DANGER\n(17,40) SAFE\n(37,45) SAFE\n(45,13) SAFE\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

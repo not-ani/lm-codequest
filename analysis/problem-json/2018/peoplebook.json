@@ -1,0 +1,85 @@
+{
+  "problemId": 98,
+  "year": 2018,
+  "slug": "peoplebook",
+  "title": "Peoplebook",
+  "difficultyLevel": "3",
+  "points": 80,
+  "tags": [
+    "data-management"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 92.94,
+  "tokenCount": 503,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "arrays-and-indexing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 37,
+  "sampleOutputLines": 27,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Wrap-around behavior",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "e Aline containing a number (between 2 and 20} representing the number of people for which",
+    "o Second array: Age {A number between 10 and 90)."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 9/15; legacy 3/4, 80 points) with tags [data-management] and secondary signals in [Strings And Text Processing, Arrays And Indexing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 37 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Wrap-around behavior; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 82: Peoplebook\n\nTe",
+    "problem_background": "In a world where technology connects people in ways that never existed before, it can be hard to keep\ntrack of everyone! Since most of your friends now have various social media accounts such as\nInstagram and Twitter, as well as a mobile number and email address, sometimes it's hard to\nremember them all.",
+    "problem_description": "To solve this problem, write a program that acts as a dictionary for people!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Aline containing a number (between 2 and 20} representing the number of people for which\ndata will be provided.\n\ne Aline containing data to be stored in the dictionary. The data will be provided as an array of\narrays; each array contains a different type of data and will be the same length. Each index\ncorresponds to the same person [in other words, the first entry of each array represents the\ninformation for the first person, the second entry contains the second person's data, and so\nforth.]. Each array, including the outer array, will be wrapped with square brackets [], and\neach entry will be separated by commas. The data contained in each array Is:\n\no First array: Name [Text which may contain upper- and lower-case letters and spaces].\n\no Second array: Age {A number between 10 and 90).\n\no Third array: Instagram username (Text which may contain upper- and lower-case letters\nand numbers].\n\no Fourth array: Twitter handle (Text which starts with an @ symbol, then is followed by\nupper- and lower-case letters and numbers).\n\no Fifth array: Mobile number (A ten-digit number].\n\no Sixth array: Email address (Text which contains upper- and lower-case letters and\nnumbers, followed by exactly one (a symbol, followed by lowercase letters and periods\n(.J).\n\ne Anumber of lines equal to the number of people, with each line containing the name of one\nperson.\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nPlease note that the data is contained on a single line, but it wraps when printed out here. Check the\nexample input file for the exact format.\n2\n2\n[[Alice, Bob] ,[15,16], [aliceInsta, BobIsCool1], [@wonderland, @bobbyBoy ], [1234567890,\n4078675309], [alice123@gmail.com, bobsEmail@yahoo. com] ]\nAlice\nBob\n2\n[[Joe, Eve], [32,45], [AverageJoe,DropperOfEves], [@shoeless,@eve123], [8374629401, 384\n9502837], [joeabc123@orange.co.uk,eve@army.us.mil]]\nEve\nJoe",
+    "sample_output": "For each test case, you must print each person's profile in the order they are named after the data\narray. Profiles should be printed across multiple lines in the format shown below.\nName: Alice\nAge: 15\nInstagram: aliceInsta\nTwitter: @wonderland\nPhone: 1234567890\nEmail: alice123@gmail.com\nName: Bob\nAge: 16\nInstagram: BobIsCool1i\nTwitter: @bobbyBoy\nPhone: 4078675309\nEmail: bobsEmail@yahoo.com\nName: Eve\nAge: 45\nInstagram: DropperOfEves\nTwitter: @eve123\nPhone: 3849502837\nEmail: eve@army.us.mil\nName: Joe\nAge: 32\nInstagram: AverageJoe\nTwitter: @shoeless\nPhone: 8374629401\nEmail: joeabc123@orange.co.uk\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

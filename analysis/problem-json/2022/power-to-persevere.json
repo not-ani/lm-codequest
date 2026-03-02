@@ -1,0 +1,86 @@
+{
+  "problemId": 238,
+  "year": 2022,
+  "slug": "power-to-persevere",
+  "title": "Power to Persevere",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "algebra",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.2,
+  "tokenCount": 588,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "dates-and-time",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 9/15; legacy 2/4, 25 points) with tags [algebra, lockheed-martin] and secondary signals in [Simulation And State, Dates And Time, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 168: Power to Persevere",
+    "problem_background": "When we look at building an automated machine to travel and explore beyond the current reach of\nhuman exploration - whether that be under the sea, into the caldera of a volcano, or somewhere\nbeyond our atmosphere - understanding the limits and capabilities of our device is paramount to the\nsuccessful execution of the mission. If the machine breaks down in such an extreme environment, you\n\noperators need to understand what challenges are beyond its abilities.\n\nNASA is working with Lockheed Martin to design a new lunar rover for future unmanned missions to\n\n te the\nspecifications to see if the designs could possibly work.",
+    "problem_description": "speed (measured in revolutions per minute, RPM); each revolution requires a certain amount of power\n\n and propulsion systems are able to get the rover to its destination, and if so, how long it\nwill take to get there.\n\nThere are a few formulas which will help you make these determinations:\n\n • Circumference of a circle: 𝐶 = 𝜋𝑑\n o 𝑑 = diameter of the circle\n • Power (measured in watts): 𝑃 = 𝐼𝑉\n o 𝐼 = Current (measured in amperes)\n o 𝑉 = Voltage (measured in volts)\n\n 6 watts of power to complete one\nrevolution, and has a speed of 10 RPM. It takes the motor 6 revolutions to turn a 15 cm-diameter\nwheel. The rover needs to travel a distance of 5 meters. Each rotation of the wheel allows the rover to\nmove a distance of 47.12 cm; so, over a distance of five meters (500 cm), this requires about 10.61\nrotations of the wheel. This in turn requires 63.66 revolutions of the motor, which will take 6.367\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\nminutes. Each revolution of the motor draws 6 watts of power, so the motor will draw a total of 381.96\nwatts over the course of the mission. Dividing this by the voltage (12 V) shows us that we need a total\nof 31.83 amps of current to provide that amount of power. Multiplying this by the time of the mission\ngives us the total energy that must be provided by the power systems, 202.6616 ampere minutes, or\n3.3777 ampere hours. As long as the power systems are able to supply this much current in that\namount of time, the mission should be a success.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your prog received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining seven positive numbers, separated by spaces and representing (in order):\n\n • The\n • The number of motor revolutions required to complete a full rotation of the wheel\n • The amount of power required to complete one revolution of the motor, in watts\n • The speed of the motor, in revolutions per minute\n • The available capacity of the power system, in ampere hours\n • The voltage requirement of the motor\n • The required distance the rover must travel, in meters\n2\n15 6 6 10 4 12 5\n12 8 12 10 24 12 8",
+    "sample_output": "For each test case, your program must print a single line with the following information:\n\n • If the mission is possible with the given parameters:\n o\n o A space\n o The time required for the rover to travel the given distance, in minutes rounded to four\n decimal places. Include any trailing zeroes.\nSuccess 6.3662\nFail\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,129 @@
+{
+  "removedCount": 12,
+  "removed": [
+    {
+      "id": 268,
+      "slug": "are-you-a-spy",
+      "title": "Are You A Spy"
+    },
+    {
+      "id": 272,
+      "slug": "augmenting-reality",
+      "title": "Augmenting Reality"
+    },
+    {
+      "id": 275,
+      "slug": "bankrupt-on-fuel",
+      "title": "Bankrupt on Fuel"
+    },
+    {
+      "id": 270,
+      "slug": "by-the-book",
+      "title": "By the Book"
+    },
+    {
+      "id": 269,
+      "slug": "discovering-planets",
+      "title": "Discovering Planets"
+    },
+    {
+      "id": 266,
+      "slug": "easter-sunday",
+      "title": "Easter Sunday"
+    },
+    {
+      "id": 273,
+      "slug": "halves-and-doubles",
+      "title": "Halves and Doubles"
+    },
+    {
+      "id": 274,
+      "slug": "keeping-inventory",
+      "title": "Keeping Inventory"
+    },
+    {
+      "id": 271,
+      "slug": "natural-boost",
+      "title": "Natural Boost"
+    },
+    {
+      "id": 276,
+      "slug": "old-timer-texting",
+      "title": "Old-Timer Texting"
+    },
+    {
+      "id": 267,
+      "slug": "robot-petsitter",
+      "title": "Robot Petsitter"
+    },
+    {
+      "id": 265,
+      "slug": "what-is-the-operation",
+      "title": "What Is the Operation"
+    }
+  ],
+  "removedFileCount": 60,
+  "removedFiles": [
+    "./data/pdfs/2022/are-you-a-spy.pdf",
+    "./analysis/problem-json/2022/are-you-a-spy.json",
+    "./analysis/problems/2022/are-you-a-spy.md",
+    "./analysis/text/2022/are-you-a-spy.raw.txt",
+    "./analysis/text/2022/are-you-a-spy.clean.txt",
+    "./data/pdfs/2022/augmenting-reality.pdf",
+    "./analysis/problem-json/2022/augmenting-reality.json",
+    "./analysis/problems/2022/augmenting-reality.md",
+    "./analysis/text/2022/augmenting-reality.raw.txt",
+    "./analysis/text/2022/augmenting-reality.clean.txt",
+    "./data/pdfs/2022/bankrupt-on-fuel.pdf",
+    "./analysis/problem-json/2022/bankrupt-on-fuel.json",
+    "./analysis/problems/2022/bankrupt-on-fuel.md",
+    "./analysis/text/2022/bankrupt-on-fuel.raw.txt",
+    "./analysis/text/2022/bankrupt-on-fuel.clean.txt",
+    "./data/pdfs/2022/by-the-book.pdf",
+    "./analysis/problem-json/2022/by-the-book.json",
+    "./analysis/problems/2022/by-the-book.md",
+    "./analysis/text/2022/by-the-book.raw.txt",
+    "./analysis/text/2022/by-the-book.clean.txt",
+    "./data/pdfs/2022/discovering-planets.pdf",
+    "./analysis/problem-json/2022/discovering-planets.json",
+    "./analysis/problems/2022/discovering-planets.md",
+    "./analysis/text/2022/discovering-planets.raw.txt",
+    "./analysis/text/2022/discovering-planets.clean.txt",
+    "./data/pdfs/2022/easter-sunday.pdf",
+    "./analysis/problem-json/2022/easter-sunday.json",
+    "./analysis/problems/2022/easter-sunday.md",
+    "./analysis/text/2022/easter-sunday.raw.txt",
+    "./analysis/text/2022/easter-sunday.clean.txt",
+    "./data/pdfs/2022/halves-and-doubles.pdf",
+    "./analysis/problem-json/2022/halves-and-doubles.json",
+    "./analysis/problems/2022/halves-and-doubles.md",
+    "./analysis/text/2022/halves-and-doubles.raw.txt",
+    "./analysis/text/2022/halves-and-doubles.clean.txt",
+    "./data/pdfs/2022/keeping-inventory.pdf",
+    "./analysis/problem-json/2022/keeping-inventory.json",
+    "./analysis/problems/2022/keeping-inventory.md",
+    "./analysis/text/2022/keeping-inventory.raw.txt",
+    "./analysis/text/2022/keeping-inventory.clean.txt",
+    "./data/pdfs/2022/natural-boost.pdf",
+    "./analysis/problem-json/2022/natural-boost.json",
+    "./analysis/problems/2022/natural-boost.md",
+    "./analysis/text/2022/natural-boost.raw.txt",
+    "./analysis/text/2022/natural-boost.clean.txt",
+    "./data/pdfs/2022/old-timer-texting.pdf",
+    "./analysis/problem-json/2022/old-timer-texting.json",
+    "./analysis/problems/2022/old-timer-texting.md",
+    "./analysis/text/2022/old-timer-texting.raw.txt",
+    "./analysis/text/2022/old-timer-texting.clean.txt",
+    "./data/pdfs/2022/robot-petsitter.pdf",
+    "./analysis/problem-json/2022/robot-petsitter.json",
+    "./analysis/problems/2022/robot-petsitter.md",
+    "./analysis/text/2022/robot-petsitter.raw.txt",
+    "./analysis/text/2022/robot-petsitter.clean.txt",
+    "./data/pdfs/2022/what-is-the-operation.pdf",
+    "./analysis/problem-json/2022/what-is-the-operation.json",
+    "./analysis/problems/2022/what-is-the-operation.md",
+    "./analysis/text/2022/what-is-the-operation.raw.txt",
+    "./analysis/text/2022/what-is-the-operation.clean.txt"
+  ],
+  "officialCountKept": 25
+}

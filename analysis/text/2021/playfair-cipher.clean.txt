@@ -1,0 +1,138 @@
+- www.lmcodequestacademy.com
+
+Problem 156: Playfair Cipher
+
+Problem Background
+Substitution ciphers are methods of encrypting text that involve replacing each
+
+are inherently weak ciphers. Certain letters appear more frequently than others, allowing a
+codebreaker to make educated guesses about what certain letters represent. By the mid-19th century,
+such methods were well known to government forces, and intercepted messages could be broken
+with relative ease.
+
+In 1854, English inventor Sir Charles Wheatstone created a cipher intended to solve this problem. His
+cipher - named the Playfair cipher, after its supporter, Lord Playfair - replaced letters in pairs rather
+than each letter individually. Since the English language contains 26 letters, encrypting letters in pairs
+meant there were potentially over 600 possible pairings, making frequency analysis impractical. The
+Playfair cipher was also easy to use, and so it remained in use by military forces through World War II
+and the advent of the computer.
+
+Problem Description
+The Playfair cipher uses a word or short phrase as a keyword, which is used to build an encryption
+table. The encryption table is a five-by-five square filled with the letters of the English alphabet (for the
+ how to handle it later).
+
+letters from the keyword. In this case, the letter A appears twice, so its second occurrence is
+ e letters into the five-by-five grid, starting in the top left
+corner and moving from left to right, top to bottom:
+
+ P L A Y F
+ I R D E M
+ O
+
+The remaining letters of the alphabet (again, except J) are then filled into the grid in order. Any letter
+already present in the table (in the keyword) is skipped.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+
+ P L A Y F
+ I R D E M
+ O B C G H
+ K N Q S T
+ U V W X Z
+
+This completes the encryption table, and it can now be used to encrypt (or decrypt) a message. To
+
+ co de qu es tx
+
+complete the final pair. Each pair of letters is then encrypted according to the following rules:
+
+ 1.
+ encryption with the following rules.
+ 2. If the letters appear in the same row of the encryption table, replace each letter with the one to
+ its immediate right in the table (wrapping around to the left side as needed).
+ 3. If the letters appear in the same column of the encryption table, replace each letter with the
+ one immediately below it in the table (wrapping around to the top side as needed).
+ 4. If the letters share neither a row nor column, replace each letter with the one on the same row
+ as itself, but in the same column as its partner.
+
+rules would be followed as shown:
+
+ Original Pair Rule Applied Encryption Table Result Pair
+ P L A Y F
+ 2 - Same row; I R D E M
+ co replace each letter with O B C G H GB
+ the one to its right K N Q S T
+ U V W X Z
+ P L A Y F
+ 2 - Same row;
+ I R D E M
+ de replace each letter with EM
+ O B C G H
+ the one to its right
+ K N Q S T
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ Original Pair Rule Applied Encryption Table Result Pair
+ U V W X Z
+ P L A Y F
+ 4 - Different row/column;
+ I R D E M
+ replace each letter with
+ qu O B C G H KW
+ the one in its row and its
+ K N Q S T
+ U V W X Z
+ P L A Y F
+ 3 - Same column; I R D E M
+ es replace each letter with O B C G H GX
+ the one below it K N Q S T
+ U V W X Z
+ P L A Y F
+ 4 - Different row/column;
+ I R D E M
+ replace each letter with
+ tx O B C G H SZ
+ the one in its row and its
+ K N Q S T
+ U V W X Z
+
+ - this is part of what foils attempts at frequency analysis.
+Depending on how the letters get paired up, a single letter in the ciphertext could represent any letter
+in the plaintext.
+
+For this problem, you must write a program that decrypts the Playfair cipher, given the encrypted
+message and the keyword used to encrypt it. Decryption works in a similar manner to encryption; just
+make sure to move to the left or up when letters appear in the same row or column, respectively. Do
+
+they appear.
+
+Sample Input
+The first received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include the following lines:
+
+ • A line containing the following information, separated by spaces:
+ o A positive integer, X, representing the number of lines in the ciphertext
+ o The keyword used to encrypt a message using the Playfair cipher, which will contain only
+ uppercase letters.
+ • X lines containing the ciphertext to decrypt, consisting entirely of uppercase letters.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+2
+1 PLAYFAIRDEMO
+GBEMKWGXSZ
+2 LOCKHEEDMARTIN
+KRLTUZBIDIBK
+PLDIHGKH
+
+Sample Output
+For each test case, your program must print the plaintext obtained after decrypting the message, in
+lowercase letters.
+codequestx
+havefuntoday
+goodluck
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

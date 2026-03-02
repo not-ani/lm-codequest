@@ -1,0 +1,82 @@
+{
+  "problemId": 6,
+  "year": 2019,
+  "slug": "animal-farm",
+  "title": "Animal Farm",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 74.7,
+  "tokenCount": 179,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "must calculate the number of legs shared between the three types of"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 2/4, 5 points) with tags [algebra] and secondary signals in [Cryptography And Encoding, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 115: Animal Farm",
+    "problem_background": "You live on a farm where you have turkeys, goats, and horses. The local\ngovernment is starting a new tax based on the number of animal legs on\na farm, and you have to determine how many legs you need to report.",
+    "problem_description": "Your program will be given three numbers representing the number of\nturkeys (2 legs), goats (4 legs), and horses (4 legs) on your farm. You\nmust calculate the number of legs shared between the three types of\nanimals.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include three positive\nintegers, separated by spaces:\n\n • First, the number of turkeys\n • Second, the number of goats\n • Third, the number of horses\n3\n2 3 5\n2 2 2\n3 2 4",
+    "sample_output": "For each test case, your program must output the total number of animal legs on your farm.\n36\n20\n30\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,86 @@
+{
+  "problemId": 370,
+  "year": 2025,
+  "slug": "mainframe-word-length",
+  "title": "Mainframe Word Length",
+  "difficultyLevel": "2",
+  "points": 35,
+  "tags": [
+    "binary"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 93.94,
+  "tokenCount": 521,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "dates-and-time",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "e Aline containing a positive integer between 4 and 44 inclusive, representing the number of bits",
+    "e A line containing between two and ten [inclusive] non-negative integers, separated by spaces",
+    "e The word \"TRUE\" if every provided input value is less than or equal to the maximum unsigned",
+    "integer value, or the word \"FALSE\" if at least one input value is greater than the maximum"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 8/15; legacy 2/4, 35 points) with tags [binary] and secondary signals in [Dates And Time, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Negative numbers/sign handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 255: Mainframe Word Length",
+    "problem_background": "In computing, a \"word\" is the natural unit of data used in a processor design. It is a fixed number of\nbits (a \"bit is a single binary digit, 0 or 1). The bit length of registers, memory addresses, unsigned\nintegers, instructions, and other quantities are typically the word length because it simplifies the\ncomputer design to keep these all consistent.\nModern computer architectures have settled on a de facto industry standard of 8-bit bytes, and a\nmultiple of byte length for word length: usually 32-bit or 64-bit words. But earlier in computer history,\nthe 8-bit byte hadn't been adopted, so there wasn't a \"standard\" word length. For the mainframes and\nminicomputers developed from the late 1940's to the mid-1970's, manufacturers chose word sizes\nthat would look odd to us today.\nYour tearn has been asked to help port an application from a modern 64-bit computer to run on some\nolder architectures. You will need to see if the input values you're working with will fit within the target\nsystem's words.",
+    "problem_description": "Your program will be provided a word length [in number of bits] followed by a set of unsigned integer\nvalues representing input data. An \"unsigned integer\" is an integer value that doesn't use one of its\nbits to indicate if it's positive or negative; as a result, they are never negative. Your program should\nprint the maximum unsigned integer value that can be represented in the word length, followed by\nTRUE if every input data value will fit in the provided word length. Word lengths can be any value from\n4 to 64, inclusive. The input data values will always fit within 64 bits.\nYou may wish to check your language's documentation to determine the appropriate data type for\ncontaining unsigned 64-bit integers.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines, as\nfollows:\n\ne Aline containing a positive integer between 4 and 44 inclusive, representing the number of bits\n\nin a word in the legacy system architecture.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne A line containing between two and ten [inclusive] non-negative integers, separated by spaces\nand ranging from 0 to 18,446,744,073,709,551,615 inclusive, representing the input values to\nvalidate against the legacy architecture's word length.\n2\n12\n1024 13 67 2999\n36\n3456 9999999 72165238905 5",
+    "sample_output": "For each test case, your program must print a single line containing the following values, separated by\na space:\ne An integer representing the maximum unsigned integer value lin base-10} allowed by the\nlegacy architecture's word length\ne The word \"TRUE\" if every provided input value is less than or equal to the maximum unsigned\ninteger value, or the word \"FALSE\" if at least one input value is greater than the maximum\nunsigned integer value, indicating it will not fit within the given word length.\n4095 TRUE\n68719476735 FALSE\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

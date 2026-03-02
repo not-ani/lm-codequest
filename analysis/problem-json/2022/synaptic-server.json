@@ -1,0 +1,87 @@
+{
+  "problemId": 247,
+  "year": 2022,
+  "slug": "synaptic-server",
+  "title": "Synaptic Server",
+  "difficultyLevel": "4",
+  "points": 70,
+  "tags": [
+    "lockheed-martin",
+    "machine-learning",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 93.72,
+  "tokenCount": 958,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "simulation-and-state",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "between layers.",
+    "numbers between 0.0 and 1.0 inclusive; each number in the list represents the grayscale value of a",
+    "• A line containing a positive integer greater than or equal to 3, L, representing the number of",
+    "• A line containing 64 decimal numbers between 0.0 and 1.0 inclusive and separated by spaces,"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 4/4, 70 points) with tags [lockheed-martin, machine-learning, resource-packet] and secondary signals in [Machine Learning And Classification, Simulation And State, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 177: Synaptic Server",
+    "problem_background": "Lockheed Martin has been contracted by the United States Army to build a new self-driving troop\ntransport. Your team has been assigned to build a street sign identification system for the transport.\nYour system is required to take a low-resolution photograph of a street sign and output a string\nindicating the type of sign in the picture; one of:\n\n • STOP_SIGN\n • YIELD\n • LANE_ENDS\n • SPEED_LIMIT\n • CROSSWALK\n\nThis is harder than it sounds, because no two pictures will be the same. The position of the transport,\nthe time of day, poor weather, or even graffiti on the sign can prevent an accurate identification.\nHowever, your algorithm must be able to overcome these problems, because a wrong answer could be\ndisastrous!\n\nWriting a traditional function to solve this problem would be nearly impossible, but you know a team of\nhumans could identify signs very easily. This creates an ideal setup for a class of algorithms called\n\nof known sample data.",
+    "problem_description": "Your lead engineer suggests using a neural network to solve this problem. A neural network is a\nmachine learning algorithm loosely based on the structure of the brain. There are two main\ncomponents to a neural network: neurons and layers. Neurons are the fundamental computing unit\nwithin a neural network, and are grouped into a series of many layers.\n\nEach neuron in a neural network contains a list of weights (𝑤\n ⃗⃗ ) and a single bias value (𝑏). These\nnumbers make neurons configurable, allowing the computer or engineer to adjust those values as the\ncompute\n\ncollected into a single list and sent as the inputs to each neuron in the next layer. The image on the\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\nnext page illustrates the layout of a neural network and how these inputs and outputs are passed\nbetween layers.\n\nEach neuron uses the following formula to calculate its output value.\n 𝑁\n\n 𝑦 = max⁡ (0, 𝑏 + ∑ 𝑥𝑖 𝑤𝑖 )\n 𝑖=0\n\nIn this formula:\n\n • 𝑦\n • max( ) is a function that returns the larger of the two numbers given to it\n • 𝑏\n • Σ is a summation operator; it indicates that the portion of the equation after it must be repeated\n for each value of 𝑖 from 0 through 𝑁 inclusive, and that all of those values must then be added\n together to form a single number.\n • 𝑁 is the number of inputs for the neuron; this is equal to the number of neurons in the previous\n layer\n • 𝑥 is a list (containing 𝑥0 , 𝑥1 , … , 𝑥𝑁 ) with the input values for the neuron (the outputs from all\n neurons in the previous layer, in order)\n • ⃗⃗ is a list (containing 𝑤0 , 𝑤1 , … , 𝑤𝑁\n 𝑤\n neuron)\n\nThis formula could also be written as:\n 𝑦 = max(0, 𝑏 + 𝑥0 𝑤0 + 𝑥1 𝑤1 + ⋯ + 𝑥𝑁 𝑤𝑁 )\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\nAll neurons in the same layer share the same set of inputs; however, their unique weight and bias\nvalues ensure that every neuron produces a different output.\n\nnumbers between 0.0 and 1.0 inclusive; each number in the list represents the grayscale value of a\npixel in an 8-by-8 pixel image of a street sign. These neurons will produce outputs to be passed to the\nnext layer, which will produce outputs to be passed to the next layer, and so on. The final layer will\ncontain only five neurons, representing the five types of street sign to be identified, as follows:\n\n 1. STOP_SIGN\n 2. YIELD\n 3. LANE_ENDS\n 4. SPEED_LIMIT\n 5. CROSSWALK\n\nThe outputs produced by each of these five neurons represent how confident the network is that the\ncorresponding sign is the correct answer. Your system needs to determine which output value is the\nhighest and return that string as the final answer.\n\nFortunately, your lead engineer was able to locate data from several pre-trained neural networks;\nyour team has to test all of these networks to see how well they perform.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer greater than or equal to 3, L, representing the number of\n layers in the neural network.\n • A line containing L positive integers, separated by spaces, representing the number of neurons\n in each layer of the network. The last integer in this list, representing the output layer, will\n always be 5. Other integers may range from 6 to 128, inclusive.\n • L lines containing the decimal bias and weight values of each neuron in the layer. Values will be\n separated by spaces. For each neuron in the layer, one weight value will be provided for each\n five neurons that receives\n six inputs would list values as follows:\n 𝑤0,0 ⁡𝑤0,1 ⁡𝑤0,2 ⁡𝑤0,3 ⁡𝑤0,4 ⁡𝑤0,5 ⁡𝑏0 ⁡𝑤1,0 ⁡𝑤1,1 𝑤1,2 ⁡𝑤1,3 ⁡𝑤1,4 ⁡𝑤1,5 ⁡𝑏1 …⁡𝑤4,4 ⁡𝑤4,5 ⁡𝑏4\n • A line containing 64 decimal numbers between 0.0 and 1.0 inclusive and separated by spaces,\n representing the pixel values to be given as the inputs to all neurons in the first layer.\n\nThe sample input for this problem is too large to publish in this description. Please download the\nsample input from the Code Quest Academy website.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "sample_output": "For each test case, your program must print a line containing the name of the street sign with the\nhighest confidence level calculated by the neural network. Street signs should be printed exactly as\nshown in the description above.\nSPEED_LIMIT\nYIELD\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

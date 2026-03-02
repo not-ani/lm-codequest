@@ -1,0 +1,92 @@
+{
+  "problemId": 252,
+  "year": 2022,
+  "slug": "shopping-spree",
+  "title": "Shopping Spree",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.52,
+  "tokenCount": 914,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 43,
+  "sampleOutputLines": 32,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "and remove those items from the inventory. If any items went out of stock between being added to a",
+    "o ADD <ITEM> <QTY> - Used to add items to the cart. <ITEM> will be the name of the item",
+    "as it appears in the inventory report, and <QTY> will be replaced with a positive integer",
+    "o REMOVE <ITEM> <QTY> - Used to remove items from the cart. <ITEM> will be the name",
+    "of the item as it appears in the inventory report, and <QTY> will be replaced with a",
+    "o In both cases, replace <QTY> with the number of items added, <ITEM> with the name of",
+    "o Removed <QTY> <ITEM>",
+    "o If the command is Customer <ID> does not"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 8/15; legacy 4/4, 90 points) with tags [data-management, lockheed-martin, resource-packet] and secondary signals in [Simulation And State, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 43 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 182: Shopping Spree\n\nAuthors: Cindy Gibson and Danny Lin, Greenville, South Carolina, United States",
+    "problem_background": "Online shopping has become a massive industry over the past two decades. From major corporations\n\n t has even expanded to other applications, and now is a common, intuitive way\n\nMost shopping cart interfaces share two common features: users may only view or modify the\ncontents of their own cart,\n\nphysically removes an item from the shelf, making it unavailable to other customers. Online, simply\n reservation on those items. Another\nperson could place the same item(s) in their cart and check out before you have a chance to do so,\npotentially leaving those items out of stock.",
+    "problem_description": "employees to buy snacks and drinks throughout the day. Employees can select what they want from a\nwebsite, and equipment in the store will drop those items into a locker for pick up. Your team has\nbeen assigned to build the website. process\n ing.\nHowever, since multiple users can be connected at one time, the commands from one user may be\nmixed in with those of others.\n\n may sell\nout of items rather frequently. Your program will also be provided with the inventory at the\nstart of each day, and should manage that inventory as orders come in. Customers should not be\nallowed to add any items to their cart that are already out of stock.\n\nOnce a customer checks out, the program should total up the cost of all items they have in their cart\nand remove those items from the inventory. If any items went out of stock between being added to a\n ed that those items are not available,\nand should not be charged for them. The user will be able to return to the site at a later time and\nattempt to order the items again once they are restocked.\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by spaces:\n o I, the number of types of items in the inventory\n o C, the number of commands received to the website from customers\n • I lines listing items held in the inventory. Each line will contain three values, separated by\n spaces:\n o A positive integer indicating the number of items in inventory.\n o A text string containing the name of the item. This may contain uppercase letters,\n lowercase letters, and underscores (_)\n o A positive decimal value indicating the cost of a single item of this type.\n • C lines listing commands received from customers. Each command will begin with a positive\n\n begin with the same ID value. The remainder of the command will include several values,\n separated by spaces. Possible commands include:\n o ADD <ITEM> <QTY> - Used to add items to the cart. <ITEM> will be the name of the item\n as it appears in the inventory report, and <QTY> will be replaced with a positive integer\n representing the number of items to add. If the requested number plus the number of\n\n in the inventory,\n them from the inventory at this time. Otherwise, the command should be rejected.\n o REMOVE <ITEM> <QTY> - Used to remove items from the cart. <ITEM> will be the name\n of the item as it appears in the inventory report, and <QTY> will be replaced with a\n positive integer representing the number of items to remove. If the requested number\n\n cart. Otherwise, the command should be rejected.\n o CHECKOUT -\n should be checked against the current inventory. For any items where the customer\n cannot receive the full requested amount, give the customer none of those items;\n instead, remove that item from the cart and report the shortage. All remaining items\n should then be removed from the inventory, and the total cost of those items reported to\n the user.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n1\n3 8\n2 Candy_Bar 1.50\n3 Soda_Bottle 1.60\n2 Cheese_Pack 2.50\n1 ADD Candy_Bar 1\n2 ADD Candy_Bar 2\n1 ADD Soda_Bottle 3\n1 REMOVE Soda_Bottle 1\n2 CHECKOUT\n1 CHECKOUT\n3 ADD Candy_Bar 1\n3 ADD Cheese_Pack 2",
+    "sample_output": "For each test case, your program must print the results of each command received in the order they\nare received, as follows:\n\n • ADD commands:\n o\n\n o\n\n o In both cases, replace <QTY> with the number of items added, <ITEM> with the name of\n\n • REMOVE commands:\n o Removed <QTY> <ITEM>\n from\n o If the command is Customer <ID> does not\n have that many <ITEM>s\n o In both cases, replace <QTY> with the number of items added, <ITEM> with the name of\n\n • CHECKOUT commands:\n o\n\n them in alphabetical order.\n o Finally, print a line of t\n\nOnce all commands are processed, your program must also print one line for each item remaining in\n -\nthe item and <QTY> with the quantity remaining in inventory. Omit items that are out of stock.\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\nAdded 1 Candy_Bar to customer 1's cart\nAdded 2 Candy_Bar to customer 2's cart\nAdded 3 Soda_Bottle to customer 1's cart\nRemoved 1 Soda_Bottle from customer 1's cart\nCustomer 2's total: $3.00\nOut of stock of Candy_Bar\nCustomer 1's total: $3.20\nNot enough Candy_Bar for customer 3\nAdded 2 Cheese_Pack to customer 3's cart\nCheese_Pack - 2\nSoda_Bottle - 1\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

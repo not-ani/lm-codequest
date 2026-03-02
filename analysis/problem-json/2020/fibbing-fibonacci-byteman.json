@@ -1,0 +1,85 @@
+{
+  "problemId": 45,
+  "year": 2020,
+  "slug": "fibbing-fibonacci-byteman",
+  "title": "Fibbing Fibonacci, Byteman!",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "lockheed-martin",
+    "recursion"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 82.17,
+  "tokenCount": 309,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 18,
+  "complexityTarget": "Use pruning/memoization where possible; naive recursion can blow up quickly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "associated with completing the task on time; the increasingly large gaps between Fibonacci numbers"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L2 standard, score 6/15; legacy 2/4, 20 points) with tags [lockheed-martin, recursion] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Recursion Backtracking using Array List, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Use pruning/memoization where possible; naive recursion can blow up quickly. Estimated solve window is ~18 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Negative numbers/sign handling; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 5: Fibbing Fibonacci, Byteman!",
+    "problem_background": "Leonardo Bonacci, more commonly known as Fibonacci, was an Italian mathematician from the 12 th\ncentury. Among his claims to fame are the Fibonacci numbers, which were originally derived to help\nmodel population growth amongst rabbits. The sequence has since been found to be related to the\n tions to science, engineering, and design.\n\nAs a result, Fibonacci numbers have many applications today, including at Lockheed Martin! Teams\nusing the Agile development methods sometimes use Fibonacci numbers to rate the difficulty of an\nupcoming task. This re is more uncertainty\nassociated with completing the task on time; the increasingly large gaps between Fibonacci numbers\nhelps to illustrate this increased risk.\n\nYour team has started to use Agile methods to help manage your workload, but it seems as though\nyou spend more time arguing over which numbers are Fibonacci numbers than you do actually\n\nget on to more important topics.",
+    "problem_description": "The Fibonacci numbers are a sequence of numbers, where each number is equal to the sum of the\ntwo previous values. The Fibonacci numbers usually start with 0 and 1, so the beginning of the\nsequence is:\n 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...\n\nPut another way, the 𝑖\n 𝑓𝑖 = 𝑓𝑖−1 + 𝑓𝑖−2\n\n 𝑓0 = 0 and 𝑓1 = 1.\n\nGiven an integer, your program needs to determine if that integer is part of the Fibonacci sequence.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a non-negative integer.\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n2\n12\n89",
+    "sample_output": "For each test case, your program must print\nFibonacci nu .\nFALSE\nTRUE\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 62,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

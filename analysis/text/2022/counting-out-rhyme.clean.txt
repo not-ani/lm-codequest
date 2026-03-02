@@ -1,0 +1,67 @@
+Problem 172: Counting-out Rhyme
+
+Problem Background
+Everyone remembers from their childhood - often-
+nonsensical rhyme used to select or eliminate one person from a group. In the United States and
+ meenie
+goes:
+
+Hana, man, mona, mike;
+Barcelona, bona, strike;
+Hare, ware, frown, vanac;
+Harrico, warico, we wo, wac!
+
+As each word is spoken, the speaker points to one person in the group in turn. Upon reaching the end
+of the rhyme, whomever is being pointed at is eliminated from the group. The rhymer starts the rhyme
+again, pointing at the next person in line for the first word, and so on until only one person remains.
+
+Problem Description
+Everyone knows that the real trick in using these rhymes is knowing who to start with so you d
+eliminate yourself
+
+ 1. Hana 5. Barcelona 4. Ware 3. Warrico
+ 2. Man 1. Bona 5. Frown 4. We
+ 3. Mona 2. Strike 1. Vanac 5. Wo
+ 4. Mike 3. Hare 2. Harrico 1. Wac!
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.
+
+ Hana Vanac
+ 1 Bona Wac!
+
+ Barcelona Man
+ Frown 5 2 Strike
+ Wo Harrico
+
+ Mike Mona
+ Ware 4 3 Hare
+ We Warrico
+
+O But if you
+
+ #5 (the next person in line), eliminating #3; #5 also
+starts round three, which eliminates #5; then you start the fourth round with yourself, and eliminate
+
+Given the number of people in your group and the number of words in your counting rhyme, write a
+program that can determine who you should start counting with in order to guarantee that you are the
+last person standing.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line with
+two positive integers separated by spaces:
+
+ • N, the number of people in the group. Each person is identified by a unique number between 1
+ and N inclusive; you are #1.
+ • K, the number of words in your counting rhyme
+2
+5 16
+6 8
+
+Sample Output
+For each test case, your program must print the number of the person with whom you should start
+counting in the first round to guarantee that you are not eliminated in any round.
+4
+5
+
+ © 2022 Lockheed Martin Corporation. All Rights Reserved.

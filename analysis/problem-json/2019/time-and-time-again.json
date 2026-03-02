@@ -1,0 +1,84 @@
+{
+  "problemId": 121,
+  "year": 2019,
+  "slug": "time-and-time-again",
+  "title": "Time and Time Again",
+  "difficultyLevel": "3",
+  "points": 85,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 87.82,
+  "tokenCount": 415,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L2 standard, score 6/15; legacy 3/4, 85 points) with tags [resource-packet] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 97: Time and Time Again",
+    "problem_background": "Times and periods of times can be expressed in many different ways.\nNational and regional differences, and even personal preferences, have led\nto a wide range of formats for expressing times. This can lead to a great deal\nof confusion; does the date 01/03 refer to January 3rd or March 1st\nJanuary 2003? Is the time 8:45 in the morning or the evening?\n\nYou have been asked to break through some of this confusion by converting\na list of times to a new, consistent format.",
+    "problem_description": "Your program will receive a list of time durations that provide the number of\nhours, minutes, and/or seconds within the duration.\n\n • Hours will be given as a non-negative integer followed by a lowercase\n\n • Minutes will be given as a non-negative integer\n Minutes will range from 0 to 59 inclusive.\n • Seconds will be given as a non-negative integer\n Seconds will range from 0 to 59 inclusive.\n\nThese values may not be presented in this order. Values may be separated by spaces, commas, and/or\n Some of these values may be missing; for example, an\ninput may only give you minutes and seconds. Any omitted values should be assumed to be zero.\n\nRegardless of what information is provided, your program will need to print the duration in a simpler,\nmore consistent format:\n\nHH:MM:SS\n\nIn this format, HH is a two-digit number representing the number of hours (including a leading zero, if\nnecessary). MM is a two-digit number representing the number of minutes (including a leading zero, if\nnecessary). SS is a two-digit number representing the number of seconds (including a leading zero, if\nnecessary). Each number is separated from the next with a colon, and they are always presented in\nthe same order. All numbers must be included with the output, even if they are zero.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line of\ninput containing a string describing a time duration in a variable format as noted above.\n5\n1m and 45s\n10m,10s\n32s, and 12h\n76h\n1s",
+    "sample_output": "For each test case, your program must output the same time interval on a single line in the HH:MM:SS\nformat described above.\n00:01:45\n00:10:10\n12:00:32\n76:00:00\n00:00:01\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 60,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

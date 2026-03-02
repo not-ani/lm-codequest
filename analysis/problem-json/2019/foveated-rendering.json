@@ -1,0 +1,84 @@
+{
+  "problemId": 50,
+  "year": 2019,
+  "slug": "foveated-rendering",
+  "title": "Foveated Rendering",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "arrays"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 88.21,
+  "tokenCount": 1411,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "simulation-and-state",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 45,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "see clearly within a field of view of less than 10°. The rest of our vision comes from the brain piecing",
+    ", respectively. Row and column numbers will be between 0 and 19"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L2 standard, score 4/15; legacy 2/4, 20 points) with tags [arrays] and secondary signals in [Algebra And Arithmetic, Simulation And State, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 96: Foveated Rendering\n\nOriginally Punished: Code Quest 2019",
+    "problem_background": "Virtual Reality has exploded into the market in the last five years, being used for everything from\ngames and entertainment to product design and engineering. One of the more recent advances in VR\nheadset design is the addition of eye tracking to increase performance.\n\nThe human eye has an extremely narrow field of view in which perfect 20/20 vision is attainable and\nfine detail can be distinguished. This clarity of vision is due to the fovea, a small depression in the\ninner retina specialized for this purpose. However, due to the size of the fovea, the human eye can only\nsee clearly within a field of view of less than 10°. The rest of our vision comes from the brain piecing\ntogether imagery as we look around.\n\nDue to this fact, a VR headset only needs to render the highest resolution imagery directly where the\nuser is looking. Images outside of that field of view can be rendered at a lower quality, increasing the\nperformance of the system.",
+    "problem_description": "You have been tasked with writing a module for a virtual reality application that determines the\nrendering quality for each section of\nwith a single eye on a single screen. The screen will be divided into a 20-by-20 grid of blocks.\n\nYour program will be given the coordinates within the grid at which the user is currently focusing their\n sight, and will need to output the rendering level of each\n cell in the grid row by row.\n\n The cell the user is looking directly at should be rendered\n at full quality - 100%. All cells around that cell should be\n rendered at half quality (50%), and all cells around those\n should be rendered at one-quarter quality (25%). All other\n cells should be rendered at the minimum level of 10%.\n\n For example, if the user is looking at the block in row 7,\n column 10, the rendering quality for each block in the grid\n would be:\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n 𝐶𝑜𝑙 0 ⋯ 7 8 9 10 11 12 13 ⋯ 19\n 𝑅𝑜𝑤\n 0 10% ⋯ 10% 10% 10% 10% 10% 10% 10% ⋯ 10%\n ⋮ ⋮ ⋱ ⋮ ⋮ ⋮ ⋮ ⋮ ⋮ ⋮ ⋰ ⋮\n 4 10% ⋯ 10% 10% 10% 10% 10% 10% 10% ⋯ 10%\n 5 10% ⋯ 10% 25% 25% 25% 25% 25% 10% ⋯ 10%\n 6 10% ⋯ 10% 25% 50% 50% 50% 25% 10% ⋯ 10%\n 7 10% ⋯ 10% 25% 50% 100% 50% 25% 10% ⋯ 10%\n 8 10% ⋯ 10% 25% 50% 50% 50% 25% 10% ⋯ 10%\n 9 10% ⋯ 10% 25% 25% 25% 25% 25% 10% ⋯ 10%\n 10 10% ⋯ 10% 10% 10% 10% 10% 10% 10% ⋯ 10%\n ⋮ ⋮ ⋰ ⋮ ⋮ ⋮ ⋮ ⋮ ⋮ ⋮ ⋱ ⋮\n 19 10% ⋯ 10% 10% 10% 10% 10% 10% 10% ⋯ 10%",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line of\ninput containing two integers, separated by spaces, representing the row and column number of the\n , respectively. Row and column numbers will be between 0 and 19\ninclusive.\n2\n7 10\n0 0",
+    "sample_output": "For each test case, your program must output the rendering quality percentage for each block in the\ngrid. Each row should be printed as a separate line, and columns should be separated by spaces.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 25 25 25 25 25 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 25 50 50 50 25 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 25 50 100 50 25 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 25 50 50 50 25 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 25 25 25 25 25 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n100 50 25 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n50 50 25 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n25 25 25 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,40 @@
+                                                           - www.lmcodequestacademy.com
+
+Problem 133: Bigger Is Better
+Difficulty: Easy
+
+Author: Vedant Patel, Stratford, Connecticut, United States
+
+Originally Published: Code Quest 2021
+
+Problem Background
+
+
+a LOT of teams, and we could use some help identifying the highest score. If only there were a group
+
+
+Problem Description
+Your team will be given a list of numbers representing scores from Code Quest teams, and must
+identify the highest score in the list. Be careful, however; we warned you there are a lot of teams!
+
+Sample Input
+                                        received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing a list of integers representing team scores, each separated by spaces.
+3
+1 2 3 4
+30 15 20 10
+55 10 45 60 15 45 25 30
+
+Sample Output
+For each test case, your program must print a line containing the highest integer (closest to positive
+infinity) present in the given list.
+4
+30
+60
+
+
+
+
+                      © 2021 Lockheed Martin Corporation. All Rights Reserved.
+

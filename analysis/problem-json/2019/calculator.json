@@ -1,0 +1,83 @@
+{
+  "problemId": 17,
+  "year": 2019,
+  "slug": "calculator",
+  "title": "CalculatOR",
+  "difficultyLevel": "3",
+  "points": 100,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 76.7,
+  "tokenCount": 215,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 3/4, 100 points) with tags [algebra] and secondary signals in [Sorting And Ordering, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 119: CalculatOR",
+    "problem_background": "Some mathematical operators work in a specific order; 5\nminus 4 is not the same as 4 minus 5. But what happens if\n\ndesign a calculator that gives both answers, just to be on the\nsafe side.",
+    "problem_description": "Your program will be given a basic arithmetic expression,\neither adding, subtracting, multiplying, or dividing two\nnumbers. Your program must calculate the result of the\nexpression as written, and also the result of the expression\n -\n -\n -",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line containing\nthree values, separated by spaces:\n\n • A positive number\n • One of the following mathematical operators: +, -, *, /, representing addition, subtraction,\n multiplication, and division, respectively\n • A positive number\n - www.lmcodequestacademy.com\n4\n1 + 2\n2 - 3\n3 * 4\n4 / 5",
+    "sample_output": "For each test case, your program must output a line containing two numbers, separated by spaces.\nThe first number should be the result of the equation as written; the second number should be the\nresult of the reversed equation. Both results should be rounded to one decimal place.\n3.0 3.0\n-1.0 1.0\n12.0 12.0\n0.8 1.3",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

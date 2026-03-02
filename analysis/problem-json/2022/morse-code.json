@@ -1,0 +1,87 @@
+{
+  "problemId": 243,
+  "year": 2022,
+  "slug": "morse-code",
+  "title": "Morse Code",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "cryptography",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.6,
+  "tokenCount": 693,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 41,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "time, and a dash by holding down for three units of time. Spaces between dots and dashes within a",
+    "character would be represented by releasing the button for one unit of time; spaces between",
+    "characters would be represented by a three-unit delay, and between words a seven-unit delay."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 3/4, 50 points) with tags [cryptography, resource-packet] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 41 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 173: Morse Code",
+    "problem_background": "Morse Code, named for its creator Samuel Morse, is a widely recognized method of encoding text\n\ntelegraph, a device that used electrical pulses to transmit messages, but has also been used with\nsound, light, and radio signals as well.\n\nWhen using a telegraph, the operator would push a button to send an electrical signal. The signal\nwould remain active as long as the button was held; releasing the button would end the signal. When\ntransmitting a message, the operator would represent a dot by holding down the button for one unit of\ntime, and a dash by holding down for three units of time. Spaces between dots and dashes within a\ncharacter would be represented by releasing the button for one unit of time; spaces between\ncharacters would be represented by a three-unit delay, and between words a seven-unit delay.",
+    "problem_description": "The original Morse Code was designed for efficiency; the amount of time required to transmit each\nEnglish letter was inversely proportional to the frequency with which it was used. For example, the\nmost common letter in the English language, E, was represented by a single dot. Conversely, Q, one of\nthe least common letters, required two dashes, a dot, and another dash.\n\nWith modern computers, efficiency is less of a concern; you and your friends are more concerned\n\nmessages back and forth. All you need to do is write a program that can read in the Morse alphabet\n n encrypt and decrypt messages using that code.\n\nMessages in Morse Code will be represented in text as a series of periods (for dots), dashes, and\nspaces. Each dot and dash within a letter should be separated by a single space. Letters within a word\nshould be separated by three spaces. Words should be separated by seven spaces.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • 26 lines representing the Morse Code alphabet to use for this test case, listed in alphabetical\n order. Each of these lines will begin with an uppercase letter, followed by a space, followed by a\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n combination of periods (.), dashes (-), and spaces, representing the Morse Code representation\n for that letter.\n • A line containing a message written in uppercase letters and spaces that must be encoded\n using the provided Morse Code.\n • A line containing a message written in the provided Morse Code that must be decoded.\n1\nA . -\nB - . . .\nC - . - .\nD - . .\nE .\nF . . - .\nG - - .\nH . . . .\nI . .\nJ . - - -\nK - . -\nL . - . .\nM - -\nN - .\nO - - -\nP . - - .\nQ - - . -\nR . - .\nS . . .\nT -\nU . . -\nV . . . -\nW . - -\nX - . . -\nY - . - -\nZ - - . .\nHELLO WORLD\n. . . - . . - - - . . . - . - . - . - - - - . . . -\n- . - . . - . . . . -\n\n(Note that the encrypted message above represents only one line of text; it is too long to fit on this page.)",
+    "sample_output": "For each test case, your program must print:\n\n • A line containing the now-encrypted Morse Code message\n • A line containing the now-decrypted English message\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n. . . . . . - . . . - . . - - - . - - - - - . - . . - . . -\n. .\nI LOVE CODE QUEST\n\n(Note that the encrypted message above represents only one line of text; it is too long to fit on this page.)\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

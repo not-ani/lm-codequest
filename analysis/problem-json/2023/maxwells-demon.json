@@ -1,0 +1,92 @@
+{
+  "problemId": 318,
+  "year": 2023,
+  "slug": "maxwells-demon",
+  "title": "Maxwell's Demon",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 946,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 23,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "entity who controls a \"door\" between two chambers containing gases of different temperatures,",
+    "Imagine placing a piston between the two chambers; the hotter gas has more energy and will push the",
+    "selectively admits molecules between the chambers to reverse the situation. The gas on the",
+    "meters. All collisions between particles will be completely elastic; this means that when two particles",
+    "p = momentum ee) Vor = (=) Vpo + (——\"<_) Vao",
+    "Again, using these equations, model the interactions between all particles in the container until the",
+    "o Adecimal number between 0.0 and 1.0 inclusive representing the particle's initial",
+    "exclusive] is greater than that on the right side of the door (from 0.5 meters exclusive to 1.0 meters"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 4/4, 110 points) with tags [algebra] and secondary signals in [Simulation And State, Strings And Text Processing, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 23 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 219: Maxwell's Demon",
+    "problem_background": "Maxwell's demon is a thought experiment posed by physicist James Clerk Maxwell which seemingly\nviolates the second law of thermodynamics. According to that law, energy will only naturally flow from\nhotter (more energetic] areas to colder [less energetic] areas. Maxwell's demon is proposed as an\nentity who controls a \"door\" between two chambers containing gases of different temperatures,\nallowing energy to instead flow in the opposite direction.\nImagine placing a piston between the two chambers; the hotter gas has more energy and will push the\npiston towards the chamber with less energy. This results in a change in volume that will eventually\nequalize the temperatures, as the compressed gas will become hotter while the decompressed gas\nwill become cooler. Once this equilibrium is reached, the piston will stop. Now imagine that below the\ncylinder there is a door which Maxwell's demon controls. As the temperature changes, the demon\nselectively admits molecules between the chambers to reverse the situation. The gas on the\ncompressed side is now hotter than the gas on the decompressed side and the piston is pushed back\nthe other way. If there is enough gas and the demon is fast enough, a reciprocating engine can be built\nwithout any outside driver to the system, granting free work, and a perpetual motion machine for the\ndemon's nefarious purposes.",
+    "problem_description": "Your challenge will be to develop a demon that will partition a one-meter-long, one-dimensional\ncontainer of gas into two chambers. The chamber contains a number of particles; you will be given\ntheir masses and initial velocities. You must model the movement of these particles as they collide\nwith each other and the ends of the container. After a certain period of time, your demon will close his\ndoor at the halfway point within the container (0.5 meters]. This will trap the particles on one side or\nthe other, creating two chambers of (most likely) unequal energy levels. You must then calculate the\nenergy level on each side of the demon's door.\nPositions within the container will range from 0.0 meters to 1.0 meters. Note that because we're in\none dimension, particles will constantly be colliding with their neighbors and the walls at 0.0 and 1.0\nmeters. All collisions between particles will be completely elastic; this means that when two particles\ncollide, the combined momentum of those particles prior to the collision will be equal to their\ncombined momentum after the collision. When a particle collides with a wall, it simply reverses\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ndirection; its velocity retains the same magnitude, but switches from positive to negative (or vice\nversa).\nYou might find these equations helpful as you solve this problem:\nx = position (meters) Xf =vt+ Xo\nt = time (seconds) 1,\nE==mv\n2\nm = mass (grams)\np=mv\nmeters\nv = velocity —)\nsecond Pao + Pbo = Paf + Pot\n. grams xX meters? mM, — Mm, 2m,\nE = ener millijoules = ——————__,—_ = (—* _\"\" —_\"_\nay ( 4 seconds? Map = + me) Yao + (= + a) \"an\ngrams X meters Mp — Mg 2M,\np = momentum ee) Vor = (=) Vpo + (——\"<_) Vao\nseconds f My, +m, Mm, +My\n(something), = initial something\n(something); = final something\nAgain, using these equations, model the interactions between all particles in the container until the\nstated time has elapsed. At that point, calculate the total energy of all particles on each side of the\ndoor located at 0.5 meters. If no particles exist on one side of the door, the energy on that side is 0.\nOne last important note: Normally we recommend that you do not attempt to round intermediate\nvalues when performing calculations, and that you only round the final results. For this problem, we\nstrongly recommend that you round each particle's position and velocity to no fewer than six\ndecimal places following each recalculation. Computers struggle to accurately store decimal\nnumbers, and this will reduce the risk of errors resulting from this difficulty.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing the following values, separated by spaces:\no A positive integer, N, representing the number of particles in the chamber.\no A positive decimal value, T, representing the time lin seconds] at which the \"demon\" will\nseparate the chamber into two halves.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ne N lines containing information about the particles. Each line contains the following values,\nseparated by spaces:\no A positive decimal number representing the particle's mass in grams\no Adecimal number between 0.0 and 1.0 inclusive representing the particle's initial\nposition within the chamber, in meters\n\no Adecimal number representing the particle's initial velocity in meters per second.\n2\n2 4.0\n1.8 0.1 0.3\n2.6 0.9 -@.1\n4 4.0\n1.1 0.3 0.4\n4.3 0.1 -0.2\nQ.8 0.4 1.3\n2.2 0.7 -@.1",
+    "sample_output": "For each test case, your program must print a single line, containing the word \"LEFT\" if the total\nkinetic energy of all particles on the left side of the door (from 0.0 meters inclusive to 0.5 meters\nexclusive] is greater than that on the right side of the door (from 0.5 meters exclusive to 1.0 meters\ninclusive) after T seconds have elapsed, or the word \"RIGHT\" otherwise. No particles will be located at\nexactly 0.5 meters when the stated time has elapsed.\nRIGHT\nRIGHT\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 100,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,73 @@
+                                                            - www.lmquestacademy.com
+
+Problem 10: Flower Power
+Difficulty: Hard
+
+Author: Mike Trinka, Fort Worth, Texas, United States
+
+Problem Background
+
+looking at them using a different perspective. Maybe you could think of them as flowers!
+
+Problem Description
+
+digit of the number using its petals. Each flower can have a maximum of 8 petals, represented either
+by a pipe (|), dash (-), forward slash (/) or backslash (\) based on its location around the flower. Petals
+
+of the p
+
+                           \                   \|                 \|/               \|/
+ 0         *        1          *        2       *           3      *         4       *-
+
+       \|/                 \|/                 \|/                \|/
+ 5      *-          6       *-          7       *-          8     -*-
+         \                  |\                 /|\                /|\
+
+
+
+represented by multiple flowers. Moving from right to left, each flower will represent a value nine
+times greater than the one before it. For example, the number 42 would be represented as:
+\|/ \|/
+ *- *-
+     |\
+
+                                        9, so represents 36 (4 * 9 = 36). The right flower is not multiplied
+at all, so represents 6. The two flowers added together represent our intended value of 42.
+
+Sample Input
+                                       received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing a positive integer to represent as one or more flowers.
+
+
+
+
+                        © 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                          - www.lmquestacademy.com
+3
+12345
+678
+90
+
+Sample Output
+For each test case, your program must print three lines of text containing the flower representation of
+the provided number. Separate flowers with a single space. Remember, do not print any trailing
+whitespace on any line; the    symbol in the sample below is used to indicate where line breaks
+occur. (Most languages provide a function called trim() or strip() which can be used to remove excess
+
+
+\    \|/ \|/ \|/ \|/←
+ *    *- -*- *    *-←
+     /|\ /|\      |\←
+\|/ \|/ \|/←
+-*- *     *←
+/|\←
+\    \←
+  *   *   *←
+←
+
+
+
+
+                      © 2020 Lockheed Martin Corporation. All Rights Reserved.
+

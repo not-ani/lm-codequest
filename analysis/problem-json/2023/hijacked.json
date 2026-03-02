@@ -1,0 +1,84 @@
+{
+  "problemId": 308,
+  "year": 2023,
+  "slug": "hijacked",
+  "title": "Hijacked!",
+  "difficultyLevel": "3",
+  "points": 55,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.78,
+  "tokenCount": 356,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "cryptography-and-encoding",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "contains at least one hidden message."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 3/4, 55 points) with tags [lockheed-martin, resource-packet, strings] and secondary signals in [Data Management And Aggregation, Cryptography And Encoding, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 209: Hijacked!",
+    "problem_background": "Lockheed Martin Space Systems maintains a large number of satellites for various purposes.\nRecently, they've received reports that one of their communication satellites has been acting oddly.\nUpon investigation, it seems as though the satellite has been hijacked through a cyberattack! Buried\nwithin its real communications are secret messages planted by the attacker! You'll need to decipher\nthese messages to determine how the cyberattack was accomplished and to help authorities identify\nthe culprit.",
+    "problem_description": "Streams of data sent by the satellite consist of printable ASCII characters. The hacker's messages are\nembedded within these streams and can be identified by indicator tokens. The token at the start of\neach message will consist of three different characters, which are different for each message (e.g.\n'rst', 'qzy', or some other combination). The token at the end of a message consists of the same three\ncharacters used for the starting token, but in reverse order (using the previous examples, 'tsr' or\n'yzq').\nEach data stream may contain more than one message, but messages will not overlap each other. To\navoid confusion with the indicator tokens, any character within a message that also appears within\nthat message's indicator tokens will be \"escaped\" by appearing twice. For example, the data stream\nbelow contains the hidden message 'hello world'; the starting and ending tokens are highlighted:\nabcjklhellllo worlldlkjdef",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing a positive integer, N, representing the length of the data stream in characters\n\ne Aline containing N printable ASCII characters, representing the data stream. Each data stream\n\ncontains at least one hidden message.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n26\nabcjklhellllo worlldlkjdef\n41\ntueoafghthhis is code questhgfl1lmn2@23nm1",
+    "sample_output": "For each test case, your program must print each hidden message contained within the data stream,\none message per line\nhello world\nthis is code quest\n2023\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,87 @@
+{
+  "problemId": 89,
+  "year": 2016,
+  "slug": "muddled-music",
+  "title": "Muddled Music",
+  "difficultyLevel": "3",
+  "points": 45,
+  "tags": [
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.83,
+  "tokenCount": 357,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "dates-and-time",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 19,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 10/15; legacy 3/4, 45 points) with tags [sorting] and secondary signals in [Dates And Time, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 19 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 32: Muddled Music (Qn",
+    "problem_background": "When your parents wanted to organize their music collection or find a particular song, they would have\nto dig through piles of cassette tapes, compact discs, or even vinyl records. What a nightmare!\nLuckily for you, almost everyone has their music stored digitally these days. Finding songs can bea\nsnap - if your music is organized!",
+    "problem_description": "Your task is to write a program that will read in a list of song - artist pairs and organize them. You will\norganize them alphabetically by artist, then song title.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive integer N representing the number of song - artist pairs that will follow.\ne N lines, each containing a song - artist pair. The song name will be first followed by a single\nspace, a dash, another single space, and then the artist name.\n2\n5\nHello - Adele\nYesterday - The Beatles\nLove Me Like You Do - Ellie Goulding\nHey Jude - The Beatles\nIstanbul - They Might Be Giants\n4\nRed Hands - Walk Off The Earth\nSpeeches - Walk Off The Earth\nR.E.V.0. - WOTE\nSometimes - Walk Off The Earth\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "Your program should sort the song - artist pairs by the name ofthe artist first, then by the song title\nsecond. If the name of the artist starts with the word \"The\", then ignore that for the purposes of your\nsorting. Your program should output the sorted list with one song - artist pair per line.\nHello - Adele\nHey Jude - The Beatles\nYesterday - The Beatles\nLove Me Like You Do - Ellie Goulding\nIstanbul - They Might Be Giants\nRed Hands - Walk Off The Earth\nSometimes - Walk Off The Earth\nSpeeches - Walk Off The Earth\nR.E.V.O. - WOTE\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

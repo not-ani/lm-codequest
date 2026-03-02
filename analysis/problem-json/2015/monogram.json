@@ -1,0 +1,82 @@
+{
+  "problemId": 87,
+  "year": 2015,
+  "slug": "monogram",
+  "title": "Monogram",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 80.44,
+  "tokenCount": 278,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 14,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Names will contain only upper- or lowercase letters, and will contain at least one letter each."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 2/4, 15 points) with tags [strings] and secondary signals in [Sorting And Ordering, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 14 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 11: Monogram",
+    "problem_background": "Can't wait for high school graduation? Looking forward to all those gifts? Graduation gifts are always\npersonalized. The monogramed towel set, blanket, ball-point pen, frame...what's with all the\nmonogramming? If they could only monogram cash! Your task is to write a program that will take a\nlist of full names and output a list of monograms in the correct format.",
+    "problem_description": "Monograms are a Stylized version of a person's initials, often presented in an unusual order: first\ninitial, last initial, then middle initial. You will be given a list of names leach containing first, middle,\nand last names and/or initials] and must identify the correct monogram to use for that person.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne A positive integer, N, representing the number of names in the gift order.\n\ne N lines, each containing a single name. Names will consist of three parts, separated by spaces.\n\nNames will contain only upper- or lowercase letters, and will contain at least one letter each.\n2\n2\nFranklin Delano Roosevelt\nh ross perot\n4\nDwight David Eisenhower\nWarren Gamaliel Harding\nHarry S Truman\nJohn Fitzgerald Kennedy",
+    "sample_output": "Your program should print a monogram for each of the given names in the order in which they were\ngiven. Print one monogram per line, in uppercase letters.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nFRD\nHPR\nDED\nWHG\nHTS\nJKF\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

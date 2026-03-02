@@ -1,0 +1,82 @@
+{
+  "problemId": 40,
+  "year": 2017,
+  "slug": "encode-quest",
+  "title": "Encode Quest",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 91.94,
+  "tokenCount": 485,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 5/15; legacy 3/4, 75 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 50: Encode Quest",
+    "problem_background": "Cryptography is the art of changing information in such a way that the average person will not be able\nto understand it, but whoever is meant to receive the information can reverse the changes and make it\nunderstandable. Ciphers and codes have been used for millennia to hide secrets by both private\nindividuals and powerful governments, and many major historical events have hinged on how effective\nthose ciphers were at hiding information.",
+    "problem_description": "A Vigenére cipher (named after a famous French cryptographer) uses a keyword to determine how to\nreplace letters in the original message [the \"plaintext\"] to create the encrypted message [the\n\"ciphertext\"]. To use the Vigenére cipher, the first letter of the keyword is used to encrypt the first\nletter of the message. The keyword letter is the start of a \"cipher\" alphabet, the same as the normal\nEnglish alphabet, but shifted over to account for the new starting letter. The plaintext letter is then\nreplaced with the corresponding letter in the cipher alphabet. The second letter of the keyword is\nthen used to encode the second letter of the plaintext, and so on; when you run out of letters in the\nkeyword, you start with the first keyword letter again. If you encounter a space, just transfer it to the\nencoded message - only letters need to be encoded.\nLet's use \"CODE\" as an example keyword, and \"LOCKHEED\"\" as a sample plaintext message. First we\nneed to build cipher alphabets for each letter in our keyword:\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nCDEFGHIJKLMNOPQRSTUVWXYZAB\nOPQRSTUVWXYZABCDEFGHIJKLMN\nDEFGHIJKLMNOPQRSTUVWXYZABC\nEFGHIJKLMNOPQRSTUVWXYZABCD\nCDEFGHISKLMNOPQRSTUVWXYZAB\nOPQRSTUVWXYZABCDEFGHIJKLMN\nDEFGHIJKLMNOPQRSTUVWXYZABC\nEFGHIJKLMNOPQRSTUVWXYZABCD\nNow that we have our cipher alphabets, we can start to encrypt our message. The first letter in the\nmessage Is L. Lis the 12th letter of the alphabet, so we need to replace it with the 12th letter in our\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nfirst cipher alphabet, N. The next letter is O [15th], and uses our second cipher alphabet, to be\nreplaced with C. We then encrypt C using the third alphabet (getting F], and K with the fourth alphabet\n(getting 0). Our keyword was only four letters long, so for the fifth letter in our message, we go back\nto the first cipher alphabet, and replace H with J.\nThe final product of the encryption is:\nOriginal: LOCKHEED\nEncrypted: NCFOJSHH",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line of uppercase text to encode\ne Asingle uppercase word to act as the keyword.\n2\nLOCKHEED\nCODE\nCODE QUEST IS SO COOL\nQUICHE",
+    "sample_output": "Your program should simply output each line of encoded text.\nNCFOJSHH\nSILG XYUMB KZ WE WWQS\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

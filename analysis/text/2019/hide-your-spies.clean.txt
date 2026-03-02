@@ -1,0 +1,79 @@
+- www.lmcodequestacademy.com
+
+Problem 109: Hide Your Spies
+
+Problem Background
+
+enemy has cameras positioned throughout the building with a 360° field of view; if your spy is caught
+on camera, the mission will fail! Fortunately, there are a number of walls blocking the view of the
+cameras that your spy can hide behind. You need to be able to determine if your spies will be seen
+based on the position of the cameras, spies, and the walls in the room.
+
+Problem Description
+Your mission, should you choose to accept it, is to determine if there is a clear line of sight from a
+camera at a given set of (𝑥, 𝑦) coordinates to a spy located at a different set of coordinates. Several
+walls will be positioned throughout the room; if a wall intersects a line drawn between the camera and
+the spy, the spy is hidden and avoids detection. You must write a program that checks if the spy is
+successfully hidden and reports if he has been detected or not.
+
+ The wall is between the camera and the spy,
+ between the spy and the camera. The spy is intersecting that line. The spy remains
+ detected! hidden.
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+
+they were continued infinitely in both directions. Remember that a (non-vertical) line can be defined
+using the equation
+
+ 𝑦 = 𝑎𝑥 + 𝑐
+
+𝑎 (𝑥1 , 𝑦1 ) and (𝑥2 , 𝑦2 ) as
+follows:
+ 𝑦2 − 𝑦1
+ 𝑎=
+ 𝑥2 − 𝑥1
+
+(If 𝑥2 − 𝑥1 = 0, then 𝑎 is undefined, and the line is vertical.) Once you know 𝑎, you can calculate 𝑐 using
+it and the (𝑥, 𝑦) coordinates of one of the points on the line:
+ 𝑐 = 𝑦 − 𝑎𝑥
+
+ of their
+line equations. You can then use both equations to calculate the (𝑥, 𝑦) point at which the lines would
+intersect. If this point is within the bounds of the points you already knew about, then the wall is
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include the following lines
+of input:
+
+ • A line containing five integers separated by spaces, representing the following information, in
+ order:
+ o The X-coordinate of the spy within the current room
+ o The Y-coordinate of the spy within the current room
+ o The X-coordinate of the camera within the current room
+ o The Y-coordinate of the camera within the current room
+ o The number of walls in the current room, W
+ • W lines containing four integers separated by spaces, each line representing information about
+ a wall within the room:
+ o The X-coordinate of the start of the wall
+ o The Y-coordinate of the start of the wall
+ o The X-coordinate of the end of the wall
+ o The Y-coordinate of the end of the wall
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+2
+2 2 6 4 1
+2 5 5 5
+2 2 6 4 2
+4 1 4 5
+1 5 4 5
+
+Sample Output
+For each test case, your program must output a single line
+
+YES
+NO
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

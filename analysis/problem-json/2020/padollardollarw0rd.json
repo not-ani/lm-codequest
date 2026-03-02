@@ -1,0 +1,82 @@
+{
+  "problemId": 94,
+  "year": 2020,
+  "slug": "padollardollarw0rd",
+  "title": "Pa$$w0rd",
+  "difficultyLevel": "3",
+  "points": 30,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 84.22,
+  "tokenCount": 346,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "1. Passwords must contain at least 8 characters.",
+    "2. Passwords must contain at least one character from at least three of the following groups:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 1/15; legacy 3/4, 30 points) with tags [strings] and secondary signals in [Arrays And Indexing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 8: Pa$$w0rd",
+    "problem_background": "security experts go through leaked passwords to try and identify the most commonly used passwords,\nand some of them are, quite frankly, embarrassing. The ten most commonly used passwords in 2019\nwere:\n\n 1. 123456\n 2. 123456789\n 3. qwerty\n 4. password\n 5. 111111\n 6. 12345678\n 7. abc123\n 8. 1234567\n 9. password1\n 10. 12345\n\nAlso commo\n\n the top row of a standard United\nStates keyboard).\n\nMany websites and other services try to protect their users from their own security ignorance by\nenforcing rules on passwords. Typically, these require certain lengths, or require the use of certain\ncharacters. More advanced systems may also deny the use of repeating characters or common words\nor sequences.",
+    "problem_description": "need to be implemented for all\nsome minimum standards, they will receive an email directing them to change their password within\ntwo weeks, or have their account disabled.\n\nYour management team has decided upon these rules for passwords (quick security disclaimer: these\nare not the actual rules currently used at Lockheed Martin):\n\n 1. Passwords must contain at least 8 characters.\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n\n 2. Passwords must contain at least one character from at least three of the following groups:\n a. Upperc\n b.\n c.\n d. Non-alphanumeric characters (!, @, #, $, etc.)\n 3. Passwords may not repeat the same character more than twice in a row.\n\nYour task is to write a\ndetermines if they are valid or not. Failure to meet even one of the rules listed above renders a\npassword invalid.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\nconsisting of one or more ASCII characters, representing a password.\n4\nPassw0rd\nPassword\nPa$$$w0rd\nP$w0rd",
+    "sample_output": "For each test case, your program must print a line containing the word VALID if the given password\nmeets all three of the given rules or INVALID if it does not.\nVALID\nINVALID\nINVALID\nINVALID\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,75 @@
+- www.lmquestacademy.com
+
+Problem 8: Pa$$w0rd
+
+Problem Background
+
+security experts go through leaked passwords to try and identify the most commonly used passwords,
+and some of them are, quite frankly, embarrassing. The ten most commonly used passwords in 2019
+were:
+
+ 1. 123456
+ 2. 123456789
+ 3. qwerty
+ 4. password
+ 5. 111111
+ 6. 12345678
+ 7. abc123
+ 8. 1234567
+ 9. password1
+ 10. 12345
+
+Also commo
+
+ the top row of a standard United
+States keyboard).
+
+Many websites and other services try to protect their users from their own security ignorance by
+enforcing rules on passwords. Typically, these require certain lengths, or require the use of certain
+characters. More advanced systems may also deny the use of repeating characters or common words
+or sequences.
+
+Problem Description
+
+need to be implemented for all
+some minimum standards, they will receive an email directing them to change their password within
+two weeks, or have their account disabled.
+
+Your management team has decided upon these rules for passwords (quick security disclaimer: these
+are not the actual rules currently used at Lockheed Martin):
+
+ 1. Passwords must contain at least 8 characters.
+
+ © 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmquestacademy.com
+
+ 2. Passwords must contain at least one character from at least three of the following groups:
+ a. Upperc
+ b.
+ c.
+ d. Non-alphanumeric characters (!, @, #, $, etc.)
+ 3. Passwords may not repeat the same character more than twice in a row.
+
+Your task is to write a
+determines if they are valid or not. Failure to meet even one of the rules listed above renders a
+password invalid.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+consisting of one or more ASCII characters, representing a password.
+4
+Passw0rd
+Password
+Pa$$$w0rd
+P$w0rd
+
+Sample Output
+For each test case, your program must print a line containing the word VALID if the given password
+meets all three of the given rules or INVALID if it does not.
+VALID
+INVALID
+INVALID
+INVALID
+
+ © 2020 Lockheed Martin Corporation. All Rights Reserved.

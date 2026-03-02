@@ -1,0 +1,85 @@
+{
+  "problemId": 342,
+  "year": 2024,
+  "slug": "which-is-larger",
+  "title": "Which is Larger",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "sorting",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 73.39,
+  "tokenCount": 151,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "list of at least two non-negative integers, separated by spaces."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L2 standard, score 5/15; legacy 3/4, 40 points) with tags [sorting, strings] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Negative numbers/sign handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 234: Which is Larger",
+    "problem_background": "but can you combine them in a way that makes them even larger?",
+    "problem_description": "Given a list of positive integers, determine the largest number that can be formed by concatenating\nthem together. For example, given 5, 12, and 4, the large",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with a\nlist of at least two non-negative integers, separated by spaces.\n5\n10 7 76 415\n1 3 5 7 9\n8 99 45 910\n3 5 2\n34 78 56 0 12 89 7",
+    "sample_output": "For each test case, your program must print the largest number that can be formed by concatenating\nall numbers in the given list.\n77641510\n97531\n99910845\n532\n897875634120\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 51,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

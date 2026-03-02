@@ -1,0 +1,82 @@
+{
+  "problemId": 32,
+  "year": 2015,
+  "slug": "csi",
+  "title": "CSI",
+  "difficultyLevel": "4",
+  "points": 45,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 86.94,
+  "tokenCount": 395,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "arrays-and-indexing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "e The longest common subsequence between the strings ABAFCDEF and BCFEDE is BCDE."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L2 standard, score 4/15; legacy 4/4, 45 points) with tags [strings] and secondary signals in [Data Management And Aggregation, Arrays And Indexing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 23: CSI",
+    "problem_background": "Last month Bobby reported to the police that someone broke into his house and stole his favorite pair\nof jeans. He was extremely distraught and asked the police to do whatever it takes to find the burglar.\nThe police looked for DNA samples from around the house. Luckily they found only one, and they\nbelieve it belongs to the burglar. Unfortunately, the police's database searching program is on the\nfritz so they want you to create a program to search their database of all the people in the town and\nfind the closest DNA match.",
+    "problem_description": "DNA samples are rarely perfect — parts of a sample could be missing or contaminated. Therefore, a\ndirect match is not usually found. The police use the \"longest common subsequence\" method to find\nthe most likely suspect. Two strings share a common subsequence if they have the same set of\nletters in the same order, but the letters in the subsequence do not necessarily have to be adjacent to\none another.\nFor example:\n\ne The string ABCDEFGHIJKALMNOPQRSTUVWXYZ has subsequences KNOT and MOW, but not\nPAT.\n\ne The longest common subsequence between the strings ABAFCDEF and BCFEDE is BCDE.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Astring representing the DNA sequence found by the police.\n\ne A positive number N representing the number of iterns in the town's database.\n\ne N lines, containing one item in the town's DNS database. Each item will be in the form\nNAME=DNA_STRING. The DNA sequence letters is made up of the letters A, C, G, and T\n(representing the four nucleotide bases found in DNA: A: Ademine, C: Cytosine, G: Guanine, T:\nThymine).\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n1\nTTTCAGTCTTCGAAACGT\n5\nDavid=ATGGCCATCGGGGTCGGCCGTCGCTGGC\nBobby=TTTCAGTCTTCGACGT\nBrian=TTGAATGGCGTCTGGCAAACTGGCTT\nJose=TTGACCATGACGT GCCCACTGGC\nKy le=TTGACCAGGGGAATAAACTTTCT",
+    "sample_output": "Your program's output should display the name of the person whose DNA was the closest match to\nthe sample according to the length of the longest subsequence algorithm. If the length of the longest\nsubsequence Is shared by two or more people, output the names in alphabetical order separated by\ncommas.\nBobby\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

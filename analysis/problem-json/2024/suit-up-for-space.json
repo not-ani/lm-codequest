@@ -1,0 +1,85 @@
+{
+  "problemId": 339,
+  "year": 2024,
+  "slug": "suit-up-for-space",
+  "title": "Suit Up for Space",
+  "difficultyLevel": "3",
+  "points": 60,
+  "tags": [
+    "algebra",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.04,
+  "tokenCount": 527,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "dates-and-time",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 26,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "United Launch Alliance, a joint venture between Lockheed Martin and Boeing, is working on"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 9/15; legacy 3/4, 60 points) with tags [algebra, lockheed-martin] and secondary signals in [Simulation And State, Dates And Time, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 26 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 232: Suit Up for Space",
+    "problem_background": "NASA has its sights on bringing astronauts back to the Moon with the Artemis missions, and\neventually onward to Mars. However, one of the greatest dangers that astronauts have to contend with\n nd other effects protect us from large\namounts of radiation constantly emitted by our sun and other sources throughout the universe. Away\nfrom these protections, however, this background cosmic radiation can quickly reach dangerous\nlevels, presenting a major health hazard for anyone venturing into the stars.",
+    "problem_description": "United Launch Alliance, a joint venture between Lockheed Martin and Boeing, is working on\ndeveloping new radiation shielding to be included in the walls of spacecraft and within as\nspacesuits to protect astronauts on future Mars missions. Researchers need to run some simulations\nto determine the level of protection offered by a variety of materials.\n\nEach material being tested is capable of blocking a certain amount of radiation based on the thickness\nof the material; thicker materials can block more radiation and will therefore increase the amount of\ntime an astronaut would be protected by that shield. Unfortunately, thicker materials also weigh and\ncost more, both important considerations when building a spacecraft.\n\nEach test case will provide you with a list of materials that can be used to construct a radiation shield,\n\nwith a list of scenarios the research team would like to consider. The team wants to know how long it\nwould take for an astronaut protected by the described shield in the described environment to reach\nthe maximum safe radiation dose of 50 millisieverts.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by spaces, representing:\n o M, the number of materials being tested, and\n o S, the number of scenarios in which to test those materials.\n • M lines, each containing the following information separated by spaces:\n o The name of a shield material, which will contain upper and/or lower-case letters, and\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n o A positive decimal, indicating the amount of radiation (in millisieverts) the material can\n offset per millimeter of thickness\n • S lines, each containing the following information separated by spaces:\n o The name of a material being tested, which will match one of the material names\n previously given,\n o A positive decimal, indicating the thickness of the material in millimeters, and\n o\n radiation in millisieverts per second\n1\n2 5\nLead 2\nSteel 1.1\nLead 2 5\nLead 4 7.5\nSteel 1 5.0\nSteel 1.5 12.5\nSteel 2.5 3.14",
+    "sample_output": "For each test case, your program must print a single line for each scenario presented in the test case,\ncontaining a decimal number (rounded to two decimal places and including any trailing zeroes)\nindicating the number of seconds at which an astronaut would receive the maximum safe radiation\ndose when protected by the indicated shield. In the event the shield is able to block all of the\n\n50.00\nInfinity\n12.82\n4.61\n128.21\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

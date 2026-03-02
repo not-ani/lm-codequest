@@ -1,0 +1,89 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+Problem 268: CDRL Delivery Date
+Difficulty: Hard
+Author: Adrienne McKee, Huntsville, Alabarna, United States
+Originally Published: Code Quest 2025
+Problem Background
+A Contract Data Requirements List (CDRL] is an item that is due to the customer by a certain date.
+Often these dates are a certain number of calendar days before or after the date of a certain event.
+Teams must know not only by which date the item is due to the customer, but because the end dates
+can fall on a weekend or holiday, the team must ensure the deliverable date is a valid workday.
+In order to ensure that all documents are delivered on time, Lockheed Martin Enterprise Operations Is
+developing a tool for planning out project deadlines, and your team has been asked to help.
+Problem Description
+Your program should calculate the date the CDRL is due, and if the date falls on a weekend (Saturday
+or Sunday] or holiday, the due date should be adjusted based on the following guidance. The CDRL will
+be due either before or after a designated date of an event. The date of the event and whether the
+CDRL Is due before or after that event is given as input.
+
+e |faCDRL due date is due after the event, and the due date falls on a weekend or holiday, you
+will need to adjust that date to be the closest non-holiday weekday after the previously
+calculated due date.
+
+e |faCDRL due date is due before the event, and the due date falls on a weekend or holiday, you
+will need to adjust that date to the closest non-holiday weekday before the previously
+calculated due date.
+
+e |faCDRL due date is calculated to be a holiday which also falls on a Saturday or Sunday, the
+holiday observance date will need to be treated as a holiday.
+
+o If a holiday falls on a Saturday, the holiday observance date will be the preceding Friday.
+
+o If a holiday falls on a Sunday, the holiday observance date will be the following Monday.
+Lockheed Martin has provided a list of holidays which are considered undeliverable dates. Some
+holiday dates are consistent every year, while others are dependent on a specific day in a month which
+may change every year. Since your program will be used going forward, your program must account
+for these different dates for any year. These holiday dates will need to be calculated dynamically
+during your program's runtime. All the CDRLs are related to contracts that involve employees from
+multiple different countries. So, holidays celebrated in a variety of countries are included in the list.
+Below is the list of holidays that need to be evaluated during your program's CDRL due date
+calculation.
+
+© 2025 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest’ Academy — https://Imcodequestacademy.com
+Commemoration Day of CAM October 15
+gato |e
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+e Aline with three values, separated by a space. The three values are defined as follows:
+o The date of the event in format YYYY/MM/DD.
+o The word “BEFORE” or “AFTER” in all capital letters, which represents if the CDRL is
+due before or after the event date.
+o Apositive integer, which represents the number of days before or after the event date
+that the CDRL Is due. 18
+2028/03/25 AFTER 71
+2025/10/03 BEFORE 104
+2028/04/22 AFTER 87
+2025/12/09 BEFORE 38
+2030/09/26 BEFORE 48
+2026/01/15 AFTER 100
+2028/09/28 AFTER 47
+2030/10/31 BEFORE 142
+2027/01/05 BEFORE 146
+2025/10/29 BEFORE 36
+Sample Output
+For each test case, your program must print the date the CDRL is due in the format YYYY/MM/DD. The
+month and day must contain two characters. If the CDRL date had to be adjusted due to being a
+weekend or holiday, print the adjusted due date with the word “ADJUSTED [+/-] ‘X’ DAY(S)” in all
+© 2025 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+From Lockheed Martin Code Quest’ Academy — https://Imcodequestacademy.com
+capital letters separated from the date by a space, where X is the number of days adjusted from the
+original calculated due date. If the date was only adjusted one day, state “DAY” rather than “DAYS”.
+2028/06/05 ADJUSTED + 1 DAY
+2025/06/28 ADJUSTED - 1 DAY
+2028/07/18
+2025/10/38 ADJUSTED - 2 DAYS
+2030/08/08 ADJUSTED - 1 DAY
+2026/04/27 ADJUSTED + 2 DAYS
+2028/11/14
+2030/06/11
+2026/08/12
+2025/09/23
+
+© 2025 Lockheed Martin Corporation. All Rights Reserved.

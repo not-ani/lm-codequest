@@ -1,0 +1,80 @@
+{
+  "problemId": 49,
+  "year": 2020,
+  "slug": "flower-power",
+  "title": "Flower Power",
+  "difficultyLevel": "4",
+  "points": 55,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 82.67,
+  "tokenCount": 318,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "times greater than the one before it. For example, the number 42 would be represented as:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 2/15; legacy 4/4, 55 points) with tags [strings] and secondary signals in [Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 10: Flower Power",
+    "problem_background": "looking at them using a different perspective. Maybe you could think of them as flowers!",
+    "problem_description": "digit of the number using its petals. Each flower can have a maximum of 8 petals, represented either\nby a pipe (|), dash (-), forward slash (/) or backslash (\\) based on its location around the flower. Petals\n\nof the p\n\n \\ \\| \\|/ \\|/\n 0 * 1 * 2 * 3 * 4 *-\n\n \\|/ \\|/ \\|/ \\|/\n 5 *- 6 *- 7 *- 8 -*-\n \\ |\\ /|\\ /|\\\n\nrepresented by multiple flowers. Moving from right to left, each flower will represent a value nine\ntimes greater than the one before it. For example, the number 42 would be represented as:\n\\|/ \\|/\n *- *-\n |\\\n\n 9, so represents 36 (4 * 9 = 36). The right flower is not multiplied\nat all, so represents 6. The two flowers added together represent our intended value of 42.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a positive integer to represent as one or more flowers.\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n3\n12345\n678\n90",
+    "sample_output": "For each test case, your program must print three lines of text containing the flower representation of\nthe provided number. Separate flowers with a single space. Remember, do not print any trailing\nwhitespace on any line; the symbol in the sample below is used to indicate where line breaks\noccur. (Most languages provide a function called trim() or strip() which can be used to remove excess\n\n\\ \\|/ \\|/ \\|/ \\|/←\n * *- -*- * *-←\n /|\\ /|\\ |\\←\n\\|/ \\|/ \\|/←\n-*- * *←\n/|\\←\n\\ \\←\n * * *←\n←\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,88 @@
+{
+  "problemId": 344,
+  "year": 2024,
+  "slug": "tracking-effort",
+  "title": "Tracking Effort",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "data-management",
+    "dates-times",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 92.8,
+  "tokenCount": 509,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "algebra-and-arithmetic",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 33,
+  "sampleOutputLines": 15,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "task throughout the day, by finding the difference between the start time of one task and the start time"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L4 hard, score 12/15; legacy 3/4, 65 points) with tags [data-management, dates-times, lockheed-martin] and secondary signals in [Data Management And Aggregation, Algebra And Arithmetic, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 33 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 236: Tracking Effort",
+    "problem_background": "Accurate timekeeping is important at major companies, and especially at Lockheed Martin. Every\nemployee is responsible for tracking what projects they work on, and for how long. This ensures that\nLockheed Martin can accurately bill their customers and create accurate estimates for future\nprojects. As part of your internship at Lockheed Martin, your manager has asked you to create an\napplication that can assist employees with accurately tracking their time.",
+    "problem_description": "Please note that this problem overrules the general guidelines for rounding numbers provided in\nthe Reference Materials.\n\nThe application you've been asked to create will have a series of buttons for each task an employee\nhas assigned. When an employee starts a task, they will click the corresponding button. The\napplication will then record the name of that task along with the time at which the button was clicked.\nAt the end of each workday, the employee can click an \"End Day\" button, which adds a final \"End Day\"\nentry to their time log. The application can then calculate how much time the employee spent on each\ntask throughout the day, by finding the difference between the start time of one task and the start time\nof the next (or the \"End Day\" entry).\n\nFor each task, you'll need to calculate the total amount of time worked on that task, rounded down to\nthe previous tenth of an hour in accordance with corporate policies (e.g. 59 minutes is 0.9 hours).",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, representing the number of unique tasks that will appear in\n the time log\n • One or more lines that contain the name of a task (consisting of upper- and lower-case letters\n and spaces), a pipe character (|), and a time in 24-hour HHMM format, representing the time at\n which that task was begun. Tasks may appear more than once, but will not repeat in\n consecutive entries.\n • A line containing the phrase \"End Day\", a pipe character (|), and the time (in 24-hour HHMM\n format) representing the time at which the employee stopped working.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n2\n3\nStudying|0700\nClass|0815\nStudying|0900\nSports|1100\nClass|1300\nStudying|1500\nEnd Day|1800\n5\nAnswering Emails|0700\nWriting SW|0730\nMeeting|0900\nWriting SW|0920\nMeeting|1000\nWriting SW|1030\nLunch|1200\nWriting SW|1300\nTesting SW|1500\nWriting SW|1700\nEnd Day|1800",
+    "sample_output": "For each test case, your program must print a list of tasks and the time spent on each of those tasks.\nEach task should be printed on a separate line in alphabetical order, in this format:\n\n • The name of the task\n • A dash (-)\n • The total time spent working on the task, rounded down to the previous tenth of an hour.\n Always print one decimal place, even if the decimal is zero.\nClass-2.7\nSports-2.0\nStudying-6.2\nAnswering Emails-0.5\nLunch-1.0\nMeeting-0.8\nTesting SW-2.0\nWriting SW-6.6\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 123,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

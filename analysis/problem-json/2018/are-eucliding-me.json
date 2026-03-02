@@ -1,0 +1,88 @@
+{
+  "problemId": 8,
+  "year": 2018,
+  "slug": "are-eucliding-me",
+  "title": "Are Eucliding Me?",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "recursion"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 86.06,
+  "tokenCount": 379,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "recursion-and-backtracking",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "number-theory",
+    "record-aggregation",
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 25,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Use pruning/memoization where possible; naive recursion can blow up quickly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "2. Subtract to obtain the difference between the two.",
+    "e Two integers separated by a single comma. Both numbers will be greater than or equal to 2,",
+    "and less than or equal to 1,000,000."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 6/15; legacy 3/4, 75 points) with tags [recursion] and secondary signals in [Recursion And Backtracking, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Number Theory, Record Aggregation, Recursion Backtracking using Array List, Hash Map, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Use pruning/memoization where possible; naive recursion can blow up quickly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 78: Are Eucliding Me?\nProblem Background ZS Vi Ya\nCoprime integers are used as values in some cryptographic algorithms ' ZN | SN Sh\nsuch as RSA. Two integers are coprime if their greatest common divisor y eae ae 4\n(GCD] is 1. There are many ways to calculate the GCD of two numbers. The\nGreek mathematician Euclid developed an algorithm, known today as the Euclidean algorithm or\nEuclid's algorithm, to calculate the GCD of two integers.",
+    "problem_background": "",
+    "problem_description": "There are many ways to implement this algorithm, and one way is using successive subtraction like\nthis:\nWhen you have a subtraction problem in the form A- B =C, the letter A is called the minuend, the\nletter B is called the subtrahend, and the letter C is called the difference. The following is a summary\nof each iteration of the algorithm:\n|. Always put the bigger number as the minuend and the smaller number as the subtrahend. If\nthey are equal, then their value is the GCD. If they are both 1, the numbers are coprime.\n2. Subtract to obtain the difference between the two.\n3. Use the subtrahend and the difference as the two numbers in the next iteration.\nThe following example shows how to get the GCD of 10 and 17:\nSubirahend\ni= 107\n10-753\ni ee\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Two integers separated by a single comma. Both numbers will be greater than or equal to 2,\nand less than or equal to 1,000,000.\n2\n10,17\n56,26",
+    "sample_output": "Your program should output the following:\ne For each iteration of Euclid's algorithm, print out the subtraction equation that results. Your\nlast equation should have a difference of 0.\ne At the end of each test case, indicate if the numbers are coprime or not by printing either\nCOPRIME or NOT COPRIME.\n17-10=7\n10-7=3\n7-3=4\n4-3=1\n3-1=2\n2-1=1\n1-1=0\nCOPRIME\n56-26=30\n30-26=4\n26-4=22\n22-4=18\n18-4=14\n14-4=10\n10-4=6\n6-4=2\n4-2=2\n2-2=0\nNOT COPRIME\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 62,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

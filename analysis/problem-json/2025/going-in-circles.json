@@ -1,0 +1,87 @@
+{
+  "problemId": 377,
+  "year": 2025,
+  "slug": "going-in-circles",
+  "title": "Going in Circles",
+  "difficultyLevel": "3",
+  "points": 55,
+  "tags": [
+    "arrays",
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 839,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 30,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Empty input or empty strings",
+    "Wrap-around behavior"
+  ],
+  "constraintSignals": [
+    "print the character located at the midpoint between the current read position and the last"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 9/15; legacy 3/4, 55 points) with tags [arrays, data-management, lockheed-martin] and secondary signals in [Arrays And Indexing, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 30 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Negative numbers/sign handling; Empty input or empty strings; Wrap-around behavior.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 262: Going in Circles",
+    "problem_background": "When you're watching a video on YouTube or some other website, your browser won't download the\nentire video at once; it'll only download a few seconds ahead of where you currently are. This process,\ncalled \"buffering,\" allows the video to continue playing for a short period, even if your internet\nconnection is briefly disrupted. Video buffering frequently makes use of a data structure called a\n\"circular buffer.\"\nCircular buffers have a fixed size and store data in a circular (wrap-around) pattern. These are often\nused where memory is limited, and where dynamically allocating memory [increasing memory usage\nas needed) isn't ideal. Circular buffers work by filling a pre-allocated array with data as it arrives. A\nmemory pointer keeps track of the \"start\" of the buffer; even though a circle doesn't have a start point,\nthe computer has to know where to begin reading data in the buffer when needed. As data is read\nfrom the buffer, it is removed, freeing up space for more data.\nSee the example below; in this diagram, the characters ABC D are stored into a circular buffer with a\nsize of 8. Two of these are then read and removed: A and B. The \"start\" pointer is then moved ahead to\nthe next unread character, C. Next, the characters EF G H1| J are stored; | and J wrap around to get\nplaced in A and B's now-vacant positions. Seven characters are then read; the pointer marking the\n\"start\" of the buffer also wraps around when it reaches the end of the array.\n\n'alpicip] | | | | [| jeje] { | | 213/¢/D/E/F/GiH Liat TT Tit",
+    "problem_description": "Your tearm is working on implementing a circular buffer for use with a VR flight simulator being built\nwith Lockheed Martin's Rotary and Mission Systems. The quality control team wants some tests built\nto demonstrate that the buffer algorithm works as intended. You need to create a program that can\naccept the following commands [which will be used in a script provided by the quality control team]\nand properly process them:\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\ne ADD - This command requires your program to add one or more characters to the buffer,\nstarting at the first empty position after the read position. If the buffer is or becomes full,\nexisting data should be overwritten in a circular manner, and the read position should be\nadvanced to the first position that was not overwritten.\n\ne CONSUME - This command requires your program to remove the specified number of\ncharacters from the buffer, starting with the character at the current read position. The read\nposition should be advanced to the position after the last character removed. If the number of\ncharacters to consume exceeds the number actually stored in the buffer, all characters are\nconsumed and the buffer will be emptied.\n\ne SHOW - This command requires your program to print some information about the current\nstate of the buffer. If the buffer contains an odd number of characters, your program should\nprint the character located at the midpoint between the current read position and the last\ncharacter within the buffer. If the buffer contains an even number of characters, your program\nshould print the two characters to either side of that midpoint. If the buffer is empty, your\nprogram should print \"Empty\". This command does not add or remove data from the buffer,\nand does not change the read position.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines:\n\ne Aline containing two positive integers separated by a space:\n\no N, representing the number of commands included in this test case\n\no S, representing the size of the circular buffer.\n\ne N lines each containing a single command and its arguments. The command and each\nargument (if any] will be separated by spaces. Possible commands and arguments include:\n\no ADD, which will be followed by one or more visible and printable ASCII characters [see\nthe US ASCII table in the reference information for examples; spaces will not be given as\narguments]\n\no CONSUME, which will be followed by a single non-negative integer\n\no SHOW, which has no arguments\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n2\n45\nADD ABC\nSHOW\nADD D\nSHOW\n96\nADD a bcd\nCONSUME 1\nSHOW\nCONSUME 4\nSHOW\nADDe f ghi\nSHOW\nADD j k 1\nSHOW",
+    "sample_output": "For each test case, your program must print the output from any SHOW commands received during\nthe test case. The result of each command should be printed on a separate line; when two characters\nmust be printed, print them in the order read and separated by a single space.\nB\nBC\nc\nEmpty\no\niJ\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

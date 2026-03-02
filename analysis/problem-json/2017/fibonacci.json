@@ -1,0 +1,85 @@
+{
+  "problemId": 46,
+  "year": 2017,
+  "slug": "fibonacci",
+  "title": "Fibonacci",
+  "difficultyLevel": "2",
+  "points": 55,
+  "tags": [
+    "recursion"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 79.22,
+  "tokenCount": 256,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 22,
+  "complexityTarget": "Use pruning/memoization where possible; naive recursion can blow up quickly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "determine the value. The number will be less than or equal to 90.",
+    "format <POSITION> = <VALUE>."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L3 tricky, score 9/15; legacy 2/4, 55 points) with tags [recursion] and secondary signals in [Simulation And State, Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Recursion Backtracking using Array List, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Use pruning/memoization where possible; naive recursion can blow up quickly. Estimated solve window is ~22 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 45: Fibonacci",
+    "problem_background": "The Fibonacci sequence is attributed to Italian mathematician Leonardo of Pisa. It is represented as a\nsequence of integers, starting with 0, 1 where every number after the first 2 is the sum of the two\npreceding numbers. The beginning of the Fibonacci sequence looks like...\n0,1, 1, 2, 3, 5, 8, 13, 21, 34...",
+    "problem_description": "Your task is to write a program which renders the nth number of the Fibonacci sequence. For\nexample if given an n value of 9, you are to return the 9th number of the sequence, which would be the\nnumber 21.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Asingle positive integer which represents the position in the sequence for which you are to\n\ndetermine the value. The number will be less than or equal to 90.\n7\n1\n5\n8\n11\n13\n21\n40",
+    "sample_output": "For each test case, your program should output one line containing the sequence position and the\nvalue of the integer at that position in the Fibonacci sequence. Each line of output should be in the\nformat <POSITION> = <VALUE>.\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n1=0\n5 =3\n8 = 13\n11 = 55\n13 = 144\n21 = 6765\n40 = 63245986\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 92,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

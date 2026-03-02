@@ -1,0 +1,88 @@
+{
+  "problemId": 125,
+  "year": 2017,
+  "slug": "under-pressure",
+  "title": "Under Pressure",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 92.44,
+  "tokenCount": 494,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "algebra-and-arithmetic",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "situated at its base [tank 2 is connected to tanks 1 and 3, and so on]. There is a valve between each",
+    "between the tanks, then the levels will eventually equalize.",
+    "at 4, 4,3, and 3. The fuel levels will equalize if we open the valves between tanks #2 and #3 and",
+    "between #4 and #1, as suggested by the following diagram:",
+    "characters long, containing at least 1 Letter.",
+    "e The second line starts with the number of basins N where 3 < N < 200, a space, and then N"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 8/15; legacy 4/4, 100 points) with tags [machine-learning] and secondary signals in [Machine Learning And Classification, Algebra And Arithmetic, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 58: Under Pressure",
+    "problem_background": "Launching rockets Is a tricky business. Each launch vehicle is required to be fueled at a launch site.",
+    "problem_description": "At our launch site, there are N identical large cylindrical tanks for storing fuel. The tanks are\narranged ina circle on level ground. Each tank is connected to its two neighbors by means of a pipe\nsituated at its base [tank 2 is connected to tanks 1 and 3, and so on]. There is a valve between each\nadjacent pair of tanks. All valves are initially closed. All the outlets and the pipes are at the same\nlevel and can hold a negligible amount of fuel.\nThe volume in any tank is determined by measuring the height of the surface of the fuel above the\nlevel of the top of the outlets. If all valves [or all valves but one] are opened so that fuel can flow\nbetween the tanks, then the levels will eventually equalize.\nConversely, if all tanks are initially at the same level, no valves need be opened to equalize the levels.\nThus it may be necessary to only open some of the valves to achieve this equalization result.\nFor example, consider the situation where we have N = 4 tanks, and the fuel level in these tanks starts\nat 4, 4,3, and 3. The fuel levels will equalize if we open the valves between tanks #2 and #3 and\nbetween #4 and #1, as suggested by the following diagram:\n#1 #2 #3 #4\nclosed open closed open\nto #4 to #1\nThus for this setup we need to open only two valves to achieve fuel equalization. Your Job is to write a\nprogram that will calculate the minimum number of valves that must be opened at a given launch site\nto equalize their fuel levels.\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne The first line contains a descriptive title, which is a string of letters or spaces no more than 200\ncharacters long, containing at least 1 Letter.\n\ne The second line starts with the number of basins N where 3 < N < 200, a space, and then N\nintegers in the range 0 to 99, separated by single spaces, representing the fuel levels in the\ntanks.\n\n2\nCape Canaveral Launch Site\n44433\nVandenberg Launch Site\n821122116",
+    "sample_output": "Output one line for each input scenario. The line consists of the first letter of each word In the\ndescriptive title in upper case, followed by a colon, a space, and then the minimum number of valves\nthat need to be opened to achieve equal heights in all tanks.\nCCLS: 2\nVLS: 5\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

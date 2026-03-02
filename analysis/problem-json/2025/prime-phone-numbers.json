@@ -1,0 +1,80 @@
+{
+  "problemId": 372,
+  "year": 2025,
+  "slug": "prime-phone-numbers",
+  "title": "Prime Phone Numbers",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 79.56,
+  "tokenCount": 262,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 3/15; legacy 2/4, 20 points) with tags [resource-packet] and secondary signals in [Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 257: Prime Phone Numbers",
+    "problem_background": "You have always been a big fan of prime numbers and their unique properties. Recently, you came up\nwith a fun challenge: take a list of phone numbers, split each one into three parts, and check if the\nnumbers are pairwise coprime.",
+    "problem_description": "A standard US phone number can be thought of as a triplet of two three-digit numbers and one four-\ndigit number - for example, (800) 634-5789, where a=800, b=634, c=5789. You will be given a series of\nphone numbers and your task is to check if the three numbers, a, b, and c, are pairwise coprime.\nTwo numbers are coprime, or relatively prime, if they share no common factors besides 1. A triple\n(three numbers a, b, c] is pairwise coprime if each of the pairs (a,b], {b,c}, and {a,c} are coprime. For\nexample, the set (8, 9, 11] is pairwise coprime, while (8, 9, 10) is not (8 and 10 share a common factor,\n2).",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a phone number in (XXX]YYY-ZZZZ format.\n4\n(123)456-7890\n(121)122-1235\n(345)678-9012\n(457)124-2255",
+    "sample_output": "For each test case, your program must print a single line containing the word \"TRUE\" if the set of\nnumbers represented by the phone number is pairwise coprime, or \"FALSE\" otherwise.\nFALSE\nTRUE\nFALSE\nTRUE\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

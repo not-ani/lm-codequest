@@ -1,0 +1,88 @@
+{
+  "problemId": 373,
+  "year": 2025,
+  "slug": "test-coverage",
+  "title": "Test Coverage",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 775,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "simulation-and-state",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 24,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "procedure for the subsystem and ensure that every requirement is covered by at least one test"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 9/15; legacy 3/4, 65 points) with tags [data-management, lockheed-martin] and secondary signals in [Sorting And Ordering, Simulation And State, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 24 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 258: Test Coverage",
+    "problem_background": "At Lockheed Martin, developing a good software product doesn't just require writing good code; it also\nneeds good design and good testing. A group of people may all have various ideas about what some\npiece of software should do and how it should work. Once they come to agreement on those details,\nthey eventually get documented as requirements in a formal document called a Software\nRequirements Specification. Each requirement is carefully written to avoid any confusion and receives\na unique identifier to make it easier to reference.\nBefore a system gets delivered - regardless of whether it's a calculator program or the software that\ndrives a massive rocket's launch system - every subsystem needs to be thoroughly tested to ensure\nthat it meets the requirements. Otherwise, you might wind up with a giant explosion or merely a\nbillion-dollar paperweight. To ensure that every requirement gets tested and there is nobody saying\n\"oops, must have forgot about that one\" 2 minutes after launch, the test procedures and their\nassociated requirements are all cross-referenced in a big spreadsheet called the Requirements\nTraceability Matrix.",
+    "problem_description": "Requirements for a launch computer on a rocket may look something like this:\n\ne LC-001: The launch computer shall stop the countdown if it has not received\nGO FOR LAUNCH status from the control tower when the countdown time reaches T-\n00:00:10.\n\ne LC-002: The launch computer shall initiate the launch sequence at T-00:00:00 if it has received\nGO_FOR_LAUNCH status from the control tower and its internal diagnostic status indicates no\nerrors.\n\ne LC-003: When the launch sequence has been initiated, the launch computer shall command\nthe engines to ignite.\n\n..And so on, and so on. As you can see, each requirement has a unique identifier, made up of a prefix\nand a number. In this example, those identifiers are LC-001, LC-002, LC-003. As noted above, each of\nthese requirements must be tested using a defined procedure. These test procedures each have their\nown identifiers: LCTP-001, LCTP-002, LCTP-003, and so on.\nThe Requirements Traceability Matrix indicates which test procedures] test which requirement(s]. A\nsingle test procedure might test multiple requirements. On the other hand, there might be multiple\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ntest procedures needed to test a single requirement. If a requirement number matches a test\nprocedure identifier, it is only a coincidence.\nThe Requirements Traceability Matrix for multiple subsystems will be given as input. Your program\nmust read in the list of requirement identifiers and the list of requirements covered by each test\nprocedure for the subsystem and ensure that every requirement is covered by at least one test\nprocedure. If any requirements are not covered by a test procedure, your program must print out\nthose requirement identifiers. If every requirement is covered by a test procedure, your program must\nprint out \"FULL COVERAGE\".",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing a positive integer, N, indicating the number of entries in the Requirements\nTraceability Matrix\ne Aline containing a list of requirement identifiers separated by commas. Each requirement\nidentifier will contain a prefix of letters and/or dashes, followed by a single integer which may\ninclude leading zeroes. These numbers may be presented in any order and may not represent\na contiguous set of numbers (requirements get added and removed all the time!].\ne N lines each containing an entry in the Requirements Traceability Matrix. Each entry will\ninclude the following information, separated by commas:\n\no Atest identifier, which will contain a prefix of letters and/or dashes, followed by a single\ninteger which may include leading zeroes. The prefix will not match that of any\nrequirement in the same test case. Numbers may be presented in any order and may\nnot represent a contiguous set of numbers.\n\no One or more requirement identifiers from the list previously given.\n\n2\n1\nLC-001,LC-903,LC-002,LC-015,LC-105\nLCTP-002,LC-003,LC-001\n3\nMC-515 ,MC-616,MC-007 ,MC-@09 ,MC-112\nMCTP-@01,MC-@@7,MC-112\nMCTP-005,MC-515\nMCTP-@98,MC-616,MC-009",
+    "sample_output": "For each test case, your program must print the requirement identifiers that are not covered by a test\nprocedure, separated by commas. Print requirement identifiers in default string ordering [that is,\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nsorted according to the ordering given by the US ASCII table in the reference materials). If all\nrequirements are covered by a test procedure, your program must print FULL COVERAGE.\nLC-@02,LC-015,LC-105\nFULL COVERAGE\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 93,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

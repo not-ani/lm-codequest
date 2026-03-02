@@ -1,0 +1,108 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+Problem 218: Lost in the Mail
+Difficulty: Hard
+Author: Ben Fenton, Ampthill, Reddings Wood, United Kingdom
+Originally Published: Code Quest 2023
+Problem Background
+System Solutions, a division within Lockheed Martin Rotary and Mission Systems, helps to run postal
+sorting machines that sort around V% of the world’s postal mail every day. They provide services to
+companies such as the United States Postal Service [USPS], Royal Mail, and PostNord.
+Systems like these use various methods to track and correctly sort mail so it gets to the correct
+recipient. In the US, a system called intelligent mail barcode [IMb] is used to track all letter-based
+mail using a barcode which the sorting machines translate to route the post accordingly. This barcode
+system uses a series of long and short bars to encode information about who is sending some mall,
+what is being sent, how to send it, and where it’s going.
+eT ete athe til at ee
+Problem Description
+You are a Lockheed Martin Engineer working with USPS on a new mail sorting system using a new
+version of the IMb system. You have been tasked with writing the program to translate the decoded
+barcode from the 27-digit payload into the data elements the system needs to route the letter to the
+correct recipient. The data payload Is split into several elements, as described below:
+e Digits 1-18: Tracking code, which can be broken down further as follows:
+o Digits 1-3: Service type identifier; for this problem, this will be one of these values:
+= 042 or 261 - Standard Class Mail
+# 040 or 300 - First Class Mail
+= 710 or 712 - Priority Mail
+o Digits 4-9: Mailer ID Code, which uniquely identifies the sender
+o Digits 10-18: Serial Number, which uniquely identifies the mail being sent
+e Digits 19-27: Routing code, which can be broken down further as follows:
+o Digits 19-23: A five-digit ZIP code
+o Digits 24-27: A four-digit ZIP+4 extension code
+This payload data is concatenated into a single 27-digit number; for example, a company with the
+mailer ID “123456” might generate the following payload for something they intend send via first-class
+mail to Lockheed Martin headquarters in Bethesda, Maryland:
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+040 123456 123456789 20817 1803
+This number is then encoded into a 48-character string used to generate the barcode itself, using the
+following process:
+1. Start with a value of 100,001
+2. Add the 9-digit routing code to that value
+3. Multiply the value by 50
+4. For each of the 18 digits in the tracking code, from left to right, multiply the value by 10, then
+add that digit of the tracking code.
+5. Convert the resulting value into a binary number
+6. Add leading 0's to bring the binary value to a length of 96 bits
+7. For each pair of bits in the binary value, from left to right, identify the resulting barcode
+character as shown in the table below:
+Binary Value ee
+Decimal Value —~|0=d|S
+Full Bar
+FTextRepresentatin [tT =i AY >
+This will result in a barcode consisting of 48 bars. This would be printed on envelopes using the
+barcode characters shown above, but for this problem, we'll represent these bars with the letters
+shown in the “Text Representation” row. The example payload given above will result in the barcode:
+TDTADDAAFDDFAFFFFDDADFTAADATTFTAFTAAATADATFATAAA
+PPP Ly Poorceel FU UPL TALL
+Your task is to write a program which reads a series of the new |Mb barcodes, decodes them, and
+compiles a set of statistics regarding the mail identified by those barcodes.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+e Aline containing a single positive integer, X, representing the number of barcodes to be read in
+this test case
+e Xlines, each containing a single 48-character string containing the letters A, D, F, and/or T,
+representing each of the barcodes to be read
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+1
+5
+TDTADDAAFDDF AF FFFDDADFTAADATTFTAFTAAATADAT FATAAA
+DTTADAFFTTFTDFDTFAAADAAFATATAFFTFTFFDDDATTDTDFTA
+TFAATTFTAFTAFAAADF DAAFAF FDDADDTTTFTTTDFFFFTAFDAA
+AFDDFFDAFATATATTTFTFTTFFTAFFTFFAAAFADATTTAFTTTDA
+TDTADDAAFDDFAFFFFFTFTTAAFFFFFADFTDTFFAADFTFDTTDA
+Sample Output
+For each test case, your program must print six lines of output:
+
+e Aline containing the text “Packages Sorted: #” where # is the number of barcodes processed
+
+e Aline containing the text “Standard Class: #” where # is the number of standard-class
+packages Included in the test case
+
+e Aline containing the text “First Class: #” where # is the number of first-class packages
+included in the test case
+
+e Aline containing the text “Priority Mail: #” where # is the number of priority mail packages
+included in the test case
+
+e Aline containing the text “Most frequent mailer ID: #” where # is the six-digit mailer ID that
+occurred most frequently amongst the processed barcodes. In the event of a tie, list the mailer
+ID that appeared first in the list of barcodes.
+
+e Aline containing the text “Most frequent ZIP code: #” where # is the five-digit ZIP code that
+occurred most frequently amongst the processed barcodes. In the event of a tie, list the ZIP
+code that appeared first in the list of barcodes.
+
+Packages Sorted: 5
+Standard Class: 1
+First Class: 2
+Priority Mail: 2
+Most frequent mailer ID: 123456
+Most frequent ZIP code: 20817
+© 2023 Lockheed Martin Corporation. All Rights Reserved.

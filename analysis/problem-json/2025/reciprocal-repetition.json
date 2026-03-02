@@ -1,0 +1,79 @@
+{
+  "problemId": 379,
+  "year": 2025,
+  "slug": "reciprocal-repetition",
+  "title": "Reciprocal Repetition",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.06,
+  "tokenCount": 343,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "positive integer between 2 and 100 inclusive."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 3/15; legacy 3/4, 40 points) with tags [algebra] and secondary signals in [Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 264: Reciprocal Repetition",
+    "problem_background": "Any time you calculate the reciprocal of a number (divide 1 by that number], you're going to get a\ndecimal value. What's interesting about that decimal value, is that it will eventually start to repeat\nitself. For example, if you divide 1 by 3, you get 0.333333333.... Those 3's will never stop repeating\nthemselves. Sometimes this repetition can include multiple numbers; dividing 1 by 7 results in\n0.142857142857142857.... Here, the repeating group is 142857. Another way to write this number Is\n0.142857; the bar over those numbers indicates that they repeat indefinitely. Even if a number doesn't\nappear to repeat indefinitely, as with 1/10 = 0.1, it still has a repeating group of 0; 0.10. We just\ntypically ignore the extra zeroes.",
+    "problem_description": "Let's write a program to calculate the repeating portion of several reciprocal numbers. Given an\ninteger value, you will need to calculate the reciprocal of that number, then identify the repeating\ngroup of that reciprocal as shown above.\nWARNING: Computers are notoriously bad about storing decimal numbers in their memory.\nComputers store numbers In a binary format, and this can cause inaccuracies when working with\ndecimal numbers. We strongly recommend that you do not rely on simple division to create your\nreciprocals. Using long division will be more likely to yield accurate numbers and avoid wrong\nanswers.\n0 2 5 0\n4)1. 0 0 O\n- 8\n2 O\n- 2 0\n0\n- 0\n0",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line containing a\npositive integer between 2 and 100 inclusive.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n3\n7\n10",
+    "sample_output": "For each test case, your program must print a single line containing the repeating group of the\nreciprocal of the given number.\n3\n142857\n(2)\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

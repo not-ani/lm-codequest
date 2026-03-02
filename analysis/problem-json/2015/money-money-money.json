@@ -1,0 +1,89 @@
+{
+  "problemId": 86,
+  "year": 2015,
+  "slug": "money-money-money",
+  "title": "Money, Money, Money",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 86.22,
+  "tokenCount": 382,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "graph-search",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 19,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 22,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "<PER_CAPITA_INCOME> <YEAR>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 10/15; legacy 2/4, 20 points) with tags [sorting] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 19 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search, Sorting Ordering using Array List, Graph Adjacency List, Queue Or Stack, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~22 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 15: Money, Money, Money!",
+    "problem_background": "Ifa city or a country wants to measure how much income its residents have, one such measure Is\ncalled \"Per Capita Income.\" Per capita income, also known as income per person, is the average\nincome of the people in an economic unit such as a country or city. It is calculated by taking a measure\nof all sources of income in the aggregate [such as GDP or Gross National Income] and dividing it by\nthe total population.",
+    "problem_description": "Besides just knowing the per capita income for a given point in time, it is useful to look at the trend of\nper capita income over a period of time to diagnose the economic health of an area. This is where you\ncome in. You have been asked to create a program that will graph the per capita income of a region\nover time.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Astring representing the name of the region.\ne A positive integer, N, representing the number of data points for the region.\ne N lines, each containing two space separated numbers representing a single data point for the\nregion in the following form:\n<PER_CAPITA_INCOME> <YEAR>\nWhere PER_CAPITA_INCOME is a dollar amount that will have two decimal places and year is a\nfour digit year. Each data point will have a distinct year.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n1\nUSA\n5\n15777.0 1993\n28829.0 2013\n4141.0 1973\n23276.0 2003\n9494.0 1983",
+    "sample_output": "Your program should output a horizontal bar graph of the data for each region. The first line of each\nregion's output should be the name of the region followed by a colon. The next N lines should be the\ndata points for that region sorted ascending by their year. Each line should contain the year followed\nby a space followed by some number of asterisks. Each asterisk should correspond to $1000, which\nmeans you will need to round the per capita income to the nearest thousand dollars.\nUSA:\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

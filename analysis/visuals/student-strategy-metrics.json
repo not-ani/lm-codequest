@@ -1,0 +1,2107 @@
+{
+  "generatedAt": "2026-03-02T20:32:43.291920+00:00",
+  "dataset": {
+    "problemCount": 264,
+    "yearRange": [
+      2015,
+      2025
+    ],
+    "avgMinutes": 33.9
+  },
+  "pointModel": {
+    "version": "v2-2022-anchor-2026-tail",
+    "guess": {
+      "2026_problem_11": 30
+    }
+  },
+  "difficultyModel": {
+    "version": "v1-qualitative-pdase",
+    "levels": {
+      "1": "quick-win",
+      "2": "standard",
+      "3": "tricky",
+      "4": "hard",
+      "5": "brutal"
+    }
+  },
+  "strategyScope": {
+    "excludedYears": [
+      2019
+    ],
+    "official2022Count": 25
+  },
+  "topTopics": [
+    [
+      "algebra-and-arithmetic",
+      59
+    ],
+    [
+      "strings-and-text-processing",
+      53
+    ],
+    [
+      "cryptography-and-encoding",
+      28
+    ],
+    [
+      "simulation-and-state",
+      27
+    ],
+    [
+      "sorting-and-ordering",
+      23
+    ],
+    [
+      "dates-and-time",
+      17
+    ],
+    [
+      "data-management-and-aggregation",
+      16
+    ],
+    [
+      "recursion-and-backtracking",
+      14
+    ]
+  ],
+  "topPatterns": [
+    [
+      "date-time-arithmetic",
+      90
+    ],
+    [
+      "direct-implementation",
+      68
+    ],
+    [
+      "sorting-ordering",
+      48
+    ],
+    [
+      "record-aggregation",
+      47
+    ],
+    [
+      "binary-bit-logic",
+      28
+    ],
+    [
+      "encoding-decoding",
+      27
+    ],
+    [
+      "graph-search",
+      25
+    ],
+    [
+      "grid-simulation",
+      22
+    ]
+  ],
+  "extractionMix": {
+    "ocr_tesseract": 138,
+    "pdftotext": 126
+  },
+  "parsingMix": {
+    "low": 92,
+    "medium": 171,
+    "high": 1
+  },
+  "debugMix": {
+    "low": 161,
+    "medium": 101,
+    "high": 2
+  },
+  "yearRanges": {
+    "2015": {
+      "primary": {
+        "start": 11,
+        "end": 14,
+        "length": 4,
+        "points": 185,
+        "minutes": 190,
+        "roi": 0.9736842105263158,
+        "difficulty_counts": {
+          "3": 3,
+          "4": 1
+        },
+        "point_counts": {
+          "50": 1,
+          "55": 1,
+          "60": 1,
+          "20": 1
+        }
+      },
+      "secondary": {
+        "start": 4,
+        "end": 7,
+        "length": 4,
+        "points": 145,
+        "minutes": 165,
+        "roi": 0.8787878787878788,
+        "difficulty_counts": {
+          "2": 3,
+          "3": 1
+        },
+        "point_counts": {
+          "25": 1,
+          "35": 1,
+          "45": 1,
+          "40": 1
+        }
+      }
+    },
+    "2016": {
+      "primary": {
+        "start": 11,
+        "end": 14,
+        "length": 4,
+        "points": 210,
+        "minutes": 149,
+        "roi": 1.4093959731543624,
+        "difficulty_counts": {
+          "3": 1,
+          "4": 3
+        },
+        "point_counts": {
+          "55": 1,
+          "25": 1,
+          "60": 1,
+          "70": 1
+        }
+      },
+      "secondary": {
+        "start": 7,
+        "end": 10,
+        "length": 4,
+        "points": 180,
+        "minutes": 153,
+        "roi": 1.1764705882352942,
+        "difficulty_counts": {
+          "2": 1,
+          "3": 3
+        },
+        "point_counts": {
+          "50": 1,
+          "25": 1,
+          "65": 1,
+          "40": 1
+        }
+      }
+    },
+    "2017": {
+      "primary": {
+        "start": 11,
+        "end": 15,
+        "length": 5,
+        "points": 300,
+        "minutes": 143,
+        "roi": 2.097902097902098,
+        "difficulty_counts": {
+          "2": 5
+        },
+        "point_counts": {
+          "40": 1,
+          "50": 1,
+          "65": 1,
+          "70": 1,
+          "75": 1
+        }
+      },
+      "secondary": {
+        "start": 19,
+        "end": 23,
+        "length": 5,
+        "points": 440,
+        "minutes": 217,
+        "roi": 2.0276497695852536,
+        "difficulty_counts": {
+          "3": 3,
+          "4": 1,
+          "5": 1
+        },
+        "point_counts": {
+          "75": 1,
+          "80": 1,
+          "100": 2,
+          "85": 1
+        }
+      }
+    },
+    "2018": {
+      "primary": {
+        "start": 20,
+        "end": 23,
+        "length": 4,
+        "points": 345,
+        "minutes": 144,
+        "roi": 2.3958333333333335,
+        "difficulty_counts": {
+          "3": 4
+        },
+        "point_counts": {
+          "100": 1,
+          "75": 1,
+          "80": 1,
+          "90": 1
+        }
+      },
+      "secondary": {
+        "start": 13,
+        "end": 17,
+        "length": 5,
+        "points": 285,
+        "minutes": 135,
+        "roi": 2.111111111111111,
+        "difficulty_counts": {
+          "2": 5
+        },
+        "point_counts": {
+          "70": 1,
+          "35": 1,
+          "40": 1,
+          "55": 1,
+          "85": 1
+        }
+      }
+    },
+    "2020": {
+      "primary": {
+        "start": 7,
+        "end": 11,
+        "length": 5,
+        "points": 185,
+        "minutes": 143,
+        "roi": 1.2937062937062938,
+        "difficulty_counts": {
+          "2": 4,
+          "3": 1
+        },
+        "point_counts": {
+          "25": 2,
+          "40": 1,
+          "45": 1,
+          "50": 1
+        }
+      },
+      "secondary": {
+        "start": 1,
+        "end": 4,
+        "length": 4,
+        "points": 120,
+        "minutes": 119,
+        "roi": 1.0084033613445378,
+        "difficulty_counts": {
+          "1": 2,
+          "2": 2
+        },
+        "point_counts": {
+          "30": 1,
+          "55": 1,
+          "15": 1,
+          "20": 1
+        }
+      }
+    },
+    "2021": {
+      "primary": {
+        "start": 20,
+        "end": 23,
+        "length": 4,
+        "points": 490,
+        "minutes": 203,
+        "roi": 2.413793103448276,
+        "difficulty_counts": {
+          "3": 1,
+          "4": 3
+        },
+        "point_counts": {
+          "150": 1,
+          "75": 1,
+          "135": 1,
+          "130": 1
+        }
+      },
+      "secondary": {
+        "start": 25,
+        "end": 28,
+        "length": 4,
+        "points": 370,
+        "minutes": 182,
+        "roi": 2.032967032967033,
+        "difficulty_counts": {
+          "4": 4
+        },
+        "point_counts": {
+          "65": 1,
+          "110": 1,
+          "140": 1,
+          "55": 1
+        }
+      }
+    },
+    "2022": {
+      "primary": {
+        "start": 20,
+        "end": 23,
+        "length": 4,
+        "points": 335,
+        "minutes": 187,
+        "roi": 1.7914438502673797,
+        "difficulty_counts": {
+          "4": 4
+        },
+        "point_counts": {
+          "100": 1,
+          "85": 1,
+          "130": 1,
+          "20": 1
+        }
+      },
+      "secondary": {
+        "start": 13,
+        "end": 17,
+        "length": 5,
+        "points": 385,
+        "minutes": 218,
+        "roi": 1.7660550458715596,
+        "difficulty_counts": {
+          "3": 5
+        },
+        "point_counts": {
+          "110": 1,
+          "90": 1,
+          "25": 1,
+          "60": 1,
+          "100": 1
+        }
+      }
+    },
+    "2023": {
+      "primary": {
+        "start": 12,
+        "end": 15,
+        "length": 4,
+        "points": 330,
+        "minutes": 166,
+        "roi": 1.9879518072289157,
+        "difficulty_counts": {
+          "3": 4
+        },
+        "point_counts": {
+          "75": 1,
+          "100": 1,
+          "130": 1,
+          "25": 1
+        }
+      },
+      "secondary": {
+        "start": 22,
+        "end": 25,
+        "length": 4,
+        "points": 300,
+        "minutes": 169,
+        "roi": 1.7751479289940828,
+        "difficulty_counts": {
+          "4": 4
+        },
+        "point_counts": {
+          "30": 1,
+          "85": 1,
+          "75": 1,
+          "110": 1
+        }
+      }
+    },
+    "2024": {
+      "primary": {
+        "start": 17,
+        "end": 21,
+        "length": 5,
+        "points": 410,
+        "minutes": 226,
+        "roi": 1.8141592920353982,
+        "difficulty_counts": {
+          "4": 5
+        },
+        "point_counts": {
+          "65": 1,
+          "100": 1,
+          "5": 1,
+          "110": 1,
+          "130": 1
+        }
+      },
+      "secondary": {
+        "start": 8,
+        "end": 11,
+        "length": 4,
+        "points": 245,
+        "minutes": 162,
+        "roi": 1.5123456790123457,
+        "difficulty_counts": {
+          "2": 1,
+          "3": 3
+        },
+        "point_counts": {
+          "30": 1,
+          "75": 1,
+          "55": 1,
+          "85": 1
+        }
+      }
+    },
+    "2025": {
+      "primary": {
+        "start": 19,
+        "end": 22,
+        "length": 4,
+        "points": 360,
+        "minutes": 186,
+        "roi": 1.935483870967742,
+        "difficulty_counts": {
+          "3": 1,
+          "4": 3
+        },
+        "point_counts": {
+          "70": 1,
+          "85": 1,
+          "130": 1,
+          "75": 1
+        }
+      },
+      "secondary": {
+        "start": 15,
+        "end": 18,
+        "length": 4,
+        "points": 220,
+        "minutes": 129,
+        "roi": 1.7054263565891472,
+        "difficulty_counts": {
+          "3": 4
+        },
+        "point_counts": {
+          "110": 1,
+          "25": 2,
+          "60": 1
+        }
+      }
+    }
+  },
+  "recentStrategy": {
+    "2021": {
+      "difficulty_counter": {
+        "1": 6,
+        "2": 4,
+        "3": 10,
+        "4": 8,
+        "5": 1
+      },
+      "first10_diff_counter": {
+        "1": 6,
+        "2": 4
+      },
+      "first10_roi": 1.147,
+      "first10_150": {
+        "points": 85,
+        "minutes": 122,
+        "solved": [
+          {
+            "year": 2021,
+            "slug": "bigger-is-better",
+            "title": "Bigger is Better",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "sorting-and-ordering",
+            "patterns": [
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 1
+          },
+          {
+            "year": 2021,
+            "slug": "go-for-two",
+            "title": "Go For Two",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "sports-and-game-logic",
+            "patterns": [
+              "record-aggregation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 2
+          },
+          {
+            "year": 2021,
+            "slug": "thats-odd",
+            "title": "That's Odd",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 15,
+            "minutes": 15,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "number-theory"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 3
+          },
+          {
+            "year": 2021,
+            "slug": "dot-dot-dot",
+            "title": "Dot Dot Dot",
+            "legacy_difficulty": 3,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 25,
+            "minutes": 31,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 4
+          },
+          {
+            "year": 2021,
+            "slug": "phonebook",
+            "title": "Phonebook",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 1,
+            "difficulty_d": 0,
+            "points": 10,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 5
+          },
+          {
+            "year": 2021,
+            "slug": "confusing-conversions",
+            "title": "Confusing Conversions",
+            "legacy_difficulty": 3,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 0,
+            "points": 25,
+            "minutes": 31,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 6
+          }
+        ],
+        "count": 6
+      },
+      "optimal_150": {
+        "points": 365,
+        "minutes": 147,
+        "selected": [
+          {
+            "year": 2021,
+            "slug": "normal-math",
+            "title": "Normal Math",
+            "legacy_difficulty": 3,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 0,
+            "points": 75,
+            "minutes": 35,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 9
+          },
+          {
+            "year": 2021,
+            "slug": "threes-company",
+            "title": "Three's Company",
+            "legacy_difficulty": 4,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 7,
+            "difficulty_d": 0,
+            "points": 150,
+            "minutes": 56,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 20
+          },
+          {
+            "year": 2021,
+            "slug": "the-last-place-you-look",
+            "title": "The Last Place You Look",
+            "legacy_difficulty": 4,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 10,
+            "difficulty_d": 1,
+            "points": 140,
+            "minutes": 56,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "date-time-arithmetic",
+              "grid-simulation",
+              "sorting-ordering"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 27
+          }
+        ],
+        "difficulty_counts": {
+          "2": 1,
+          "3": 1,
+          "4": 1
+        }
+      },
+      "front_queue": [
+        {
+          "year": 2021,
+          "slug": "normal-math",
+          "title": "Normal Math",
+          "legacy_difficulty": 3,
+          "difficulty": 2,
+          "difficulty_label": "standard",
+          "difficulty_score": 4,
+          "difficulty_d": 0,
+          "points": 75,
+          "minutes": 35,
+          "primary_topic": "algebra-and-arithmetic",
+          "patterns": [
+            "direct-implementation"
+          ],
+          "parsing": "medium",
+          "impl": "medium",
+          "debug": "low",
+          "extraction": "pdftotext",
+          "rank": 9
+        }
+      ],
+      "back_queue": [
+        {
+          "year": 2021,
+          "slug": "threes-company",
+          "title": "Three's Company",
+          "legacy_difficulty": 4,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 7,
+          "difficulty_d": 0,
+          "points": 150,
+          "minutes": 56,
+          "primary_topic": "simulation-and-state",
+          "patterns": [
+            "date-time-arithmetic"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 20
+        },
+        {
+          "year": 2021,
+          "slug": "the-last-place-you-look",
+          "title": "The Last Place You Look",
+          "legacy_difficulty": 4,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 10,
+          "difficulty_d": 1,
+          "points": 140,
+          "minutes": 56,
+          "primary_topic": "cryptography-and-encoding",
+          "patterns": [
+            "date-time-arithmetic",
+            "grid-simulation",
+            "sorting-ordering"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 27
+        }
+      ],
+      "milestones": {
+        "60": 150,
+        "90": 185,
+        "120": 290,
+        "150": 365
+      }
+    },
+    "2022": {
+      "difficulty_counter": {
+        "1": 4,
+        "2": 4,
+        "3": 10,
+        "4": 7
+      },
+      "first10_diff_counter": {
+        "1": 4,
+        "2": 4,
+        "3": 2
+      },
+      "first10_roi": 1.254,
+      "first10_150": {
+        "points": 160,
+        "minutes": 122,
+        "solved": [
+          {
+            "year": 2022,
+            "slug": "leak-loss",
+            "title": "Leak Loss",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 0,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 1
+          },
+          {
+            "year": 2022,
+            "slug": "null-cipher",
+            "title": "Null Cipher",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 0,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "date-time-arithmetic",
+              "encoding-decoding"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 2
+          },
+          {
+            "year": 2022,
+            "slug": "special-treatment",
+            "title": "Special Treatment",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 1,
+            "difficulty_d": 0,
+            "points": 15,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 3
+          },
+          {
+            "year": 2022,
+            "slug": "counting-out-rhyme",
+            "title": "Counting-out Rhyme",
+            "legacy_difficulty": 3,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 1,
+            "difficulty_d": 0,
+            "points": 45,
+            "minutes": 31,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 4
+          },
+          {
+            "year": 2022,
+            "slug": "find-the-missing-sensor",
+            "title": "Find the Missing Sensor",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 1,
+            "points": 25,
+            "minutes": 15,
+            "primary_topic": "sorting-and-ordering",
+            "patterns": [
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 5
+          },
+          {
+            "year": 2022,
+            "slug": "codebreaker-returned",
+            "title": "Codebreaker Returned",
+            "legacy_difficulty": 3,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 65,
+            "minutes": 31,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "encoding-decoding",
+              "frequency-counting"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 6
+          }
+        ],
+        "count": 6
+      },
+      "optimal_150": {
+        "points": 305,
+        "minutes": 139,
+        "selected": [
+          {
+            "year": 2022,
+            "slug": "codebreaker-returned",
+            "title": "Codebreaker Returned",
+            "legacy_difficulty": 3,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 65,
+            "minutes": 31,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "encoding-decoding",
+              "frequency-counting"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 6
+          },
+          {
+            "year": 2022,
+            "slug": "the-daily-grind",
+            "title": "The Daily Grind",
+            "legacy_difficulty": 4,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 7,
+            "difficulty_d": 1,
+            "points": 110,
+            "minutes": 52,
+            "primary_topic": "dates-and-time",
+            "patterns": [
+              "binary-bit-logic",
+              "date-time-arithmetic",
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "high",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 13
+          },
+          {
+            "year": 2022,
+            "slug": "take-me-out-to-the-state-machine",
+            "title": "Take Me Out to the State Machine",
+            "legacy_difficulty": 4,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 12,
+            "difficulty_d": 2,
+            "points": 130,
+            "minutes": 56,
+            "primary_topic": "sports-and-game-logic",
+            "patterns": [
+              "date-time-arithmetic",
+              "record-aggregation",
+              "state-machine-simulation"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 22
+          }
+        ],
+        "difficulty_counts": {
+          "2": 1,
+          "3": 1,
+          "4": 1
+        }
+      },
+      "front_queue": [
+        {
+          "year": 2022,
+          "slug": "codebreaker-returned",
+          "title": "Codebreaker Returned",
+          "legacy_difficulty": 3,
+          "difficulty": 2,
+          "difficulty_label": "standard",
+          "difficulty_score": 6,
+          "difficulty_d": 1,
+          "points": 65,
+          "minutes": 31,
+          "primary_topic": "cryptography-and-encoding",
+          "patterns": [
+            "encoding-decoding",
+            "frequency-counting"
+          ],
+          "parsing": "low",
+          "impl": "medium",
+          "debug": "low",
+          "extraction": "pdftotext",
+          "rank": 6
+        }
+      ],
+      "back_queue": [
+        {
+          "year": 2022,
+          "slug": "the-daily-grind",
+          "title": "The Daily Grind",
+          "legacy_difficulty": 4,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 7,
+          "difficulty_d": 1,
+          "points": 110,
+          "minutes": 52,
+          "primary_topic": "dates-and-time",
+          "patterns": [
+            "binary-bit-logic",
+            "date-time-arithmetic",
+            "sorting-ordering"
+          ],
+          "parsing": "low",
+          "impl": "high",
+          "debug": "low",
+          "extraction": "pdftotext",
+          "rank": 13
+        },
+        {
+          "year": 2022,
+          "slug": "take-me-out-to-the-state-machine",
+          "title": "Take Me Out to the State Machine",
+          "legacy_difficulty": 4,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 12,
+          "difficulty_d": 2,
+          "points": 130,
+          "minutes": 56,
+          "primary_topic": "sports-and-game-logic",
+          "patterns": [
+            "date-time-arithmetic",
+            "record-aggregation",
+            "state-machine-simulation"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 22
+        }
+      ],
+      "milestones": {
+        "60": 130,
+        "90": 195,
+        "120": 240,
+        "150": 305
+      }
+    },
+    "2023": {
+      "difficulty_counter": {
+        "1": 2,
+        "2": 8,
+        "3": 8,
+        "4": 7
+      },
+      "first10_diff_counter": {
+        "1": 2,
+        "2": 8
+      },
+      "first10_roi": 1.218,
+      "first10_150": {
+        "points": 95,
+        "minutes": 118,
+        "solved": [
+          {
+            "year": 2023,
+            "slug": "finding-nimo",
+            "title": "Finding Nimo",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 1,
+            "difficulty_d": 0,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 1
+          },
+          {
+            "year": 2023,
+            "slug": "the-bottom-line",
+            "title": "The Bottom Line",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 2,
+            "difficulty_d": 0,
+            "points": 10,
+            "minutes": 15,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 2
+          },
+          {
+            "year": 2023,
+            "slug": "illegal-input",
+            "title": "Illegal Input",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 5,
+            "difficulty_d": 1,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "record-aggregation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 3
+          },
+          {
+            "year": 2023,
+            "slug": "detecting-multipaction",
+            "title": "Detecting Multipaction",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 15,
+            "minutes": 19,
+            "primary_topic": "arrays-and-indexing",
+            "patterns": [
+              "frequency-counting"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 4
+          },
+          {
+            "year": 2023,
+            "slug": "ships-health-summary",
+            "title": "Ship's Health Summary",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 25,
+            "minutes": 19,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "record-aggregation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 5
+          },
+          {
+            "year": 2023,
+            "slug": "are-we-on-budget",
+            "title": "Are We On Budget?",
+            "legacy_difficulty": 3,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 35,
+            "minutes": 35,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "record-aggregation"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 6
+          }
+        ],
+        "count": 6
+      },
+      "optimal_150": {
+        "points": 315,
+        "minutes": 147,
+        "selected": [
+          {
+            "year": 2023,
+            "slug": "whos-your-supervisor",
+            "title": "Who's Your Supervisor?",
+            "legacy_difficulty": 3,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 7,
+            "difficulty_d": 1,
+            "points": 75,
+            "minutes": 35,
+            "primary_topic": "sorting-and-ordering",
+            "patterns": [
+              "record-aggregation",
+              "sorting-ordering"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 12
+          },
+          {
+            "year": 2023,
+            "slug": "time-is-in-your-hands",
+            "title": "Time Is in Your Hands",
+            "legacy_difficulty": 4,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 9,
+            "difficulty_d": 1,
+            "points": 130,
+            "minutes": 56,
+            "primary_topic": "dates-and-time",
+            "patterns": [
+              "date-time-arithmetic",
+              "grid-simulation",
+              "record-aggregation"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "ocr_tesseract",
+            "rank": 14
+          },
+          {
+            "year": 2023,
+            "slug": "maxwells-demon",
+            "title": "Maxwell's Demon",
+            "legacy_difficulty": 4,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 10,
+            "difficulty_d": 0,
+            "points": 110,
+            "minutes": 56,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "ocr_tesseract",
+            "rank": 25
+          }
+        ],
+        "difficulty_counts": {
+          "3": 2,
+          "4": 1
+        }
+      },
+      "front_queue": [
+        {
+          "year": 2023,
+          "slug": "whos-your-supervisor",
+          "title": "Who's Your Supervisor?",
+          "legacy_difficulty": 3,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 7,
+          "difficulty_d": 1,
+          "points": 75,
+          "minutes": 35,
+          "primary_topic": "sorting-and-ordering",
+          "patterns": [
+            "record-aggregation",
+            "sorting-ordering"
+          ],
+          "parsing": "medium",
+          "impl": "medium",
+          "debug": "low",
+          "extraction": "ocr_tesseract",
+          "rank": 12
+        },
+        {
+          "year": 2023,
+          "slug": "time-is-in-your-hands",
+          "title": "Time Is in Your Hands",
+          "legacy_difficulty": 4,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 9,
+          "difficulty_d": 1,
+          "points": 130,
+          "minutes": 56,
+          "primary_topic": "dates-and-time",
+          "patterns": [
+            "date-time-arithmetic",
+            "grid-simulation",
+            "record-aggregation"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "ocr_tesseract",
+          "rank": 14
+        }
+      ],
+      "back_queue": [
+        {
+          "year": 2023,
+          "slug": "maxwells-demon",
+          "title": "Maxwell's Demon",
+          "legacy_difficulty": 4,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 10,
+          "difficulty_d": 0,
+          "points": 110,
+          "minutes": 56,
+          "primary_topic": "algebra-and-arithmetic",
+          "patterns": [
+            "date-time-arithmetic"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "ocr_tesseract",
+          "rank": 25
+        }
+      ],
+      "milestones": {
+        "60": 130,
+        "90": 175,
+        "120": 240,
+        "150": 315
+      }
+    },
+    "2024": {
+      "difficulty_counter": {
+        "1": 1,
+        "2": 7,
+        "3": 8,
+        "4": 8,
+        "5": 1
+      },
+      "first10_diff_counter": {
+        "1": 1,
+        "2": 7,
+        "3": 2
+      },
+      "first10_roi": 1.285,
+      "first10_150": {
+        "points": 165,
+        "minutes": 145,
+        "solved": [
+          {
+            "year": 2024,
+            "slug": "count-your-abcs",
+            "title": "Count Your ABCs",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 2,
+            "difficulty_d": 0,
+            "points": 10,
+            "minutes": 19,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 1
+          },
+          {
+            "year": 2024,
+            "slug": "income-tax",
+            "title": "Income Tax",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 15,
+            "minutes": 19,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "record-aggregation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 2
+          },
+          {
+            "year": 2024,
+            "slug": "space-scores",
+            "title": "Space Scores",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 5,
+            "difficulty_d": 1,
+            "points": 25,
+            "minutes": 19,
+            "primary_topic": "sports-and-game-logic",
+            "patterns": [
+              "frequency-counting"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 3
+          },
+          {
+            "year": 2024,
+            "slug": "swap-c-trade-study",
+            "title": "SWAP-C Trade Study",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 6,
+            "difficulty_d": 1,
+            "points": 25,
+            "minutes": 19,
+            "primary_topic": "sorting-and-ordering",
+            "patterns": [
+              "sorting-ordering"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 4
+          },
+          {
+            "year": 2024,
+            "slug": "which-is-larger",
+            "title": "Which is Larger",
+            "legacy_difficulty": 3,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 5,
+            "difficulty_d": 1,
+            "points": 40,
+            "minutes": 31,
+            "primary_topic": "sorting-and-ordering",
+            "patterns": [
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 5
+          },
+          {
+            "year": 2024,
+            "slug": "safety-perimeters",
+            "title": "Safety Perimeters",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 0,
+            "points": 20,
+            "minutes": 19,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 7
+          },
+          {
+            "year": 2024,
+            "slug": "the-proper-address",
+            "title": "The Proper Address",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 0,
+            "points": 30,
+            "minutes": 19,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 8
+          }
+        ],
+        "count": 7
+      },
+      "optimal_150": {
+        "points": 285,
+        "minutes": 150,
+        "selected": [
+          {
+            "year": 2024,
+            "slug": "the-proper-address",
+            "title": "The Proper Address",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 0,
+            "points": 30,
+            "minutes": 19,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "pdftotext",
+            "rank": 8
+          },
+          {
+            "year": 2024,
+            "slug": "suit-up-for-space",
+            "title": "Suit Up for Space",
+            "legacy_difficulty": 3,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 9,
+            "difficulty_d": 0,
+            "points": 60,
+            "minutes": 35,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 14
+          },
+          {
+            "year": 2024,
+            "slug": "tracking-effort",
+            "title": "Tracking Effort",
+            "legacy_difficulty": 3,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 12,
+            "difficulty_d": 3,
+            "points": 65,
+            "minutes": 35,
+            "primary_topic": "dates-and-time",
+            "patterns": [
+              "date-time-arithmetic",
+              "record-aggregation"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 17
+          },
+          {
+            "year": 2024,
+            "slug": "pathfinder",
+            "title": "Pathfinder",
+            "legacy_difficulty": 4,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 10,
+            "difficulty_d": 2,
+            "points": 130,
+            "minutes": 61,
+            "primary_topic": "recursion-and-backtracking",
+            "patterns": [
+              "binary-bit-logic",
+              "graph-search",
+              "recursion-backtracking"
+            ],
+            "parsing": "medium",
+            "impl": "very-high",
+            "debug": "medium",
+            "extraction": "pdftotext",
+            "rank": 21
+          }
+        ],
+        "difficulty_counts": {
+          "2": 1,
+          "3": 1,
+          "4": 2
+        }
+      },
+      "front_queue": [
+        {
+          "year": 2024,
+          "slug": "the-proper-address",
+          "title": "The Proper Address",
+          "legacy_difficulty": 2,
+          "difficulty": 2,
+          "difficulty_label": "standard",
+          "difficulty_score": 4,
+          "difficulty_d": 0,
+          "points": 30,
+          "minutes": 19,
+          "primary_topic": "strings-and-text-processing",
+          "patterns": [
+            "direct-implementation"
+          ],
+          "parsing": "medium",
+          "impl": "low",
+          "debug": "low",
+          "extraction": "pdftotext",
+          "rank": 8
+        }
+      ],
+      "back_queue": [
+        {
+          "year": 2024,
+          "slug": "suit-up-for-space",
+          "title": "Suit Up for Space",
+          "legacy_difficulty": 3,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 9,
+          "difficulty_d": 0,
+          "points": 60,
+          "minutes": 35,
+          "primary_topic": "algebra-and-arithmetic",
+          "patterns": [
+            "date-time-arithmetic"
+          ],
+          "parsing": "medium",
+          "impl": "medium",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 14
+        },
+        {
+          "year": 2024,
+          "slug": "tracking-effort",
+          "title": "Tracking Effort",
+          "legacy_difficulty": 3,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 12,
+          "difficulty_d": 3,
+          "points": 65,
+          "minutes": 35,
+          "primary_topic": "dates-and-time",
+          "patterns": [
+            "date-time-arithmetic",
+            "record-aggregation"
+          ],
+          "parsing": "medium",
+          "impl": "medium",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 17
+        },
+        {
+          "year": 2024,
+          "slug": "pathfinder",
+          "title": "Pathfinder",
+          "legacy_difficulty": 4,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 10,
+          "difficulty_d": 2,
+          "points": 130,
+          "minutes": 61,
+          "primary_topic": "recursion-and-backtracking",
+          "patterns": [
+            "binary-bit-logic",
+            "graph-search",
+            "recursion-backtracking"
+          ],
+          "parsing": "medium",
+          "impl": "very-high",
+          "debug": "medium",
+          "extraction": "pdftotext",
+          "rank": 21
+        }
+      ],
+      "milestones": {
+        "60": 110,
+        "90": 160,
+        "120": 240,
+        "150": 285
+      }
+    },
+    "2025": {
+      "difficulty_counter": {
+        "1": 5,
+        "2": 2,
+        "3": 12,
+        "4": 6
+      },
+      "first10_diff_counter": {
+        "1": 5,
+        "2": 2,
+        "3": 3
+      },
+      "first10_roi": 1.298,
+      "first10_150": {
+        "points": 160,
+        "minutes": 144,
+        "solved": [
+          {
+            "year": 2025,
+            "slug": "prime-phone-numbers",
+            "title": "Prime Phone Numbers",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 20,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "number-theory"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 1
+          },
+          {
+            "year": 2025,
+            "slug": "reciprocal-repetition",
+            "title": "Reciprocal Repetition",
+            "legacy_difficulty": 3,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 1,
+            "points": 40,
+            "minutes": 31,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "binary-bit-logic"
+            ],
+            "parsing": "low",
+            "impl": "medium",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 2
+          },
+          {
+            "year": 2025,
+            "slug": "color-coding",
+            "title": "Color Coding",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 2,
+            "difficulty_d": 0,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 3
+          },
+          {
+            "year": 2025,
+            "slug": "deep-space-messages",
+            "title": "Deep Space Messages",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 3,
+            "difficulty_d": 0,
+            "points": 5,
+            "minutes": 15,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "encoding-decoding"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 4
+          },
+          {
+            "year": 2025,
+            "slug": "lost-in-translation",
+            "title": "Lost in Translation",
+            "legacy_difficulty": 2,
+            "difficulty": 1,
+            "difficulty_label": "quick-win",
+            "difficulty_score": 2,
+            "difficulty_d": 0,
+            "points": 10,
+            "minutes": 15,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "encoding-decoding"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 5
+          },
+          {
+            "year": 2025,
+            "slug": "number-war",
+            "title": "Number War",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 5,
+            "difficulty_d": 1,
+            "points": 15,
+            "minutes": 15,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "binary-bit-logic",
+              "sorting-ordering"
+            ],
+            "parsing": "low",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 6
+          },
+          {
+            "year": 2025,
+            "slug": "keeping-cool",
+            "title": "Keeping Cool",
+            "legacy_difficulty": 2,
+            "difficulty": 2,
+            "difficulty_label": "standard",
+            "difficulty_score": 4,
+            "difficulty_d": 0,
+            "points": 30,
+            "minutes": 19,
+            "primary_topic": "simulation-and-state",
+            "patterns": [
+              "direct-implementation"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 7
+          },
+          {
+            "year": 2025,
+            "slug": "mainframe-word-length",
+            "title": "Mainframe Word Length",
+            "legacy_difficulty": 2,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 8,
+            "difficulty_d": 1,
+            "points": 35,
+            "minutes": 19,
+            "primary_topic": "cryptography-and-encoding",
+            "patterns": [
+              "binary-bit-logic"
+            ],
+            "parsing": "medium",
+            "impl": "low",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 10
+          }
+        ],
+        "count": 8
+      },
+      "optimal_150": {
+        "points": 310,
+        "minutes": 147,
+        "selected": [
+          {
+            "year": 2025,
+            "slug": "voynich-manuscript",
+            "title": "Voynich Manuscript",
+            "legacy_difficulty": 4,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 7,
+            "difficulty_d": 1,
+            "points": 110,
+            "minutes": 56,
+            "primary_topic": "algebra-and-arithmetic",
+            "patterns": [
+              "encoding-decoding",
+              "frequency-counting",
+              "sorting-ordering"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "low",
+            "extraction": "ocr_tesseract",
+            "rank": 15
+          },
+          {
+            "year": 2025,
+            "slug": "timecard-helper",
+            "title": "Timecard Helper",
+            "legacy_difficulty": 3,
+            "difficulty": 3,
+            "difficulty_label": "tricky",
+            "difficulty_score": 7,
+            "difficulty_d": 0,
+            "points": 70,
+            "minutes": 35,
+            "primary_topic": "data-management-and-aggregation",
+            "patterns": [
+              "date-time-arithmetic"
+            ],
+            "parsing": "medium",
+            "impl": "medium",
+            "debug": "medium",
+            "extraction": "ocr_tesseract",
+            "rank": 19
+          },
+          {
+            "year": 2025,
+            "slug": "word-search",
+            "title": "Word Search",
+            "legacy_difficulty": 4,
+            "difficulty": 4,
+            "difficulty_label": "hard",
+            "difficulty_score": 12,
+            "difficulty_d": 3,
+            "points": 130,
+            "minutes": 56,
+            "primary_topic": "strings-and-text-processing",
+            "patterns": [
+              "graph-search",
+              "grid-simulation"
+            ],
+            "parsing": "medium",
+            "impl": "high",
+            "debug": "medium",
+            "extraction": "ocr_tesseract",
+            "rank": 21
+          }
+        ],
+        "difficulty_counts": {
+          "3": 2,
+          "4": 1
+        }
+      },
+      "front_queue": [
+        {
+          "year": 2025,
+          "slug": "voynich-manuscript",
+          "title": "Voynich Manuscript",
+          "legacy_difficulty": 4,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 7,
+          "difficulty_d": 1,
+          "points": 110,
+          "minutes": 56,
+          "primary_topic": "algebra-and-arithmetic",
+          "patterns": [
+            "encoding-decoding",
+            "frequency-counting",
+            "sorting-ordering"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "low",
+          "extraction": "ocr_tesseract",
+          "rank": 15
+        },
+        {
+          "year": 2025,
+          "slug": "timecard-helper",
+          "title": "Timecard Helper",
+          "legacy_difficulty": 3,
+          "difficulty": 3,
+          "difficulty_label": "tricky",
+          "difficulty_score": 7,
+          "difficulty_d": 0,
+          "points": 70,
+          "minutes": 35,
+          "primary_topic": "data-management-and-aggregation",
+          "patterns": [
+            "date-time-arithmetic"
+          ],
+          "parsing": "medium",
+          "impl": "medium",
+          "debug": "medium",
+          "extraction": "ocr_tesseract",
+          "rank": 19
+        }
+      ],
+      "back_queue": [
+        {
+          "year": 2025,
+          "slug": "word-search",
+          "title": "Word Search",
+          "legacy_difficulty": 4,
+          "difficulty": 4,
+          "difficulty_label": "hard",
+          "difficulty_score": 12,
+          "difficulty_d": 3,
+          "points": 130,
+          "minutes": 56,
+          "primary_topic": "strings-and-text-processing",
+          "patterns": [
+            "graph-search",
+            "grid-simulation"
+          ],
+          "parsing": "medium",
+          "impl": "high",
+          "debug": "medium",
+          "extraction": "ocr_tesseract",
+          "rank": 21
+        }
+      ],
+      "milestones": {
+        "60": 130,
+        "90": 185,
+        "120": 240,
+        "150": 310
+      }
+    }
+  },
+  "charts": [
+    "analysis/visuals/student-primary-secondary-roi.png",
+    "analysis/visuals/student-first10-vs-optimal-150.png",
+    "analysis/visuals/student-optimal-split-150.png",
+    "analysis/visuals/student-milestone-targets-150.png"
+  ]
+}

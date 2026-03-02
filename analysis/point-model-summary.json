@@ -1,0 +1,264 @@
+{
+  "modelVersion": "v2-2022-anchor-2026-tail",
+  "dbPath": "./data/codequest.sqlite",
+  "guessed2026Problem11": 30,
+  "notes": [
+    "Used exact 2022 mapping for the 25 known official problems by slug.",
+    "Generalized other years by rank proxy (difficulty -> estimated minutes -> slug).",
+    "Ranks 1-25 follow 2022 anchor ladder; ranks 26-30 follow 2026 tail deltas rebased to 2022 rank 25.",
+    "Ranks >30 extrapolate by +10 points per rank."
+  ],
+  "modeledCount": 264,
+  "sourceBreakdown": {
+    "extrapolated_generalized_rank": 239,
+    "anchor_2022_exact": 25
+  },
+  "pointDistribution": [
+    {
+      "points": 5,
+      "count": 22
+    },
+    {
+      "points": 10,
+      "count": 11
+    },
+    {
+      "points": 15,
+      "count": 11
+    },
+    {
+      "points": 20,
+      "count": 11
+    },
+    {
+      "points": 25,
+      "count": 22
+    },
+    {
+      "points": 30,
+      "count": 11
+    },
+    {
+      "points": 35,
+      "count": 11
+    },
+    {
+      "points": 40,
+      "count": 11
+    },
+    {
+      "points": 45,
+      "count": 11
+    },
+    {
+      "points": 50,
+      "count": 11
+    },
+    {
+      "points": 55,
+      "count": 11
+    },
+    {
+      "points": 60,
+      "count": 10
+    },
+    {
+      "points": 65,
+      "count": 9
+    },
+    {
+      "points": 70,
+      "count": 9
+    },
+    {
+      "points": 75,
+      "count": 17
+    },
+    {
+      "points": 80,
+      "count": 8
+    },
+    {
+      "points": 85,
+      "count": 8
+    },
+    {
+      "points": 90,
+      "count": 8
+    },
+    {
+      "points": 100,
+      "count": 16
+    },
+    {
+      "points": 110,
+      "count": 7
+    },
+    {
+      "points": 130,
+      "count": 6
+    },
+    {
+      "points": 135,
+      "count": 4
+    },
+    {
+      "points": 140,
+      "count": 2
+    },
+    {
+      "points": 150,
+      "count": 2
+    },
+    {
+      "points": 160,
+      "count": 1
+    },
+    {
+      "points": 170,
+      "count": 1
+    },
+    {
+      "points": 180,
+      "count": 1
+    },
+    {
+      "points": 190,
+      "count": 1
+    },
+    {
+      "points": 200,
+      "count": 1
+    },
+    {
+      "points": 210,
+      "count": 1
+    },
+    {
+      "points": 220,
+      "count": 1
+    },
+    {
+      "points": 230,
+      "count": 1
+    },
+    {
+      "points": 240,
+      "count": 1
+    },
+    {
+      "points": 250,
+      "count": 1
+    },
+    {
+      "points": 260,
+      "count": 1
+    },
+    {
+      "points": 270,
+      "count": 1
+    },
+    {
+      "points": 280,
+      "count": 1
+    },
+    {
+      "points": 290,
+      "count": 1
+    },
+    {
+      "points": 300,
+      "count": 1
+    }
+  ],
+  "yearSummary": [
+    {
+      "year": 2015,
+      "problemCount": 14,
+      "modeledTotalPoints": 420,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 60
+    },
+    {
+      "year": 2016,
+      "problemCount": 17,
+      "modeledTotalPoints": 630,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 75
+    },
+    {
+      "year": 2017,
+      "problemCount": 23,
+      "modeledTotalPoints": 1160,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 100
+    },
+    {
+      "year": 2018,
+      "problemCount": 24,
+      "modeledTotalPoints": 1270,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 110
+    },
+    {
+      "year": 2019,
+      "problemCount": 44,
+      "modeledTotalPoints": 5410,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 300
+    },
+    {
+      "year": 2020,
+      "problemCount": 13,
+      "modeledTotalPoints": 360,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 55
+    },
+    {
+      "year": 2021,
+      "problemCount": 29,
+      "modeledTotalPoints": 1960,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 150
+    },
+    {
+      "year": 2022,
+      "problemCount": 25,
+      "modeledTotalPoints": 1400,
+      "anchorCount": 25,
+      "minPoint": 5,
+      "maxPoint": 130
+    },
+    {
+      "year": 2023,
+      "problemCount": 25,
+      "modeledTotalPoints": 1400,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 130
+    },
+    {
+      "year": 2024,
+      "problemCount": 25,
+      "modeledTotalPoints": 1400,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 130
+    },
+    {
+      "year": 2025,
+      "problemCount": 25,
+      "modeledTotalPoints": 1400,
+      "anchorCount": 0,
+      "minPoint": 5,
+      "maxPoint": 130
+    }
+  ]
+}

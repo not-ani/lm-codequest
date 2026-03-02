@@ -1,0 +1,90 @@
+{
+  "problemId": 321,
+  "year": 2023,
+  "slug": "flight-finder",
+  "title": "Flight Finder",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "lockheed-martin",
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 1128,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 41,
+  "sampleOutputLines": 34,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "e When a connection is required, the layover time [time between arrival of the first flight and",
+    "departure of the second) must be at least 60 minutes. Overnight layovers [connections involving"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 9/15; legacy 4/4, 100 points) with tags [lockheed-martin, machine-learning] and secondary signals in [Machine Learning And Classification, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 41 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Zero-value handling; Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 222: Flight Finder\nAuthors: Cindy Gibson and Danny Lin, Greenville, South Carolina, United States",
+    "problem_background": "Heading to the airport always seems to be such a hassle... finding a parking spot, getting your bags\nchecked, going through airport security, and still making it to your flight on time is enough to get\nanyone grumpy. However, many people's complaints start long before they leave for the airport... when\nthey try to book their flight in the first place! Airline tickets can be very expensive, and it's often hard to\nfind an itinerary that works with your schedule and doesn't risk leaving you stranded due to a missed\nconnection.\nFinding a cheap and practical flight isn't just an issue for tourists, however; businesses often have to\nwrestle with those same problems. Large companies like Lockheed Martin have to develop policies\nabout what sorts of flights their employees are allowed to purchase and work out fare agreements\nwith major airlines in order to keep costs down. A contracting company like Lockheed Martin often\nincludes the cost of any necessary travel in its bids for contracts, so being able to get cheap flights is\ncrucial to keeping costs to the customer at an absolute minimum.",
+    "problem_description": "Lockheed Martin is considering a redesign to Its business travel tool, and your team has been asked to\nwork on a tool to identify the best flight itineraries for employees. Your tool will need to enforce\nLockheed Martin's policies and risk management guidelines by only recommending itineraries\nmeeting the following criteria:\n\ne All flights must be booked with Lockheed Martin's approved carrier [this will be handled for\nyou; you'll only have information for flights provided by this carrier].\n\ne When a connection is required, the layover time [time between arrival of the first flight and\ndeparture of the second) must be at least 60 minutes. Overnight layovers [connections involving\nflights on different days) are not permitted.\n\ne Employees should arrive either the day before or the day of the start of their event, and should\ndepart either the day of or the day after the end of their event.\n\ne When multiple itineraries meet the above criteria, the one with the lowest total cost should be\nselected. In the event of a tie, the itinerary with the latest outgoing date should be selected. In\nthe event there is still a tie, the itinerary with the earliest return date should be selected.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nYour team will be provided with the schedule of flights available from Lockheed Martin's approved\ncarrier, and with details of trips that need to be made during that year. Given this information and\nusing the criteria above, your program will need to identify the best itinerary for each trip.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing two positive integers separated by spaces:\no F, the number of flights available by the airline\noT, the number of trips that need to be taken in the foreseeable future\ne F lines detailing the flights available from the airline. Each line contains the following\ninformation, separated by spaces:\no A positive integer, representing the flight number\no A three-uppercase-letter code representing the departure airport\no Atime, in the 24-hour format HH:MM, representing the departure time\no A three-uppercase-letter code representing the arrival airport\no Atime, in the 24-hour format HH:MM, representing the arrival time. This time will\nalways be later than the departure time; no overnight flights will be listed.\no Astring of uppercase letters, indicating the days of the week this flight is held. Letters\ncorrespond to days of the week as follows, and will always be presented in this order:\n= S = Sunday\n= M-= Monday\n= T= Tuesday\n= W = Wednesday\n» H =Thursday\n» F = Friday\n= A= Saturday\no Adecimal number representing the cost of a ticket on that flight\ne T lines detailing the trips that need to be taken. Each line contains the following information,\nseparated by spaces:\no A three-uppercase-letter code representing the employee's home location\no Athree-uppercase-letter code representing the employee's destination\no A date, in the format DD/MM/YYYY, indicating the start of the event\no A date, in the format DD/MM/YYYY, indicating the end of the event\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n1\n6 2\n12 MCO 10:15 DFW 13:0@ SMTWHFA 115.10\n34 DFW 14:00 MCO 17:45 SMTWHFA 123.50\n56 DFW 13:30 BWI 18:00 MWF 140.35\n78 BWI 08:05 DFW 12:00 MWF 121.15\n9@ MCO 09:00 BWI 11:15 SA 290.50\n123 BWI 12:38 MCO 15:08 SA 299.99\nMCO DFW 26/04/2021 01/05/2021\nMCO BWI 26/04/2021 30/04/2021",
+    "sample_output": "For each test case, your program must print information about the best itinerary for each listed trip.\nThis information must include the following:\ne Aline containing the phrase \"Departure to XXX on DATE\", where:\no XXX is replaced with the three-letter code of the destination airport\no DATE is replaced with the date of departure in DD/MM/YYYY format.\ne One line for each flight in the outgoing leg of the itinerary in chronological order, in the format\n\"Flight NNN from XXX at TIME\", where:\no NNN is replaced with the flight number\no XXX is replaced with the departure airport for that flight\no TIME is replaced with the departure time of the flight in 24-hour HH:MM format\ne Aline containing the phrase \"Return to XXX on DATE\", where:\no XXX is replaced with the three-letter code of the origin airport\no DATE is replaced with the date of return in DD/MM/YYYY format.\ne One line for each flight in the returning leg of the Itinerary in chronological order, in the format\n\"Flight NNN from XXX at TIME\", where:\no NNN is replaced with the flight number\no XXX is replaced with the departure airport for that flight\no TIME is replaced with the departure time of the flight in 24-hour HH:MM format\ne Aline containing the phrase \"Total cost: $\", followed by the total cost of all flights in the\nitinerary. Print two decimal places, including any trailing zeroes.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\n\nDeparture to DFW on 26/04/2021\n\nFlight 12 from MCO at 10:15\n\nReturn to MCO on @1/05/2021\n\nFlight 34 from DFW at 14:00\n\nTotal cost: $238.60\n\nDeparture to BWI on 25/04/2021\n\nFlight 98 from MCO at 09:00\n\nReturn to MCO on 30/04/2021\n\nFlight 78 from BWI at 08:05\n\nFlight 34 from DFW at 14:00\n\nTotal cost: $535.15\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

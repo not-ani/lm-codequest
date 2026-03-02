@@ -1,0 +1,59 @@
+- www.lmquestacademy.com
+
+Problem 9: Fit In The Box
+
+Problem Background
+Some words can be extremely lengthy. Some sentences can also seem to drag on and on, without ever
+seeming to end, or even come to a definite conclusion. Regardless of how long or short your words
+
+ e sure it
+all fits.
+
+Word wrapping takes place in other scenarios as well. Graphic and web designers often make use of
+ - regions of a particular size that contain text. If text is too large to fit in a text box, it can
+wrap to multiple lines; l
+
+Problem Description
+Your team is working on a word wrapping algorithm for a new web design tool being used by Lockheed
+Martin Communications
+numbers of characters to display; for the purposes of this problem, all printable characters are the
+same height a
+to break the text across multiple lines. Lines should only be broken on spaces between words, and as
+late as possible to allow the text to fit.
+
+For example, consider the sentence below:
+This is a long sentence that does not fit on a single line, and so it will break
+across two lines.
+
+This page can hold up to 70 characters (of that size) on a single line. The sentence above, through the
+
+The width of a text box determines where lines should be broken, but text boxes are also limited in
+
+message to the user.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ © 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmquestacademy.com
+
+ • A line containing two positive integers separated by spaces, representing the width and height
+ of the text box, respectively.
+ • A line containing a string of text (which may contain any printable characters) to be placed
+ within the text box, if possible.
+2
+30 2
+This is the sample input for this problem.
+40 1
+This is the second test case for the sample input, which won't fit.
+
+Sample Output
+For each test case, your program must
+dimensions. If it can, your program must print the given text, with lines broken as necessary to allow it
+to fit.
+This is the sample input for
+this problem.
+WILL NOT FIT
+
+ © 2020 Lockheed Martin Corporation. All Rights Reserved.

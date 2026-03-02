@@ -1,0 +1,86 @@
+{
+  "problemId": 108,
+  "year": 2018,
+  "slug": "sieve-of-eratosthenes",
+  "title": "Sieve of Eratosthenes",
+  "difficultyLevel": "3",
+  "points": 70,
+  "tags": [
+    "arrays"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 544,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 20,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "numbers up to a specified limit. This algorithm is known as the Sieve of Eratosthenes.",
+    "For example, let's say that we were working with the numbers up to and including 10. Our original",
+    "Continuing on, we find that 5 and 7 are both primes. The final set of primes between 1 and 10 is {2, 3,",
+    "e A positive integer N denoting the limit for the sieve inclusive}. N will be greater than or equal",
+    "to 2, and will be less than or equal to 45,000.",
+    "Prime <P> Composite Set Size: <Size>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L2 standard, score 6/15; legacy 3/4, 70 points) with tags [arrays] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 81: Sieve of Eratosthenes ra] 3 DKS D7 DDD\n\"NS ZY ZYZANES\\\n1 98 SKK # Sed\nProblem Background PORK 8 SOORDDRK» P\nprime number is an integer whose only factors are one and 7A S73 9 9K DKK C79\nitself. There are two generally primitive methods to SCC 83 92S DC HCC 89 DC\ndetermine if a number is prime. You can select an arbitrary CdD DC DEC 97 De DCG\nnumber and test through factorization, or you can find a (NON NENA NEN SENS\nprime number through a number field sieve.\nA Greek mathematician by the name of Eratosthenes developed an algorithm that will find all prime\nnumbers up to a specified limit. This algorithm is known as the Sieve of Eratosthenes.",
+    "problem_background": "",
+    "problem_description": "The algorithm works by starting with the first prime number, 2, and then iteratively generating\ncomposite numbers from the prime number. A composite number is a number that can be written as\na product of two other numbers, neither of which is itself. These composite numbers are then \"sieved\nout\" so they no longer need to be processed, because we already know they aren't prime.\nFor example, let's say that we were working with the numbers up to and including 10. Our original\nprime candidate set would be {2, 3, 4, 5, 6, 7, 8, 9, 10}. Since 2 is first in the list, it must be prime. We\ncan now eliminate every multiple of 2 from our prime candidates, leaving us with {3, 5, 7, 9}. Now 3is\nfirst in the list, so 3 is a prime number. We now eliminate multiples of 3, leaving us with {5, 7}.\nContinuing on, we find that 5 and 7 are both primes. The final set of primes between 1 and 10 is {2, 3,\n5, 7}.\nYour task is to implement the Sieve of Eratosthenes, even if you can't say it!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive integer N denoting the limit for the sieve inclusive}. N will be greater than or equal\nto 2, and will be less than or equal to 45,000.\n4\n2\n10\n50\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n98",
+    "sample_output": "Your program should output the following\ne For each prime number you find that eliminated other numbers from the list, print the size of\nthe eliminated set in the following format:\nPrime <P> Composite Set Size: <Size>\ne At the end of each test case, print the set of primes separated by commas and contained In\ncurly braces.\n{2}\nPrime 2 Composite Set Size: 4\nPrime 3 Composite Set Size: 1\nPrime 2 Composite Set Size: 24\nPrime 3 Composite Set Size: 7\nPrime 5 Composite Set Size: 2\nPrime 7 Composite Set Size: 1\n{2,3,5,7,11,13,17, 19,23, 29,31, 37,41, 43,47}\nPrime 2 Composite Set Size: 44\nPrime 3 Composite Set Size: 14\nPrime 5 Composite Set Size: 5\nPrime 7 Composite Set Size: 2\n{2,3,5,7,11,13,17,19,23, 29,31, 37,41, 43,47, 53,59, 61,67, 71,73, 79,83, 89}\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

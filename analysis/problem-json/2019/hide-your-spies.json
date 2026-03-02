@@ -1,0 +1,84 @@
+{
+  "problemId": 60,
+  "year": 2019,
+  "slug": "hide-your-spies",
+  "title": "Hide Your Spies",
+  "difficultyLevel": "4",
+  "points": 260,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 540,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 24,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "walls will be positioned throughout the room; if a wall intersects a line drawn between the camera and",
+    "The wall is between the camera and the spy,",
+    "between the spy and the camera. The spy is intersecting that line. The spy remains"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 4/4, 260 points) with tags [algebra] and secondary signals in [Simulation And State, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 24 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 109: Hide Your Spies",
+    "problem_background": "enemy has cameras positioned throughout the building with a 360° field of view; if your spy is caught\non camera, the mission will fail! Fortunately, there are a number of walls blocking the view of the\ncameras that your spy can hide behind. You need to be able to determine if your spies will be seen\nbased on the position of the cameras, spies, and the walls in the room.",
+    "problem_description": "Your mission, should you choose to accept it, is to determine if there is a clear line of sight from a\ncamera at a given set of (𝑥, 𝑦) coordinates to a spy located at a different set of coordinates. Several\nwalls will be positioned throughout the room; if a wall intersects a line drawn between the camera and\nthe spy, the spy is hidden and avoids detection. You must write a program that checks if the spy is\nsuccessfully hidden and reports if he has been detected or not.\n\n The wall is between the camera and the spy,\n between the spy and the camera. The spy is intersecting that line. The spy remains\n detected! hidden.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\nthey were continued infinitely in both directions. Remember that a (non-vertical) line can be defined\nusing the equation\n\n 𝑦 = 𝑎𝑥 + 𝑐\n\n𝑎 (𝑥1 , 𝑦1 ) and (𝑥2 , 𝑦2 ) as\nfollows:\n 𝑦2 − 𝑦1\n 𝑎=\n 𝑥2 − 𝑥1\n\n(If 𝑥2 − 𝑥1 = 0, then 𝑎 is undefined, and the line is vertical.) Once you know 𝑎, you can calculate 𝑐 using\nit and the (𝑥, 𝑦) coordinates of one of the points on the line:\n 𝑐 = 𝑦 − 𝑎𝑥\n\n of their\nline equations. You can then use both equations to calculate the (𝑥, 𝑦) point at which the lines would\nintersect. If this point is within the bounds of the points you already knew about, then the wall is",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\n • A line containing five integers separated by spaces, representing the following information, in\n order:\n o The X-coordinate of the spy within the current room\n o The Y-coordinate of the spy within the current room\n o The X-coordinate of the camera within the current room\n o The Y-coordinate of the camera within the current room\n o The number of walls in the current room, W\n • W lines containing four integers separated by spaces, each line representing information about\n a wall within the room:\n o The X-coordinate of the start of the wall\n o The Y-coordinate of the start of the wall\n o The X-coordinate of the end of the wall\n o The Y-coordinate of the end of the wall\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n2\n2 2 6 4 1\n2 5 5 5\n2 2 6 4 2\n4 1 4 5\n1 5 4 5",
+    "sample_output": "For each test case, your program must output a single line\n\nYES\nNO\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

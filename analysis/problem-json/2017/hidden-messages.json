@@ -1,0 +1,82 @@
+{
+  "problemId": 59,
+  "year": 2017,
+  "slug": "hidden-messages",
+  "title": "Hidden Messages",
+  "difficultyLevel": "2",
+  "points": 40,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 80.44,
+  "tokenCount": 278,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "e There will be no numbers less than 1 or greater than 26."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 5/15; legacy 2/4, 40 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 64: Hidden Messages oe\n\njis",
+    "problem_background": "You have been asked to decode a secret message.",
+    "problem_description": "A General Decoder takes a set of input strings. The first string is the English alphabet encoded in the\norder needed to decode the subsequent strings of numbers.\nFor example, the sequence:\n18-5-1-4 20-8-9-19 13-5-19-19-1-7-5\nCan be decoded by applying the alphabet order:\nABCDEFGHIJKLMNOPQRSTUVWXYZ\nTo read:\nREAD THIS MESSAGE\nYour task is to write a program that will take as inputs a decoding key and an encoded message, and\noutput the decoded message.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne The alphabet decoding key on the first line\ne The remaining lines are the encoded messages, one per line.\ne Numbers correspond to the position of the letter they represent in the decoding key, and are\nseparated by either a dash or a space.\ne Dashes are used to separate letters within a word, and spaces denote word boundaries.\ne There will be no numbers less than 1 or greater than 26.\n4\nAEIOUYBCDFGHIKLMNPQRSTVWXZ\n22-24-4 20-4-1-9-21 9-3-23-2-20-11-2-9 3-17 1 24-4-4-9 1-17-9 3\n3 22-4-4-14 22-12-2 4-17-2 15-2-21-21 22-20-1-23-2-15-2-9 7-6\n1-17-9 22-12-1-22 12-1-21 16-1-9-2 1-15-15 22-12-2 9-3-10-10-2-20-2-17-8-2\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "Your program should output the decoded message.\nTWO ROADS DIVERGED IN A WOOD AND I\nI TOOK THE ONE LESS TRAVELED BY\nAND THAT HAS MADE ALL THE DIFFERENCE\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

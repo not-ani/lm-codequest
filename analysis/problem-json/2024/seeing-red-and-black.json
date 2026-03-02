@@ -1,0 +1,92 @@
+{
+  "problemId": 356,
+  "year": 2024,
+  "slug": "seeing-red-and-black",
+  "title": "Seeing Red and Black",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.2,
+  "tokenCount": 1177,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 29,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Duplicate entries or repeated values",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "each contain up to two child nodes: one left, and one right. Given any parent node, the left child and its",
+    "descendants contain only values less than that of the parent; the right child and its descendants",
+    "contain values greater than the parent. As a result, locating any node within the tree is a simple",
+    "• X lines, each containing a command string as described below, and a positive integer less than"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L4 hard, score 12/15; legacy 4/4, 100 points) with tags [data-management, lockheed-martin, resource-packet] and secondary signals in [Data Management And Aggregation, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 29 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Duplicate entries or repeated values; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 248: Seeing Red and Black",
+    "problem_background": "Storing data is a critical task in any software application, but just as important is the ability to retrieve\ndata. Data that cannot be accessed might as well not exist in the first place. Along the same lines,\nbeing able to retrieve data quickly is important for ensuring that an application is able to perform well\n\nretrieve data efficiently.\n\nBinary search trees are among some of the more efficient means by which to store large amounts of\ninformation\neach contain up to two child nodes: one left, and one right. Given any parent node, the left child and its\ndescendants contain only values less than that of the parent; the right child and its descendants\ncontain values greater than the parent. As a result, locating any node within the tree is a simple\nmatter of repeatedly comparing your desired value against each node you encounter. So long as the\n for any value within the tree. In\ncontras\nensure they remain balanced even as data is added or removed.",
+    "problem_description": "Your team is working at Lockheed Martin to develop and test a new database system which will be\nresponsible for storing large amounts of data, each represented by a unique integer value. After a\nconsiderable a -\n\nRed-black trees are a form of self-balancing binary search tree. -\na set of rules that govern the structure of the tree. These rules are:\n\n 1. Each node in the tree is either red or black.\n 2. All NULL nodes (non-existent children) are considered black nodes.\n 3. A red node may not have red children.\n 4. Every path from a node to any descendent NULL node must pass through the same number of\n black nodes.\n\n this red-black tree, containing the numbers 1 through 7:\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nThis coloring follows the red-black rules; any path from 4 to the bottom of the tree touches the same\nnumber of black nodes, and no red node has a red child (remember that non-existent nodes - here the\n - are considered black).\n e rules at all times. Whenever adding a\nnew node with a value of N:\n\n 1. Add N to the tree in its expected position as a red node (if there are no other nodes yet, add N\n as the root of the tree and stop here).\n 2. eps. The node being referenced by C may\n change as you continue.\n 3. For the following steps, find:\n a.\n b.\n c.\n 4. If P doesn or P is black, stop here.\n 5. If , make P black and stop here.\n 6. If U exists and is red, make P and U black, and make G red. , and go\n back to step 3.\n 7. Check the path used to get from G to C. - that is, the path is left-\n right or right-left - ,\n then update P and G accordingly.\n 8. At this point, C is now an outer grandchild of G (the path to reach C from G is left-left or right-\n right). Rotate P and G, then make P black and G red.\n\nIn most cases, adding a new node to the tree simply requires recoloring a few nodes to make the tree\nobey the rules. However, in complex cases - those that require steps 7 and 8 above - the structure of\n\ndemonstrates how to rotate the nodes B and D in both directions:\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n D B\n\n B E A D\n\n A C C E\n\n A and\nE remain in place, as do any children of A, C, and E.\n\n process by adding the nodes 10 and 8 to the tree from before. Adding 10 only\nrequires recoloring a few nodes:\n\n Step 1: Add 10 as a red node.\n Step 2: C is 10.\n Step 3: P is 7. G is 6. U is 5.\n Step 4: P (7) is red, so continue.\n Step 5: G (6) exists, so continue.\n\n Step 6: P (7) and U (5) are red, so make them\n black, and make G (6) red. C is now 6; return to\n step 3.\n Step 3: P is 4. G does not exist. U is 2.\n Step 4: P (4) is red, so continue.\n\n Step 5: G does not exist, so make P (4) black and\n stop.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nAdding 8 will be a little more complicated, as we have to perform a few rotations:\n\n Step 1: Add 8 as a red node.\n Step 2: C is 8.\n Step 3: P is 10. G is 7. U does not exist.\n Step 4: P (10) is red, so continue.\n Step 5: G (7) exists, so continue.\n Step 6: U does not exist, so continue.\n\n Step 7: C (8) is an inner child, so rotate C (8) and\n P (10). C is now 10, P is now 8, G remains 7.\n\n Step 8: Rotate P (8) and G (7) and swap their\n colors.\n\nFor this problem, your team will need to develop a red-black tree structure. Your program will be\ngiven instructions to add values to that tree using the procedure above. Your program must also\noccasionally search for values previously added to the tree and provide information about the state of\nthat node. Your program will never be asked to perform any of the following actions:\n\n • Add a duplicate value to the tree\n • Remove a value from the tree\n • Search for a value that has not already been added to the tree",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines:\n\n • A line containing a positive integer, X, representing the number of commands included in this\n test case\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n • X lines, each containing a command string as described below, and a positive integer less than\n 1000, separated by a space.\n\nCommand strings may include:\n\n • ADD, indicating that the provided integer must be added to the tree\n • FIND, indicating that the program must search the tree for the given integer and print output\n regarding the state of its node\n1\n15\nADD 4\nADD 2\nADD 6\nADD 1\nADD 3\nADD 5\nADD 7\nFIND 1\nFIND 2\nFIND 4\nFIND 7\nADD 10\nFIND 10\nADD 8\nFIND 8",
+    "sample_output": "For each test case, your program must print a single line of text for each FIND command, including\nthe following values, separated by spaces:\n\n • The target integer specified by the FIND command;\n • node containing that integer; and\n • An integer representing the depth of that node. The root node has a depth of 1; its children have\n a depth of 2, and so on.\n1 RED 3\n2 BLACK 2\n4 RED 1\n7 RED 3\n10 RED 4\n8 BLACK 3\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 123,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 2,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

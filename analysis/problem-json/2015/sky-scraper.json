@@ -1,0 +1,82 @@
+{
+  "problemId": 109,
+  "year": 2015,
+  "slug": "sky-scraper",
+  "title": "Sky Scraper",
+  "difficultyLevel": "4",
+  "points": 60,
+  "tags": [
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 88.44,
+  "tokenCount": 422,
+  "primaryTopic": "machine-learning-and-classification",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 19,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "greater than or equal to the base of the brick you are stacking on top."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Machine Learning And Classification problem (L3 tricky, score 7/15; legacy 4/4, 60 points) with tags [machine-learning] and secondary signals in [Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 19 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 22: Sky Scraper",
+    "problem_background": "Skyscrapers are the tallest man-made structures in the world; the tallest being\nBurj Khalifa in Dubai. They are expertly designed to stretch high into the sky\nand resist wind and seismic activity.",
+    "problem_description": "Your task, should you choose to accept it, is to build the tallest skyscraper possible from a set of\nbricks. But like any good construction project there are design requirements:\ne You will be given a set of rectangular bricks of varying sizes. You can use each brick only once.\ne You must stack them on top of one another to build the tallest structure possible.\ne You can only stack a brick on top of another brick if the dimensions of the lower brick's top are\ngreater than or equal to the base of the brick you are stacking on top.\ne You can rotate the brick so that any of the sides can function as Its base.\ne Brick surfaces must stay parallel to the x, y, and z axes, so only 90 degree rotation is possible in\nany direction.\nThis problem is an example of an NP-complete type problem. What that means is that there is no\nslick algorithm that will cut your program's running time down. It also means that we promise to\nkeep the judging input set small. In our testing, even 50 blocks made us go over the 2 minute run time\nallotted for problem submissions. The judging data will have a maximum of 25 blocks. The judging\nsoftware will allow your program two minutes to run before timing out; if this occurs, your solution will\nbe marked as incorrect, even if it would have eventually reached the correct answer. Good luck!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive number N representing the number of blocks.\ne N lines, containing the description of a single block in the form LxWxH, where L is the block's\nlength, W is the block's width, and H Is the block's height.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n4\n1x2x3\n2X2x4\n5x4x1\n2x1x2\n5\n7X7xX7\n6x6x6\n40x40x1\n5x5x5\n4x4x4",
+    "sample_output": "Your program should print out the height of the tallest tower you can make with the blocks you were\ngiven.\n12\n40\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

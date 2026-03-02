@@ -1,0 +1,88 @@
+{
+  "problemId": 319,
+  "year": 2023,
+  "slug": "adfgvx",
+  "title": "ADFGVX",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 907,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "simulation-and-state",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 35,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Duplicate entries or repeated values",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "the ability to communicate wirelessly through the use of radio waves. Up to that point, all",
+    "—>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L4 hard, score 11/15; legacy 4/4, 90 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Simulation And State, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 35 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Duplicate entries or repeated values; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 220: ADFGVX",
+    "problem_background": "In 1894, an Italian physicist named Guglielmo Marconi disscovered a world-changing new technology -\nthe ability to communicate wirelessly through the use of radio waves. Up to that point, all\ncommunication required some form of physical connection, either a messenger manually delivering a\nwritten message, or a telegraph operator transmitting signals over a wire using Morse Code. This had\na tremendous impact on our society as well as many other areas.\nOf interest to many countries was the military application of the radio; a unit equipped with a radio\ncould remain in contact with their commanders at all times, and so could receive new orders and\nrelay intelligence reports in real time. However, since anyone with an antenna could receive those\nsame orders and reports - including the enemy - a secure encryption scheme became of paramount\nimportance.\nWhen World War | broke out just 20 years after Marconi's discovery, nations on both sides of the\nconflict grappled with this problem. At the time, most ciphers used either substitution (replacing\nletters or groups of letters with different letters/groups] or transposition (switching the order of\nletters or groups of letters without changing them]; however, there were established methods of\nbreaking ciphers that used either approach, and so these ciphers were insecure. Near the end of the\nconflict, Germany believed they'd found a solution to this problem: the ADFGVX cipher, which\nemployed both substitution and transposition.",
+    "problem_description": "The ADFGVX cipher works in two steps: letters are substituted according to a grid, and then are\ntransposed to further obfuscate the message. The key to the cipher consists of the layout of the\nsubstitution grid and a keyword which directs how the transposition should be performed. The end\nresult is an encrypted message that uses only the letters A, D, F, G, V, and X. If you're wondering why\nthe cipher uses those specific letters, it's because they're easily distinguishable from each other in\nMorse Code, reducing the risk that the message would be misunderstood and turned into gibberish.\nTo begin, a 6-by-6 grid is populated with the digits 0 through 9 and the 26 letters of the English\nalphabet, arranged in a random order. Each row and column of the grid is associated with one of the\nletters A, D, F, G, V, or Xin sequence, as shown in the table on the next page:\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\npA/D| Fie |v x|\nFAlaic(t]i lola\npO] wiolb|dlz|k|\nPF 4[ hip [m/s] ij |\nPGlais/é6{7lelv|\nPvi tps fate fx font\nxiy]aluls fife |\nNext, each letter of the message Is located within the grid and replaced with a pair of letters; the\nlabels for that cell's row and column, respectively. For example, using the grid above, 'c' becomes\n'AD' - the letter 'c' appears in row A and column D. \"code quest 2022\" would be encoded as \"AD AV DG\nGV AA XF GV GD AF VF DD VF VF\". While this looks like nonsense, it's still easy to break, and so the\ncipher adds a second step. A new grid is created now, with the top row filled in with the letters of a\nkeyword. The rest of the grid is created by listing the individual letters in the semi-enciphered\nmessage from left to right and top to bottom:\nMA; R{ TIN | [Ali [MIN [RIT\nJAlolalv [pa | }D|D/A|Gjaly|\n—>\n[6 |Vv/6|D | AIF | VIA[ GF io |0|\nVielojolyie | FF [viv {F [0 [0]\nvie] | Ty FL dv} | ft |\nThe table on the left shows the populated transposition grid; the table on the right shows how the\ntransposition is performed. Once the message Is filled in completely, the columns are reordered to\nplace the letters of the keyword in alphabetical order. The final encrypted message is then read from\nleft to right, top to bottom. As a result, our original message \"code quest 2022\" is encrypted as:\nDDAGAVWXGFAAVAGFGDFVVFDDFV\nFor this problem, your team will need to decrypt messages that have been encoded using the ADFGVX\ncipher. To decrypt a message, follow the encryption process in reverse. Good luck!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include eight lines of text:\ne The first six lines will contain six characters each [lowercase letters and/or numbers],\nrepresenting the layout of the substitution grid used to encode the message.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ne The seventh line will contain a single word in uppercase letters, which is the keyword used to\nperform the transposition step of the cipher. This keyword will not contain any duplicate letters.\ne The eighth line will contain a message consisting only of the characters A, D, F, G, V, and/or X,\nrepresenting the encoded message\n3\nqct108\nw@bdzk\n4hpm3j\ngs67ev\n192fxn\nyau5ir\nMARTIN\nDDAGAVVXGFAAVAGFGDFVVFDDFV\n1c62et\niljvm7\nd8rgko\nsuabph\n9y354z\nfnxqew\nCODE\nAFFDVGVDAF XXF F FGGGVFGVDXDGAAXGDAXD\n3kcdqg\nSiub1f\n92me6a\nhel7ry\nxto84s\nznjwvp\nQUEST\nGVADDXDDDVAV FVXGF F GADAF FVXGVDVDVVGXDDGAVF GGF XVXG",
+    "sample_output": "For each test case, your program must printa single line containing the decrypted plaintext message\nin lowercase letters and numbers. Do not attempt to re-insert spaces or punctuation into the\nmessage.\ncodequest2022\ncryptographyisfun\nthisiscodequestsi1@thyear\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 113,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,96 @@
+{
+  "problemId": 256,
+  "year": 2022,
+  "slug": "take-me-out-to-the-state-machine",
+  "title": "Take Me Out to the State Machine",
+  "difficultyLevel": "4",
+  "points": 130,
+  "tags": [
+    "resource-packet",
+    "sports"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 93.64,
+  "tokenCount": 2168,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation",
+    "state-machine-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 69,
+  "sampleOutputLines": 70,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "This is possible because a game of baseball proceeds as a series of states, with a pause in between",
+    "between those states; another player may have struck out between the walk and double play, without",
+    "o X, the number of innings played during the game. This number will be between 1 and 9",
+    "integer between 1 and X inclusive. The other cells will contain spaces, numbers, and",
+    "bat. The point in time to represent is just as the indicated player is stepping up to bat,",
+    "comes up to bat during the indicated inning. Each diagram must be formatted as follows:",
+    "provided innings is the final score, even if the number of innings played is less than 9."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L4 hard, score 12/15; legacy 4/4, 130 points) with tags [resource-packet, sports] and secondary signals in [Simulation And State, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 69 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation, State Machine Simulation using Array List, Hash Map, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 186: Take Me Out to the State Machine",
+    "problem_background": "Baseball is a very popular sport in the United States and several other countries. A long-standing\npractice amongst baseball enthusiasts is to complete a scorecard as the game progresses. This\nscorecard records most details of the game so that it can be completely reconstructed afterwards.\nThis is possible because a game of baseball proceeds as a series of states, with a pause in between\neach action taken by the offensive team. This contrasts with a sport like basketball or soccer where\nplay will progress for minutes without a break, making a full reconstruction of events very difficult.\n\nThis play-and-pause behavior makes a baseball game function as a state machine; a construct in\nwhich a set of\nrepeated by another identical state machine, it will end up in the same state as the original machine.\nHere, the scorecard serves as the record of actions taken within the game.",
+    "problem_description": "You will need to read and parse a baseball scorecard in order to reconstruct the events that took place\nduring that game. As part of this process, you will need to determine the final score of the game, as\nwell as show how the field looked at specific points during the game.\n\n , you can skip this\n\nBaseball is played by two teams on a field known as a diamond, due to the arrangement of four\n\n .T\n . Players on the team currently at bat take turns\nstanding at home base attempting to hit a ball thrown by the pitcher of the team in the field. If the\n based on several\nfactors. If the batter hits the ba and attempt to run counter-clockwise\naround the field, to first, second, and third base, then back to home base. Each runner earns one point\nfor his team when he crosses home base without being tagged out by the team in the field. The teams\nswitch roles once three players on the team at bat are out.\n\n(Continue reading here if you skipped the paragraph above.) Baseball scorecards show the events\nthat occurred while a team is at bat. They are presented as a table, with each row representing a\ndifferent inning and each column showing the actions taken by each player during the inning. These\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\nactions are represented by acronyms for the various plays that can be made during a game. For this\nproblem, we will use a simplified set of acronym or all possible\noutcomes from those plays. These include:\n\nOffensive plays:\n\n • BB - Walk / Base on Balls. The batter has earned four balls and is able to walk to first base\n unopposed. Other runners already on the field do not advance, except as needed to allow the\n batter to move to first base. (e.g., a runner on first base would walk to second base, but a\n runner on second base would not move unless someone was also on first base.)\n • S - Single. The batter hits the ball and is able to advance to first base. Other runners will\n advance one base unless tagged out.\n • D - Double. The batter hits the ball and is able to advance to second base. Other runners will\n advance two bases unless tagged out.\n • T - Triple. The batter hits the ball and is able to advance to third base. Any other runners will\n advance to home base and score unless tagged out.\n • HR - Home Run. The batter hits the ball out of the field and is able to cross home plate and\n score along with any other runners.\n\nOuts:\n\n • B - Bunt. The batter hits the ball a short distance and is tagged out before he can reach first\n base. Other runners already on base will advance one base.\n • FC - A fielder tags out the batter or one of the runners. Other runners\n (including the batter) will advance one or more bases.\n • DP - Double Play. The team in the field tags out two of the runners (one of whom may be the\n batter). Other runners (including the batter) will advance one or more bases if they are not also\n tagged out.\n • K - Strike Out. The batter has earned three strikes and is out without reaching a base. Any\n runners already on base do not advance.\n • PF - Pop Fly. The batter hits the ball up high, but it is caught before touching the ground,\n resulting in an out. Any runners already on base do not advance.\n\nduring the inning; first base is shown at the right of the cell, second base at the top, third base on the\nleft, and home base at the bottom. If the player made it to a base, their initial position will be marked\nwith the acronym for the offensive play they made. As the plays made by teammates allow the player\nto advance around the bases, a number will be displayed at each of the\nthe number of their teammate that allowed the advance. For example, see the cell below showing\n :\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n| 2 |\n| S|\n| 4 |\n\nIn this case, Player 1\nright side). Player 2 later came to bat and allowed Player 1 to advance to second base (indicated by the\n Player 1 to advance, and so his\nPlayer 4 allowed Player 1\n -4 did on their turns at bat just from this cell; this is\ndocumented in their own sections of the scorecard.\n\nWhen a batter or runner is out, the acronym representing the cause of their out is shown in the center\nof the diamond. For example:\n| |\n| DPBB|\n| |\n\nThis player was able to reach first base with a walk; however, before he was able to each any other\nbases, he was tagged out in a double play .\n\nEach cell in the scorecard represents multiple states during the course of the game. The second\nexample shows two states; one in which the batter was able to walk to first base, then another when\n states in\nbetween those states; another player may have struck out between the walk and double play, without\naffecting the position of the runners. As a result, you have to look at the diagrams for other players to\nget a full understanding of what happens during each inning.\n\nYour program must read in a scorecard for each team in order to reconstruct the events that took\nplace during the game. You will then be asked to show the state of the field at specific points during\nthe game, as well as the final score of the game.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers separated by spaces; respectively:\n o X, the number of innings played during the game. This number will be between 1 and 9\n inclusive.\n o Y, the number of points in the game for which you must show the state of the field.\n • Two scorecards laid out over multiple lines. The first scorecard represents the away team and\n the top of each inning; the second scorecard represents the home team and the bottom of each\n inning. The format of each scorecard is as follows:\n o A line containing a header for the scorecard, formatted as follows:\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n ▪ A space followed by a pipe (|)\n ▪ Nine cells containing information about each player, formatted as follows:\n • A space\n number. Players will be listed in their batting order, from 1 to 9.\n • A space\n • A space followed by a pipe (|)\n o A row divider consisting of 65 dashes (-).\n o X table rows, each consisting of four lines of text and containing ten cells. The first cell\n in each row contains spaces except for the second line, which will contain a positive\n integer between 1 and X inclusive. The other cells will contain spaces, numbers, and\n uppercase letter acronyms, arranged as described in the problem description above.\n Cells are divided by a column of pipes (|), and every row ends with a divider line\n consisting of 65 dashes (-).\n • Y lines listing the points during the game for which you must display the state of the field.\n These lines contain the following information, separated by spaces:\n o The phra\n\n o A positive integer from 1 to X inclusive, representing the number of the inning\n o PLAYER\n o A positive integer from 1 to 9 inclusive, representing the number of the player about to\n bat. The point in time to represent is just as the indicated player is stepping up to bat,\n before they have taken the action shown in the scorecard.\n\nTo avoid breaking across pages, the sample input begins on the next page.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n1\n3 5\n | 1 CF | 2 FB | 3 LF | 4 SS | 5 CA | 6 TB | 7 RF | 8 SB | 9 PI |\n-----------------------------------------------------------------\n | | D | | | | | | | |\n1| 2 BB| 4 | K | DP S| DP | | | | |\n | 4 | | | | | | | | |\n-----------------------------------------------------------------\n | | | | | | | | | |\n2| K | | | | | PF | BB| | PF |\n | | | | | | | 8 | HR | |\n-----------------------------------------------------------------\n | | | | | 6 | | | | |\n3| | K | PF | T | BB| S| PF | | |\n | | | | 6 | | | | | |\n-----------------------------------------------------------------\n | 1 FB | 2 RF | 3 CA | 4 SB | 5 TB | 6 LF | 7 SS | 8 CF | 9 PI |\n-----------------------------------------------------------------\n | | D | | | | | | | |\n1| K | | BB| | PF | K | | | |\n | | 4 | 4 | HR | | | | | |\n-----------------------------------------------------------------\n | | | | | | | 8 | 9 | |\n2| B | S| K | | | | 9 S| 1 S| B |\n | | | | | | | 1 | 2 | |\n-----------------------------------------------------------------\n | | | | | | | | | |\n3| | | | | | | | | |\n | | | | | | | | | |\n-----------------------------------------------------------------\nTOP OF 1 PLAYER 4\nBOTTOM OF 1 PLAYER 2\nTOP OF 2 PLAYER 6\nBOTTOM OF 2 PLAYER 3\nTOP OF 3 PLAYER 7",
+    "sample_output": "For each test case, your program must print the following information:\n\n • Y diagrams of the baseball field, representing the state of the game as the indicated player\n comes up to bat during the indicated inning. Each diagram must be formatted as follows:\n o A line containing two spaces followed by the uppercase initials of the player on second\n base. If second base is unoccupied, print two underscores in place of the initials (__).\n o A line containing a space, a forward slash (/), two spaces, and a back slash (\\)\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n o A line containing the uppercase initials of the player on third base, two spaces, and the\n uppercase initials of the player on first base. If either base is unoccupied, print two\n underscores in place of the respective initials (__)\n o A line containing a space, a back slash (\\), two spaces, and a forward slash (/)\n o A line containing two spaces followed by the uppercase initials of the player currently at\n bat.\n o A line showing the score at that point in the game, including:\n ▪\n ▪ A dash (-)\n ▪\n o A line showing the number of outs at that point during the inning, formatted as an\n\n o Remember that no lines should contain any trailing spaces.\n provided innings is the final score, even if the number of innings played is less than 9.\n o If one team had a higher score than the other:\n ▪\n ▪\n ▪ her space\n ▪\n ▪ A dash (-)\n ▪\n o If both teams had the same score:\n ▪\n ▪\n ▪ A dash (-)\n ▪ The aw\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n FB\n / \\\nCF __\n \\ /\n SS\n0-0\n1 OUT\n __\n / \\\n__ __\n \\ /\n RF\n0-1\n1 OUT\n __\n / \\\n__ __\n \\ /\n TB\n3-1\n0 OUT\n __\n / \\\n__ RF\n \\ /\n CA\n5-3\n2 OUT\n CA\n / \\\n__ TB\n \\ /\n RF\n5-4\n2 OUT\nFINAL: HOME TEAM WINS 5-4\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 122,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

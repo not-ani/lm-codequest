@@ -1,0 +1,85 @@
+{
+  "problemId": 313,
+  "year": 2023,
+  "slug": "round-it-out",
+  "title": "Round It Out",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "algebra",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 716,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "cryptography-and-encoding",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "denominations less than one hundredth of its main unit. If a number is excessively precise, we need to",
+    "0.2 rounds down to 0; 0.8 rounds up to 1. However, 0.5 is the midpoint between 0 and 1; with the \"half",
+    "to pay attention to more precise values; 0.500000000001 rounds up to 1."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 6/15; legacy 3/4, 65 points) with tags [algebra, resource-packet] and secondary signals in [Strings And Text Processing, Cryptography And Encoding, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 214: Round It Out",
+    "problem_background": "Numbers can be extremely precise, but very often we don't really need them to be that precise. For\nexample, when working with money, we only need two decimal places, since no currency uses\ndenominations less than one hundredth of its main unit. If a number is excessively precise, we need to\n\"round\" it to a less precise number. However, there are a large number of ways to round numbers,\nand how you do the rounding makes a very big difference.\nYou most likely learned the \"half up\" rounding method in school. In this rounding method, numbers\nare rounded to the nearest value of the desired precision. For example, if rounding to whole numbers,\n0.2 rounds down to 0; 0.8 rounds up to 1. However, 0.5 is the midpoint between 0 and 1; with the \"half\nup\" method, the halfway point will round up, to 1. Note that whenever we say \"round up\" we really\nmean \"round away from 0;\" -0.5 rounds to -1, even though this number has a lesser value. Remember\nto pay attention to more precise values; 0.500000000001 rounds up to 1.\nOther rounding methods follow different rules. For this problem, you'll need to appropriately apply\nthose rules to a variety of situations.",
+    "problem_description": "Please note that this problem will ask you to round numbers in multiple ways. This problem\noverrules the general guidelines for rounding numbers provided in the Reference Materials.\nYou will need to write a program that Is able to implement the various rounding rules listed below to\nround provided numbers to a specific number of decimal places.\ne Half Up [HU] - Round numbers to the nearest value of the desired precision. 5 rounds away\nfrom zero.\ne Half Down (HD] - Round numbers to the nearest value of the desired precision. 5 rounds\ntowards zero.\ne Up (U] - Round all numbers to the next value of the desired precision, moving away from zero.\ne Down (D) - Round all numbers to the next value of the desired precision, moving towards zero.\ne Half Even (HE) - Round numbers to the nearest value of the desired precision. 5 rounds to the\nvalue that is evenly divisible by 2.\ne Half Odd (HO] - Round numbers to the nearest value of the desired precision. 5 rounds to the\nvalue that is not evenly divisible by 2.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nFor example, if we are rounding the following numbers to one decimal place, the results with each\nrounding method would be:\na |. 1.2 1.3 1.2 1.2 1.2\nPs 1: 13 13 1.2 13 1.3\na |: 13 14 13 13 1.3\neens 14 14 1.3 14 1.4\na |: 1.2 13 1.2 1.2 1.3\nae 13 1.4 13 1.4 1.3\n| CR \"1.2 -1.3 \"1.2 \"1.2 -1.3\nae - -1.3 \"1.4 -1.3 \"1.4 -1.3\nAgain, the examples above are for rounding to one (1) decimal place. Rounding to zero (0) decimal\nplaces means rounding to an integer. Rounding to -1 decimal places means rounding to a multiple of\nten.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with\nthe following information, separated by spaces:\ne Adecimal number, X\ne Aone- or two-character code Indicating the rounding method to be used:\no HU =Half Up\no HD = Half Down\no U=Up\no D=Down\no HE = Half Even\no HO = Half Odd\ne An integer, P, indicating the number of decimal places to which X should be rounded\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n6\n1.23 HU 1\n1.23 HO 1\n1.23 HD 1\n5.0 U -1\n5.0 HE -1\n-4.205 D 2",
+    "sample_output": "For each test case, your program must round X to P decimal places using the indicated method and\nprint a single line containing the resulting number. The decimal point should only be printed when\nneeded. Trailing zeroes that occur after the decimal point should not be printed.\n1.2\n1.2\n1.2\n10\n2)\n-4.2\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

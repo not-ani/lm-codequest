@@ -1,0 +1,118 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+Problem 215: Turing Interpreter
+Difficulty: Medium
+Author: Louis Ronat, Denver, Colorado, United States
+Originally Published: Code Quest 2023
+Problem Background
+Alan Turing is widely credited with creating the first mathematical model of a computer. His model,
+the Turing Machine, can be thought of as a mechanical machine which holds a strip of paper called a
+tape. Based on the machine’s internal state and the data printed on the tape at the current position,
+the machine will write new data to the tape, move the tape forward or backwards one step, and update
+its internal state. The Turing Machine forms the basis of defining whether a machine is “Turing
+Complete,” which is an important determination to be made about programming languages.
+Problem Description
+Turing Machines take in a set of instructions which describe what to do in each situation the machine
+might encounter. Each instruction includes five values:
+1. deurrent - The current machine state in which the instruction applies
+2. Sreaa - The tape symbol the machine is currently reading
+3. Swrite - The symbol that should be printed on the tape in that position (overwriting S;eaa)
+4. d- The direction in which to move the tape reader one position after printing (L for left, R for
+right)
+5. Anew - [he new machine state to set
+These values can be combined into a compact form called a 5-tuple:
+{dcurrent» Sread» Swrite 4, Anew}
+A set of 5-tuples forms the complete set of instructions for a Turing Machine, and is known as a
+Turing Table. A sample Turing Table and its interpretation is shown below:
+If the machine ..and reads print this then move and set this
+5-tuple _. symbol in its one space to as the new
+is in state... the symbol... ;
+place... the... machine state
+GoTRA pA [0 1p rig AC
+(AitLa fA [1 [ 1 *P ek Od
+@ioLef| e |. 1 [opt [a |
+|@ooRA |B [0 | 0 | rg [a
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+
+Let’s demonstrate how this machine works in practice. The tables below represent a tape being read
+by the Turing Machine described above. The black cell represents the position of the reader. The
+machine starts in state A.
+oo | t | 1 Qo | lo Tt
+The machine reads in a0, and so executes the first instruction listed above. It writes a 1, then moves
+one position to the right, and remains in state A. After this first step, the tape now looks like this:
+— oo | +t | 1 | lth“ a tt
+The machine is still in state A and is reading another 0. This causes the machine to execute the same
+instruction again. After the completion of that step, it again finds itself in the same situation, and
+repeats the first instruction one more time.
+oo | t+ | 1 | 1 | 1 Ei
+ne §6|
+Now the situation has changed. The machine is still in state A, but now it’s reading a 1. It now executes
+the second instruction: it writes a 1, then moves one position to the left, then sets the state to B.
+Poo fF ct CP a I Ll lee
+With the machine now in state B, it reads a 1, and follows the third instruction: write a 0, move to the
+left, and remain in state B. This continues until the machine encounters a 0.
+— 0 | 1 | iol eel
+| oo | 1 |Loov Bol U]llco | lt
+| 0 | 1 —m Tt
+| 0 Cm lt
+
+OC
+With the zero now reached, the machine executes Its final instruction: write a 0, move to the right, and
+set the state toA.
+0 [Rs |
+We now find ourselves in the same situation we started In: in state A, reading a 0. The machine now
+enters an infinite loop, writing 1's to the tape as It moves to the right, then writing 0’s as it moves to
+the left.
+
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+For this problem, you will need to implement your own Turing Machine that follows the instructions
+provided in a given Turing Table over a certain number of steps. You may operate under the following
+guarantees:
+e The machines you implement will never move beyond the edges of the provided tape.
+e Machines will always start in state A.
+e Machines will always start in the exact middle of the tape, which will always contain an odd
+number of symbols.
+e The provided 5-tuples will cover every possible scenario the machine may encounter.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+e Aline containing a single positive integer, T, representing the number of instructions contained
+in the Turing Table
+e T lines, each containing a 5-tuple with values listed in the same order as described above. The
+5-tuple will be wrapped with curly braces [{ and }] and each value will be separated by a
+comma and a Space.
+o Machine states [qcurrent ANd Anew! will always be represented by uppercase letters.
+o Symbols [Sreaq and Swrite} will always be single-digit non-negative integers.
+o The direction d will always be a capital L (for left] or R [for right).
+e Aline containing symbols separated by spaces, representing the initial tape given to the
+machine. The tape may contain any odd number of symbols greater than 1.
+e Aline containing a positive integer, X, indicating the number of steps to simulate for this
+machine.
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 4 ===
+From Lockheed Martin Code Quest Academy - https://Imcodequestacademy.com
+2
+4
+{A, Qe, 1, R, A}
+{A, 1, 1, L, B}
+{B, 1, Qe, L, B}
+{B, Qe, Qe, R, A}
+@110001
+8
+8
+333333333033333333 3
+20
+Sample Output
+For each test case, your program must print the state of the tape after X steps have been completed
+by the machine. Print the entire tape on a single line, and separate values on the tape with spaces.
+@100001
+333333321000033 3333
+
+© 2023 Lockheed Martin Corporation. All Rights Reserved.

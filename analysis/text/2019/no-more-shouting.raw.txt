@@ -1,0 +1,39 @@
+                                                            - www.lmcodequestacademy.com
+
+Problem 89: No More Shouting
+Difficulty: Easy
+
+Author: Brett Reynolds, Orlando, Florida, United States
+
+Originally Published: Code Quest 2019
+
+Problem Background
+
+VERY
+
+by converting UPPERCASE SHOUTING into lowercase whispers. Try to stay calm as you solve this
+problem.
+
+Problem Description
+Your program will be given lines of text in which all letters are uppercase. You must convert these
+letters to lowercase without otherwise changing the content of the text.
+
+Sample Input
+The first l                          received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line of text
+consisting of uppercase letters, numbers, spaces, and/or punctuation.
+2
+THIS SENTENCE IS IN ALL CAPS
+SHOUTING ISN’T NICE.
+
+Sample Output
+For each test case, your program must output the provided string after replacing all uppercase letters
+with their lowercase equivalents. Spaces, numbers, and punctuation should not be modified.
+this sentence is in all caps
+shouting isn’t nice.
+
+
+
+
+                   © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+

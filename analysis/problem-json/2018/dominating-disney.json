@@ -1,0 +1,89 @@
+{
+  "problemId": 37,
+  "year": 2018,
+  "slug": "dominating-disney",
+  "title": "Dominating Disney",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "mazes"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 84.89,
+  "tokenCount": 358,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Your family is going to Disney World in Orlando, FL during the busiest time of the year, so it's up to you",
+    "the amount of time it takes to walk each path. If there is ever a tie between two or more paths, choose",
+    "the path that starts with the smallest Path #. For example, if Path #1 > Path #2 > Path #4 > Path #6",
+    "takes the same amount of time as Path #7 > Path #6 > Path #4 > Path #2, you should choose the first",
+    "with Path #1's time and ending with Path #7's. All path times will be greater than 0.",
+    "attractions. If the fastest path is through Path #1 > Path #2 > Path #3 > Path #5 > Path #6, then you"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L2 standard, score 6/15; legacy 4/4, 100 points) with tags [mazes] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 87: Dominating Disney",
+    "problem_background": "Your family is going to Disney World in Orlando, FL during the busiest time of the year, so it's up to you\nto plan the most efficient way to hit the most popular rides: Pirates of the Caribbean, Seven Dwarfs\nMine Train, Space Mountain, and Splash Mountain. Your challenge is to find the quickest way to\nnavigate through crowds, parked strollers, and character Meet-and-Greets.",
+    "problem_description": "The map below shows the locations of all four rides and the paths that lead to them. You will be given\nthe amount of time it takes to walk each path. If there is ever a tie between two or more paths, choose\nthe path that starts with the smallest Path #. For example, if Path #1 > Path #2 > Path #4 > Path #6\ntakes the same amount of time as Path #7 > Path #6 > Path #4 > Path #2, you should choose the first\noption. Sometimes it may be fastest to revisit a ride to which you've already been!\n4\nPath #2\nPath #6\n4 mS\nwmoUenyTals\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line with seven positive integers separated by spaces, corresponding to the time it will\ntake to walk each of the seven paths in the map above. The path times will be in order, starting\nwith Path #1's time and ending with Path #7's. All path times will be greater than 0.\n3\n5 107624 12\n15 8 20 7 205 10\n481066 8 10",
+    "sample_output": "For each test case, your program should output one line containing the fastest path to ride all four\nattractions. If the fastest path is through Path #1 > Path #2 > Path #3 > Path #5 > Path #6, then you\nwillprint:1 2 3 5 6.\n1246\n7642\n1246\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 62,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

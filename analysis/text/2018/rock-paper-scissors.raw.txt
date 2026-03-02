@@ -1,0 +1,62 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 73: Rock, Paper, Scissors “Scissors *
+eats paper
+Difficulty: Easy @-, A)
+Originally Published: Code Quest 2018 an oe
+Problem Background *y, ce
+Rock, Paper, Scissors is a simple game typically played head to head )
+by two players. The players in unison say “rock, paper, scissors” and
+simultaneously form one of those three shapes with their hand. The
+winner is determined by comparing hands where ROCK beats SCISSORS, SCISSORS beats PAPER,
+and PAPER beats ROCK.
+Problem Description
+For this problem, you are going to be determining the winner of a series of ROCK/PAPER/SCISSORS
+showdowns. Simple, right? However, to make this more interesting, we are going to allow for a
+random number of players in each round (2 or more).
+Pay close attention to the following rules when determining the winner of each round:
+e ROCK beats SCISSORS
+e SCISSORS beats PAPER
+e PAPER beats ROCK
+e lf there is not a single winner, the result is "NO WINNER"
+Consider these examples:
+e |Ina4player game with hands of ROCK, SCISSORS, ROCK, ROCK the result is "NO WINNER"
+because the 3 people with ROCK each beat SCISSORS, but tie with each other.
+e |Ina4 player game with hands of ROCK, PAPER, ROCK, ROCK the winner is “PAPER” because
+the single player with PAPER beats all other players with ROCK.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e 2ormore letters from the set of R, P, or S [representing ROCK, PAPER or SCISSORS} in any
+sequence separated by single spaces.
+Note: The letters (R, P and S} will always be upper case and can occur more than once in a round.
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+10
+RS
+RPRR
+RPS
+PSPSPRPSSR
+PPP
+SRSSSSSSSSSSSSSSSS5S
+PR
+RSR
+SPP
+ss
+Sample Output
+For each test case, your program should output the single winner in the form "ROCK", “PAPER” or
+"SCISSORS" (upper case], or "NO WINNER" if no single winner prevails.
+ROCK
+PAPER
+NO WINNER
+NO WINNER
+NO WINNER
+ROCK
+PAPER
+NO WINNER
+SCISSORS
+NO WINNER
+
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

@@ -1,0 +1,87 @@
+{
+  "problemId": 302,
+  "year": 2023,
+  "slug": "detecting-multipaction",
+  "title": "Detecting Multipaction",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "arrays",
+    "lockheed-martin",
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 608,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "frequency-counting"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 14,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "phase null and third harmonic channels, between 60% and 85% of their maximum power output. Your",
+    "show a power reading between .6 and .85 of their maximum outputs [inclusive], that indicates an event",
+    "line will consist of a list of decimal values between 0 and 1 exclusive, separated by spaces. Both lines"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L2 standard, score 6/15; legacy 2/4, 15 points) with tags [arrays, lockheed-martin, logic] and secondary signals in [Simulation And State, Algebra And Arithmetic, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 14 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Frequency Counting using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 203: Detecting Multipaction",
+    "problem_background": "Multipaction is a phenomenon experienced by radio frequency (RF] devices exposed to the vacuum of\nspace. Free electrons floating around can be accelerated by the energy in the RF field. When these\nelectrons hit a metallic surface in the device, they can release additional electrons. These electrons go\non to impact more surfaces, creating an exponentially growing electron cascade that can damage or\ndestroy the device. Luckily, it's possible to detect when multipaction events occur in order to protect\nthe integrity of these devices.",
+    "problem_description": "Lockheed Martin Space Systems is working on a new communications satellite system that includes\nan array of RF antennas. Your customer is concerned about the risk of multipaction events, and has\nasked your team to develop a system to automatically disable an antenna for a short period when it\ndetects a multipaction event.\nWhile most transmitters and antennas are intended to operate on a particular frequency, other\nfrequencies - known as harmonics - can interfere with that signal. To combat this, your satellites will\nlisten on multiple frequencies in order to eliminate this interference. Fortunately, this also gives you\nthe information you need to identify multipaction events.\nYou've noticed during testing that a multipaction event results in abnormally high readings In both the\nphase null and third harmonic channels, between 60% and 85% of their maximum power output. Your\nteam lead believes that a subroutine monitoring these two channels could give enough warning about\na multipaction event to shut down the antennas before they can overload. Your team needs to develop\nthis subroutine and test it before it's loaded onto the satellites. If, for a given time index, both channels\nshow a power reading between .6 and .85 of their maximum outputs [inclusive], that indicates an event\nwhich should be reported.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines of text,\ncontaining the readings obtained from the phase null and third harmonic channels, respectively. Each\nline will consist of a list of decimal values between 0 and 1 exclusive, separated by spaces. Both lines\nwill contain the same number of values.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n-3 .61 .4 .15 .81 .47 .98\n.2 .64 .7 .36 .63 .71 .09\n-45 .53 .59 .13 .21 .78 .34 .78 .91\n-87 .71 .32 .33 .58 .61 .79 .86 .62\n-5 .71 .42 .36 .49 .82 .6 .21\n.67 .41 .76 .83 .85 .12 .51 .92",
+    "sample_output": "For each test case, your program must print a single line containing a sentence summarizing the\nfindings of your subroutine, as follows:\ne If no multipaction events were detected, print \"No multipaction events detected.\"\ne If one multipaction event was detected, print \"A multipaction event was detected at time index\nX.\", replacing X with the index number of the detected event.\nef more than one multipaction event was detected, print \"N multipaction events were detected\nat time indices: X.\", replacing N with the total number of detected events, and X with a space-\ndelimited list of the index numbers of detected events in increasing order.\nIndex numbers correspond to the position of the values within the provided arrays of data. The first\nitem in each list has an index number of 0.\n2 multipaction events were detected at time indices: 1 4.\nA multipaction event was detected at time index 5.\nNo multipaction events detected.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

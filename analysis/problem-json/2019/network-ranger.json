@@ -1,0 +1,82 @@
+{
+  "problemId": 91,
+  "year": 2019,
+  "slug": "network-ranger",
+  "title": "Network Ranger",
+  "difficultyLevel": "4",
+  "points": 280,
+  "tags": [
+    "binary"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 612,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "by writing an IP address followed by a slash and the number of bits that match between all members"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 6/15; legacy 4/4, 280 points) with tags [binary] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 107: Network Ranger",
+    "problem_background": "How is the internet like the post office? They both use addresses!\nComputers and other devices that connect to the internet are assigned an Internet Protocol [IP]\naddress when they connect. While a newer format is available, most systems still use the |Pv4 format\nfor these addresses. In this format, an IP address consists of four numbers, separated by periods.\nEach number can range from 0 to 255. For example, the address 127.0.0.1 always represents your own\ncomputer [the \"localhost\").\nAs with any other piece of data, your computer stores these addresses in a binary format. Each\nnumber in the address is represented by an eight-bit binary string of 0's and 1's; these strings are\nconcatenated with each other to form the full address. For example, the IP address 166.23.250.209 is\nconverted as:\n\niol ifojo}i}tfofofofolr fol fafa} fifafifi fo} +fo}+]+fo}1fojofofy |\nJust like mailing addresses can be grouped by a ZIP code or postal code, IP addresses can be grouped\nby blocks. Internet companies can reserve these blocks to use in assigning IP addresses to their\ncustomers, through a system called Classless Inter-Domain Routing (CIDR). A CIDR block is defined\nby writing an IP address followed by a slash and the number of bits that match between all members\nof the block [on the left side of each address]. For example, the IP addresses 192.168.0.0 and\n192.168.108.68 are represented as the following binary numbers:\n\nSO\n\nFT Loo TaoTa] ToT Poy [ola] o o[oToToToyoToTo[opoyoyo oyoyoya|\n\n[| 1 |o]o}oyolo}o) : Jo] + {0} : [oloyoyo] +]: fol: |: folayo) + fofojoyayay +\nThe first 17 bits of both addresses are the same, so these addresses are part of the 192.168.0.0/17\nblock (any further matches after the first mismatch aren't counted). This could also be written as the\n192.168.108.65/17 block, but the convention is to use the first [smallest] address in a block when\nwriting it out in this manner.\n\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\nBlocks can be any size from /0 to /32. A/32 block would require that all 32 bits match; this represents\na single address. A/O block wouldn't require that any bits match; this represents the entire internet!\nFor this problem, you are working with the FBI's cyber crimes division to track down a ring of internet\nscammers using ransomware to attack innocent people. You've been able to track down a list of IP\naddresses used by the scammers. The FBI wants to get a search warrant to figure out who Is behind\nthese IP addresses, but a judge won't issue the warrant unless you can identify the smallest possible\nrange that covers all of those addresses.",
+    "problem_description": "Your program will be given a list of IPv4 addresses and must identify the smallest CIDR block that\ncontains every address. Each CIDR block should be written using the first [smallest] address within\nthe block; that is, 192.168.0.0/16 may be an acceptable answer, but 192.168.0.1/16 is not.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\ne Aline containing a single positive integer, X, indicating the number of IP addresses used In this\n\ntest case\n\ne Xlines, each containing a single |Pv4 address\n2\n2\n192.168.0.0\n192.168.255.255\n4\n32.73.94.16\n32.73.89.172\n32.73.95.210\n32.73.92.82",
+    "sample_output": "For each test case, your program must output the smallest CIDR range that contains every listed IP\naddress, using the format described above.\n192.168.0.0/16\n32.73.88.0/21\n\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

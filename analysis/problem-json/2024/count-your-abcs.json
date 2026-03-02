@@ -1,0 +1,82 @@
+{
+  "problemId": 331,
+  "year": 2024,
+  "slug": "count-your-abcs",
+  "title": "Count Your ABCs",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 77.5,
+  "tokenCount": 225,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 2/15; legacy 2/4, 10 points) with tags [strings] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 224: Count Your ABC's",
+    "problem_background": "Your friend is running their first marathon next month, and you want to surprise them by sticking\nletters on their window that read \"FUTURE MARATHONER LIVES HERE.\" When searching for letter\ndecals online, you find that the most affordable set contains 26 letters (A-Z). You need to know how\nmany sets you'll need to buy in order to complete the\nprogram that can calculate that for any message!",
+    "problem_description": "Given an input phrase, you need to know how many alphabets worth of letter decals you would need in\norder to completely spell out the phrase. Each set of decals contains exactly one of each letter in the\nEnglish alphabet (from A through Z). You can ignore spaces when making your calculations, and\nmessages won't include any punctuation.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a message consisting of uppercase letters and spaces.\n4\nFUTURE MARATHONER LIVES HERE\nCODE QUEST IS FUN\nLOCKHEED MARTIN CORPORATION\nHELLO WORLD",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the\nnumber of decal sets needed to complete the message.\n5\n2\n4\n3\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

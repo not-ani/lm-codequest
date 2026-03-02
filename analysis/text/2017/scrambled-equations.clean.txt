@@ -1,0 +1,41 @@
+=== PAGE 1 ===
+
+Problem 56: Scrambled Equations
+Problem Background
+You will be given a set of positive integers and operators. It will be your job to write a program to
+determine If the integers and operators can be arranged to produce a specific result.
+Problem Description
+The possible operators are: +, -, *, and/. These specify addition, subtraction, multiplication, and
+division respectively. Basic order of operations should be applied when evaluating any equation!
+There are no parentheses or exponents allowed.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include a single line containing:
+
+e A positive integer, representing the result you are trying to attain.
+
+e Acolon(:]
+
+e Alist of positive integers and mathematical operators, separated by spaces. Integers and
+
+operators may be repeated within a test case, and may be presented in any order.
+
+4
+12:43 9 * /
+14:8 122 - 17 *
+2133:+ +5 6 7 20 -
+1:* 771 /
+Sample Output
+For each test case, your program should output either:
+
+e TRUE if the entire set of integers and operators can be combined to evaluate to the given
+
+solution.
+
+e FALSE if they cannot.
+TRUE
+TRUE
+FALSE
+TRUE
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

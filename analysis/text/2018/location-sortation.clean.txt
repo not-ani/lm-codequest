@@ -1,0 +1,24 @@
+=== PAGE 1 ===
+Problem 69: Location Sortation
+Problem Background
+David works for a general sales company as a software engineer and has been asked to create a
+system that stores all the locations where a product is bought. David created this system, however it
+was impossible to navigate easily as all the locations weren't sorted.
+Problem Description
+Write a program that sorts all the locations in David's system alphabetically
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Acountry's name [none will be repeated).
+4
+America
+England
+Poland
+Australia
+Sample Output
+Your program should print out the names of each country in alphabetical order.
+America
+Australia
+England
+Poland
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved

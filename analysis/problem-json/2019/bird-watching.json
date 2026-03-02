@@ -1,0 +1,94 @@
+{
+  "problemId": 13,
+  "year": 2019,
+  "slug": "bird-watching",
+  "title": "Bird Watching",
+  "difficultyLevel": "4",
+  "points": 200,
+  "tags": [
+    "machine-learning",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 1005,
+  "primaryTopic": "machine-learning-and-classification",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "algebra-and-arithmetic",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "graph-search",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 41,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Stable tie handling in sorted output",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "and shows you there is an apparent correlation between certain measurements and a bird's family:",
+    "algorithm works by calculating the \"distance\" between an unknown datum point and each known data",
+    "In this problem, your algorithm should calculate the distance between the given unknown data point",
+    "The formula for calculating distance between N-dimensional points is as follows:"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Machine Learning And Classification problem (L4 hard, score 12/15; legacy 4/4, 200 points) with tags [machine-learning, resource-packet] and secondary signals in [Geometry And Trigonometry, Algebra And Arithmetic, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 41 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search, Sorting Ordering using Array List, Graph Adjacency List, Queue Or Stack, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Tie-breaking rules; Stable tie handling in sorted output; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 108: Bird Watching",
+    "problem_background": "Machine learning (ML) is a fancy type of artificial intelligence algorithm that uses patterns of\npreviously-seen data to make predictions about new data that's never been seen before. ML\nalgorithms can be very complex and can be used to solve extremely difficult problems; for example,\nneural networks simulate how individual cells in a real, living brain function. However, some are\nsimple, straight-forward, and are great at solving pattern-related problems. In this problem, you'll\nneed to create a machine learning system of your own!\nYou are working with the local park service to sort through pictures they've taken of birds recently.\nThey want to be able to use these pictures to track the populations of certain species, but they have a\nvery large number of photos and need to find a way to organize them. They decide to follow the\npractice of animal taxonomy and organize them by the family of the bird pictured in the photo. With the\nnumber of photos to sort through, they need an automated means of organizing the photos this way.\nYour colleague suggests that you use measurements of the birds obtained from the photographs to\npredict a bird's taxonomic family. She retrieves a set of information about a long list of bird species\nand shows you there is an apparent correlation between certain measurements and a bird's family:\nPres ee .\nobo\" Sinn ° ee e » oe \"en\nSt e. oe\" 6\nsplgstahasttte ts\n4 yy e he Qaa aA A 4\n' ah a, * as 4\n. A Aaa ee\nMeh\n' » & eaten t alal atio\n1 a] *. =f i ae oo\" on .\n: os alla | an Le}\na4\" ee ara apt om\nAAccipitridae © Passeridae ™ Cathartidae\nThis graph is called a t-SNE embedding, a type of graph that converts multiple measurements [in this\ncase four] into a two-dimensional coordinate. Each point is color-coded based on the bird's taxonomic\nfamily. As your colleague points out, most of the colors are grouped together, giving her hypothesis\nthat a pattern can be identified more weight. Her suggestion is to determine how \"far away\" an\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nunknown bird is from these known measurements, and use that to make a reasonable prediction of\nthe unknown bird's family.",
+    "problem_description": "Your colleague's idea is called a k-Nearest Neighbor (KNN) algorithm. This will predict an unknown\nbird's family based upon available taxonomic data and the measurements of the unknown bird. A kNN\nalgorithm works by calculating the \"distance\" between an unknown datum point and each known data\npoint. The k known data points closest to the unknown datum are then used to \"vote\" for the final\ndecision.\nIn this problem, your algorithm should calculate the distance between the given unknown data point\nand all known data points. Once all distances have been calculated, count how many times each family\nof birds appears within the K closest points. This is the \"voting\" process mentioned before. Whichever\nfamily gets the most votes is selected as the family for the unknown bird.\nIn general, the value of K for this algorithm must be an integer; when there are only two possible\nanswers, this is usually an odd integer, to avoid the likelihood of ties during the voting process. Here\nwe have three possible answers, so ties will be possible. To address this, start with an initial value of K\n= 5 for all unknown birds. In the event there Is a tie, increment K by 1 until the tie is broken; reset K to\n5 for the next unknown bird.\nThe formula for calculating distance between N-dimensional points is as follows:\n\nApp. = V(X — X2)? + (V1 — Yo)? + + (Ny — Np)?\nEach bird will be represented by four points of data in addition to its family - its length, body width,\nwingspan, and the angle of its wings relative to its body.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\ne Aline containing two positive integers separated by spaces: X, representing the number of\nknown birds, and Y, representing the number of unknown birds.\ne A total of X lines containing information about known birds. Each line will contain the following\nvalues, separated by spaces:\no One of the words \"Accipitridae\", \"Passeridae\", or \"Cathartidae\", representing the bird's\ntaxonomic family\n\no Adecimal number representing the bird's length in inches.\n\no Adecimal number representing the bird's body width in inches.\n\no Adecimal number representing the bird's wingspan in inches.\n\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\no Adecimal number representing the bird's wing angle in degrees.\ne A total of ¥ lines containing information about unknown birds in your available photographs.\nEach line will contain the following value, separated by spaces:\no Adecimal number representing the bird's length in inches.\no Adecimal number representing the bird's body width in inches.\no Adecimal number representing the bird's wingspan in inches.\no Adecimal number representing the bird's wing angle in degrees.\n1\n15 3\nAccipitridae 12.30 7.03 25.32 88.59\nAccipitridae 21.38 7.57 22.18 88.71\nPasseridae 16.57 7.05 25.88 89.27\nPasseridae 13.34 6.24 21.37 88.95\nPasseridae 15.75 6.58 22.16 89.35\nAccipitridae 15.16 5.17 22.43 89.04\nCathartidae 18.61 6.68 23.37 88.83\nAccipitridae 21.32 8.14 20.09 88.55\nCathartidae 18.35 7.01 20.64 88.14\nCathartidae 13.61 5.33 23.72 90.21\nCathartidae 16.88 6.63 24.59 88.48\nAccipitridae 15.63 8.66 23.19 88.51\nPasseridae 17.29 7.62 26.46 89.31\nPasseridae 20.03 8.68 20.97 89.05\nCathartidae 19.19 7.74 22.31 88.09\n19.37 15.35 17.30 15.28\n12.76 21.96 14.41 16.84\n20.33 15.51 16.29 17.10",
+    "sample_output": "For each test case, your program must print the predicted taxonomic family for each unknown bird,\none per line.\nAccipitridae\nCathartidae\nAccipitridae\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 122,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

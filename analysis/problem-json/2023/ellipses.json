@@ -1,0 +1,89 @@
+{
+  "problemId": 305,
+  "year": 2023,
+  "slug": "ellipses",
+  "title": "Ellipses...",
+  "difficultyLevel": "2",
+  "points": 30,
+  "tags": [
+    "algebra",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 87.33,
+  "tokenCount": 402,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "simulation-and-state",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 22,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "defined by two points, called foci. For each point on the ellipse, the sum of the distances between that"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 11/15; legacy 2/4, 30 points) with tags [algebra, lockheed-martin] and secondary signals in [Geometry And Trigonometry, Simulation And State, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~22 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover); Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 206: Ellipses...",
+    "problem_background": "Engineers at Lockheed Martin Missiles & Fire Control are conducting a series of test simulations\nagainst a prototype weapon system. The weapon's range is simulated by a long ellipse in the direction\nthe weapon is facing. The weapon should be able to identify if it's able to reach a given target; that Is, if\nthe target is actually within the weapon's range or not. Your team has been asked to assist with one of\nthese tests.",
+    "problem_description": "An ellipse is similar to a circle that's been squashed so it's much wider in one direction. Ellipses are\ndefined by two points, called foci. For each point on the ellipse, the sum of the distances between that\npoint and each of the two foci is the same. In the example below,A+B=C+ D.\nfe D\nGiven the coordinates of the two foci forming the ellipse that represents the weapon system's range\nand the maximum width of that ellipse, you'll need to determine which points are inside the ellipse,\nand thus within the weapon system's functional range. No point involved in the test will be within 0.001\nunits of the edge of the ellipse.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing six values, separated by spaces:\no X1,anumber representing the X-coordinate of the ellipse's first focus point\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\no Y1,anumber representing the Y-coordinate of the ellipse's first focus point\no X2,a number representing the X-coordinate of the ellipse's second focus point\no Y2,anumber representing the Y-coordinate of the ellipse's second focus point\no W, anumber representing the maximum width of the ellipse\no N, a positive integer representing the number of test points\ne N lines, each containing two numbers separated by spaces, representing the X and Y\ncoordinates [respectively] of a point involved in the test.\n1\n105066\n@2\n11\n20\n3 -1\n4 -2\n4 -2.5",
+    "sample_output": "For each test case, your program must print a single line for each test point involved in the test; print\n1 if the point is within the ellipse, or 0 if it is not.\n7)\n1\n1\n1\n1\n7)\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 11,
+  "difficultyScoreFinal": 11,
+  "difficultySortScore": 112,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

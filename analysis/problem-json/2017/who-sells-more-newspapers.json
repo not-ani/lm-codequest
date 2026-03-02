@@ -1,0 +1,79 @@
+{
+  "problemId": 129,
+  "year": 2017,
+  "slug": "who-sells-more-newspapers",
+  "title": "Who Sells More Newspapers?",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 79.78,
+  "tokenCount": 266,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L2 standard, score 4/15; legacy 2/4, 25 points) with tags [logic] and secondary signals in [Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 61: Who Sells More Newspapers? Eg",
+    "problem_background": "You have been asked to find out which newspaper has more subscribers in a certain area.",
+    "problem_description": "A neighborhood street has houses on both sides of the street. Every house receives exactly one\nnewspaper [either the Times or the Herald]. You will be told how many houses subscribe to the Times,\nand how many houses subscribe to the Herald. Your task Is to figure out which newspaper has the\nbigger subscribership and how many more subscribers that paper has.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Two numbers separated by a space. The first number is the number of Times subscribers and\nthe second number is the number of Herald subscribers.\n3\n22 9\n6 14\n12 12",
+    "sample_output": "If your program calculates that the number of subscribers is equal for both newspapers, It should\noutput the following message:\nTimes and Herald have the same number of subscribers\nlf your program calculates that the number of subscribers is not equal for both newspapers, it should\noutput the following message:\n[Newspaper name] has [total difference] more subscribers\nWhere\n[Newspaper name] = \"Times\" or \"Herald\" (excluding quotes]\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nTimes has 13 more subscribers\nHerald has 8 more subscribers\nTimes and Herald have the same number of subscribers\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

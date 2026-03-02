@@ -1,0 +1,97 @@
+{
+  "problemId": 352,
+  "year": 2024,
+  "slug": "ship-refueling",
+  "title": "Ship Refueling",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "data-management",
+    "recursion",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 803,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "recursion-and-backtracking",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation",
+    "recursion-backtracking",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 30,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "high",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "itself adrift and in a great deal of trouble, f rea a ee Gye J >"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L5 brutal, score 14/15; legacy 4/4, 100 points) with tags [data-management, recursion, sorting] and secondary signals in [Data Management And Aggregation, Recursion And Backtracking, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 30 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation, Recursion Backtracking, Sorting Ordering using Array List, Recursion Stack, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: high, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 244: Ship Refueling",
+    "problem_background": "Every branch of the military is expected to maintain combat readiness at all times. In one regard, this\n\npreparedness Is even more critical for the Z a\n\nNavy. Ships require large amount of fuel in ———\n\norder to operate, and there aren t any gas Pe ~- 2 ee\n\nstations floating around in the middle of the ey eee a\n\nocean! A ship that runs out of fuel could find \"as eS 27 fee ae | pa\n\nitself adrift and in a great deal of trouble, f rea a ee Gye J >\n\neven If they're not actively involved ina p tg a 4 Lage\n\ncombat situation. yeaa \"re\n\nTo help address these concerns, many\n\nnavies employ replenishment oilers, vessels\n\nthat carry huge amounts of fuel and supplies The HMAS Sirius (Royal Australian Navy, right] refuels the USS Juneau\n\n. (United States Navy, left} while at sea.\n\nand the equipment needed to transfer both\n\nto another ship while at sea. These ships greatly improve a navy's ability to deploy its fleets over large\n\ndistances, as they need not rely quite so heavily on land-based ports for resupply. These ships typically\n\nalso serve as command ships for admirals and fleet commanders, due to their ability to support other\n\nvessels and their lack of direct involvement in combat situations.",
+    "problem_description": "Your team is working with the captain of the HMAS Sirius, pictured above, to manage a remote\n\nrefueling operation for allied ships in the area. You will be given a tactical readout of ships in the\n\nvicinity and must determine which ships should be refueled and in what order. Allied vessels should\n\nbe refueled before any neutral vessels receive any fuel [and hostile vessels can be ignored entirely);\n\nwithin each of those categories, ships should be prioritized based on the amount of fuel they have\n\nremaining (those with the least amount of fuel remaining should be addressed first].\n\nShips will be resting at anchor while they wait to be refueled, so they won't be moving from their\n\nreported positions while waiting for the Sirius to arrive. However, they still have to burn some fuel in\n\norder to continue generating power for other ship's systems. You may not be able to reach all ships\n\nbefore they run out of fuel, but fortunately there are other replenishment oilers in the area; if the\n\nSirius cannot get to a ship before it runs out of fuel, don't include it in your schedule. You can assume\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nthe Sirius carries enough fuel to resupply all the vessels it is able to reach. Each refueling operation\nwill take 30 minutes to complete, once the Sirius arrives at the target ship.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing the following information about the HMAS Sirius, separated by spaces:\no A positive decimal value, representing the Sirius' cruising speed in kilometers/hour\no An integer value, representing the Sirius' initial X coordinate [in kilometers]\no An integer value, representing the Sirius' initial Y coordinate [in kilometers]\no A positive integer value, S, representing the number of ships on the Sirius' radar\ne Slines, each containing the following information about the ships in the area that require\nrefueling, separated by spaces:\no Astring containing upper- and lowercase letters, representing the name of the ship\no Astring, either \"Allied\", \"Neutral\", or \"Hostile\", representing the disposition of the ship\no An integer value, representing the ship's X coordinate [in kilometers]\no An integer value, representing the ship's Y coordinate [in kilometers]\no A positive decimal value, representing the ship's remaining fuel fin liters]\no A positive decimal value, representing the ship's fuel burn rate [in liters/hour)\n2\n24.4 -14 -74 6\nWollongong Allied 57 59 228.8 39.2\nGladiator Neutral 45 -29 685.5 15.7\nUnidentifiedA Hostile -71 77 227.2 30.6\nMermaid Allied 35 54 731.0 41.2\nNorman Allied -68 6 963.0 32.6\nSydney Allied -31 -2 834.6 33.1\n25.7 81 -62 6\nUnidentifiedA Hostile -6 -38 943.7 28.3\nUnidentifiedB Hostile -5@ 62 271.6 20.9\nStuart Allied 83 20 786.6 45.7\nIndependence Neutral 69 17 985.4 12.3\nParramatta Allied -29 -51 513.1 38.0\nGlenelg Allied 9 76 694.7 27.9",
+    "sample_output": "For each test case, your program must print the names of each ship the Sirius should refuel, one per\nline, in the order in which they should be refueled. Ships which are not refueled by the Sirius should be\nomitted.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nMermaid\nSydney\nNorman\nGladiator\nParramatta\nGlenelg\nStuart\nIndependence\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 14,
+  "difficultyScoreFinal": 14,
+  "difficultySortScore": 142,
+  "difficultyClassLevel": 5,
+  "difficultyClassLabel": "brutal",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 3,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,87 @@
+{
+  "problemId": 236,
+  "year": 2022,
+  "slug": "tricky-timecards",
+  "title": "Tricky Timecards",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "dates-times",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 83.74,
+  "tokenCount": 343,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "strings-and-text-processing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "number-theory"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 13,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "and at least one space. All employee names will be unique.",
+    "o If the employee worked between 1 (inclusive) and 2 (exclusive) hours, print the word"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L4 hard, score 10/15; legacy 2/4, 20 points) with tags [dates-times, lockheed-martin] and secondary signals in [Algebra And Arithmetic, Strings And Text Processing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Number Theory using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 166: Tricky Timecards",
+    "problem_background": "In any workplace environment, tracking how much time you work is an important factor in making\nsure you get paid. Large corporations like Lockheed Martin also use timecard information as a basis\nfor estimating the cost of potential contracts; by checking how much time was spent on previous\ncontracts, an educated guess can be made as to how much time will be required for similar work.",
+    "problem_description": "Your manager is out on vacation and has asked her assistant to manage some of her responsibilities\n ly, the\nIT department has just taken the timecard system down for maintenance,\nuntil just before the approval deadline! The good news is the timecard information can be accessed\nfrom another system, but it will need to be added\nyour help in writing a program that can read this data and summarize it for her, so she can quickly",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining the following information, separated by commas:\n\n • ch will contain uppercase and lowercase letters\n and at least one space. All employee names will be unique.\n • Five time values, each in HH:MM format, representing the amount of time worked by that\n employee for each day of the week (Monday through Friday)\n3\nPeter Gibbons,01:23,04:16,00:59,02:23,00:00\nMilton Waddams,08:00,08:00,08:00,08:00,08:00\nBill Lumbergh,08:31,07:59,06:01,08:55,05:30",
+    "sample_output": "For each test case, your program must print a single line containing the following information:\n\n • The employe name, as provided in the input\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\n • An equals sign (=)\n subject to the points below:\n o If the employee worked between 1 (inclusive) and 2 (exclusive) hours, print the word\n\n o\n o If the number of minutes is equal to 0, omit the number of minutes; instead, simply print\n the number of hours, without any trailing whitespace.\nPeter Gibbons=9 hours 1 minute\nMilton Waddams=40 hours\nBill Lumbergh=36 hours 56 minutes\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

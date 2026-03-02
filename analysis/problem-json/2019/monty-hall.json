@@ -1,0 +1,84 @@
+{
+  "problemId": 88,
+  "year": 2019,
+  "slug": "monty-hall",
+  "title": "Monty Hall",
+  "difficultyLevel": "3",
+  "points": 170,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.6,
+  "tokenCount": 930,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "the 67% correct chance once shared between the two unselected doors to the single remaining door.",
+    "The game will start with a number of doors (greater than 3). As before, only one door actually contains"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 3/4, 170 points) with tags [resource-packet] and secondary signals in [Simulation And State, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 100: Monty Hall",
+    "problem_background": "game show\n\nthe choice of three doors. Behind one door was a car, but goats were behind the other two. The\ncontestant would pick a door - for example, Door Number 1 - and the host, who knew what was behind\neach door, would pick a different door - for example, Door Number 3 -\nwould always contain a goat. The host would then give the contestant the option to switch to the other\nunopened door (Door Number 2, in this case).\n\nIt may seem counter-intuitive, but the answer is yes - the contestant is actually twice as likely to win if\nthey switch! The reason why has stumped even experts in mathematics until they had the solution\n\nWhen the contestant makes their first choice, each door has a 33% chance of having a car behind it. To\nput this another way, there - that the car is behind one of the\nother two doors.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\ndoor still has a 33% chance of being right, and a 67% chance of being wrong. What has changed is that\n\nthe 67% correct chance once shared between the two unselected doors to the single remaining door.\n\nTo summar\nremaining, that means the contestant has a 67% of being right",
+    "problem_description": "that wants to create a new game show based upon the Monty Hall\n\nmake things more exciting.\n\nThe game will start with a number of doors (greater than 3). As before, only one door actually contains\na prize. The contestant will pick one of these doors at the start of the game. The host will then open\none or more of the doors the contestant did not select that do not contain prizes. The contestant will\nthen be given the opportunity to select a new door if they wish. This process continues until the last\nround, where the contestant is given one final chance to switch doors. The door with the prize is then\nrevealed.\n\nThe TV studio wants to conduct simulations of what they believe will be a worst-case scenario; a\nparticularly knowledgeable contestant, and a particularly helpful host. Specifically, they want to run\nsimulations in which the contestant and host follow these rules:\n\n • When given the option to select a door, the contestant will select the door with the highest\n probability of winning. In the event of a tie, the contestant will select the door with the lowest\n number amongst those that are tied.\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n • When opening doors, the host will open the doors that had the highest probability of winning\n after the previous round. The host will never open the door with the prize and will never open\n any door the contestant has ever selected (either currently or previously).\n\nFor example, consider a game in which there are ten doors. The prize is behind door number 6\n(marked in green), and three doors will be opened in each of two rounds. The contestant starts by\nselecting the lowest numbered door, 1 (marked in yellow)\n\n 10% 10% 10% 10% 10% 10% 10% 10% 10% 10%\n\nThe host now opens three doors. Since all doors have an equal chance of having the prize, he opens\nthe last three doors: 8, 9, and 10. This increases the probability of all the doors the contestant did not\nselect:\n\n 10% 15% 15% 15% 15% 15% 15% X X X\n\nThe contestant is then given a chance to switch doors. The unselected, unopened doors now each have\na 15% chance of being correct, so the contestant selects the first one of them. The host then opens\nthree more doors with a high probability of winning. Normally he would open doors 5, 6, and 7, but\ndoor 6 contains the prize. As a result, he skips over door 6 and opens doors 4, 5, and 7 instead:\n\n 10% 15% 37.5% X X 37.5% X X X X\n\nOnly four doors remain now, and the contestant is again given the chance to switch. With two doors\nnow at a 37.5% probability of being correct, he selects the first one of those. Unfortunately, his choice\n more than tripled his chances of winning from when the game started,\nsimply by switching doors.\n\nYour task is to write a program that will simulate several variations of this game. In each simulation,\nthe contestant and host will both follow the rules outlined above. You must determine what the\n chances of winning was are the end of each game.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line of\ninput containing three positive integers, separated by spaces. These integers represent, in order:\n\n • The number of doors at the start of the game\n • The number of rounds during which doors will be opened by the host\n • The number of doors opened in each round\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n3\n10 2 3\n10 3 2\n10 4 1",
+    "sample_output": "For each test case, your program must output a single line containing the probability that the\ncontestant will win the prize at the end of the game, assuming both contestant and host follow the\nrules outlined above. Probabilities should be printed as a percentage rounded to two decimal places\n(include any trailing zeroes).\n37.50%\n57.86%\n24.61%\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

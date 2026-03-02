@@ -1,0 +1,84 @@
+{
+  "problemId": 93,
+  "year": 2020,
+  "slug": "not-so-self-driving",
+  "title": "Not So Self-Driving",
+  "difficultyLevel": "1",
+  "points": 5,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 85.32,
+  "tokenCount": 373,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "dates-and-time",
+    "cryptography-and-encoding",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 12,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 12,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "• A decimal value V, between 0 and 200 inclusive,",
+    "• A decimal value X, between 1 and 400 inclusive,"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L3 tricky, score 7/15; legacy 1/4, 5 points) with tags [logic] and secondary signals in [Dates And Time, Cryptography And Encoding, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~12 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem B: Not So Self-Driving\nPractice Problem\n\nSpecial Acknowledgement\n on our website, this problem was not written by a Lockheed\nMartin employee. Chris Liu was a student at California High School who attended the Code Quest\ncompetition in Sunnyvale, California in 2019. Since then, he has created two of his own programming\ncompetitions modeled on the Code Quest competition. Chris is also the lead director for the SRC\nHacks hackathons held in 2019 and 2020 in San Ramon, California, which were attended by hundreds\nof other high school students. The problem below was written by Chris for a programming competition\nat SRC Hacks, and is presented here with his permission, modified only as needed to fit within our\nformat. Thanks, Chris!",
+    "problem_background": "Dwayne and Johnson are your partners in a group project for your autonomous-vehicles engineering\ncourse. However, none of you were paying attention in class, so you forget about the project until the\n -driving algorithm in just a\nfew hours, you, Dwayne, and Johnson all decide to fake a self-driving car with a few sensors and a\nbunch of if-statements.",
+    "problem_description": "Your task is to create an obstacle-avoidance system that will output instructions based on information",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining two numbers separated by a colon:\n\n • A decimal value V, between 0 and 200 inclusive,\n • A decimal value X, between 1 and 400 inclusive,\n of the car (in m)\n\nBoth values will be rounded to two decimal places.\n\n © 2020 Chris Liu. Used with permission.\n - www.lmquestacademy.com\n5\n23.15:98.34\n2.40:17.33\n6.79:5.01\n0.00:1.53\n113.56:113.56",
+    "sample_output": "For each test case, your program must print instructions to the car based on the following criteria:\n\n • If the car is projected to collide with the obstacle in one second or less at the current speed,\n your program should output SWERVE.\n • Otherwise, if the car is projected to collide with the obstacle in five seconds or less at the\n current speed, your program should output BRAKE.\n • Otherwise, your program should output SAFE.\nBRAKE\nSAFE\nSWERVE\nSAFE\nSWERVE\n\n © 2020 Chris Liu. Used with permission.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "1",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

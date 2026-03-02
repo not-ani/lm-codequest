@@ -1,0 +1,84 @@
+{
+  "problemId": 172,
+  "year": 2021,
+  "slug": "checkmate",
+  "title": "Checkmate",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "resource-packet",
+    "sports"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.28,
+  "tokenCount": 760,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 32,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "• Moving a piece between the king and the threatening piece, blocking the attack (note that since"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L3 tricky, score 7/15; legacy 4/4, 90 points) with tags [resource-packet, sports] and secondary signals in [Simulation And State, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 32 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 161: Checkmate",
+    "problem_background": "- software programs designed\nto output valid chess moves in pursuit of a checkmate.",
+    "problem_description": "Your goal is to write an application that reads an input representing a chessboard and outputs\nwhether the player set to move is in checkmate. The player to move can be deduced by determining\nwhich player is in check - if neither player is in check, no checkmate exists.\n\nWhile chess is a well-known game, it rules are somewhat complicated, and so the ones relevant to\nthis problem are reiterated below. If you are familiar with the game already, you can skip most of the\nrest of this description; however, make sure to take note of which letters are used to represent which\npieces.\n\nThere are six different kinds of pieces in chess, all of which move in different ways. In this problem,\nthey will be represented on the chessboard with upper or lowercase letters, as shown later in this\nsection. The overall goal of the game is to force your opponent into a situation where their king is in\n\nThe six types of pieces and their rules of movement are as follows:\n\n • P or p - Pawn\n o Can only move onto the space directly in front of it, with three relevant exceptions,\n explained below\n o A pawn cannot move forward if the space in front of it is occupied by another piece (of\n either color)\n o If an opposing piece is in either space diagonally ahead of a pawn, the pawn may move\n onto that space to capture that piece\n o A pawn in its starting position (second row\n two spaces forward, if both spaces are unoccupied\n • R or r - Rook\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n o Can move any number of spaces horizontally or vertically\n o Cannot move through pieces of the same color\n o Can capture any piece of the opposing color by moving onto its space\n • N or n - Knight\n o Moves two spaces either vertically or horizontally, then one space along the other axis\n (e.g. two up then one left, or two right then one down, etc.)\n o Can move through pieces of either color\n o Can capture any piece of the opposing color by moving onto its space\n • B or b - Bishop\n o Can move any number of spaces diagonally\n o Cannot move through pieces of the same color\n o Can capture any piece of the opposing color by moving onto its space\n • Q or q - Queen\n o Can move any number of spaces in any direction - horizontally, vertically, or diagonally\n o Cannot move through pieces of the same color\n o Can capture any piece of the opposing color by moving onto its space\n • K or k - King\n o Can move one space in any direction - horizontally, vertically, or diagonally\n o Cannot move onto a space occupied by a piece of the same color\n o Can capture any piece of the opposing color by moving onto its space\n\nThe king\n\ntheir king, either by:\n\n • Moving the king to a safe position\n • Moving a piece between the king and the threatening piece, blocking the attack (note that since\n knights can move through other pieces, this is not an option when the king is being threatened\n by a knight)\n • Capturing the threatening piece\n\nNeither player may make any move that puts their own king in check (or allows their king to remain in\ncheck). If a player in check is unable to make any move to protect their king, that causes a",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include 8 lines representing\nthe layout of a chessboard during a game of chess. Pieces are represented with uppercase or\nlowercase letters as shown above; uppercase letters represent white pieces, and lowercase letters\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n t the\n\n3\n..k.....\n.PQP....\n........\n........\n........\n........\n........\n..R....K\n........\nk.......\n........\n........\n......Q.\n.....bnr\n......PP\n.......K\n......k.\n........\n..rr....\n.b......\n........\n........\n........\n..RKR...",
+    "sample_output": "For each test case, if a checkmate exists, your program must print a line containing the word\n . If no checkmate exists (neither player is in check, or the player\nin check is able to move), print NO CHECKMATE instead.\nCHECKMATE WHITE\nNO CHECKMATE\nCHECKMATE BLACK\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

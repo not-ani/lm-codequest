@@ -1,0 +1,89 @@
+{
+  "problemId": 10,
+  "year": 2020,
+  "slug": "autocorrect",
+  "title": "Autocorrect",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "lockheed-martin",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 82.43,
+  "tokenCount": 318,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "frequency-counting",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "measuring the Hamming distance between what you typed and a word in the dictionary.",
+    "The Hamming distance between two strings of text is the number of character substitutions that need"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 7/15; legacy 2/4, 25 points) with tags [lockheed-martin, strings] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Frequency Counting, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Tie-breaking rules; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 3: Autocorrect",
+    "problem_background": "Typos are an inevitable part of typing. Thankfully, most typos happen for the same reason - a user\npresses one key when they mean to press a different one. Fortunately, most autocorrect algorithms\nare excellent at identifying when this sort of typo happens. One approach they can use for this is\nmeasuring the Hamming distance between what you typed and a word in the dictionary.",
+    "problem_description": "The Hamming distance between two strings of text is the number of character substitutions that need\n\nHamming distance of one - they are identical, except for the last letter.\n\nrespectively.\n\nLockheed Martin is working on implementing a new autocorrect feature for their internal\ncommunication tools.\npotentially misspelled words that need correction. For each of these misspelled words, your program\nwill need to identify the dictionary word of the same length that has the smallest Hamming distance to\nthe misspelled word. (Ties will not occur, and words will not change length as a result of their\nmisspelling.)",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line with two positive integers, separated by spaces:\n o D, the number of dictionary words\n o W, the number of misspelled words\n • D lines each containing a string of lowercase letters representing a correctly spelled dictionary\n word\n • W lines each containing a string of lowercase letters representing a potentially misspelled\n typed word.\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n1\n3 5\ncomputer\nmouse\nprogram\nkonpuder\nhouse\ncompoooo\nanagram\noeifeln",
+    "sample_output": "For each test case, your program must print the dictionary word that has the shortest Hamming\ndistance to each of the misspelled words. Each word should be printed on a separate line.\ncomputer\nmouse\ncomputer\nprogram\nprogram\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

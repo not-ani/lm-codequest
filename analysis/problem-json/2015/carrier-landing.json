@@ -1,0 +1,86 @@
+{
+  "problemId": 18,
+  "year": 2015,
+  "slug": "carrier-landing",
+  "title": "Carrier Landing",
+  "difficultyLevel": "3",
+  "points": 25,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.44,
+  "tokenCount": 368,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "cryptography-and-encoding",
+    "geometry-and-trigonometry"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 25,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "the slope of approach is between -.8 and -1.6 [inclusive], the aircraft is clear to land - otherwise it is",
+    "waved off. Because you are landing on a carrier, you must consider both the slope between the plane",
+    "and the front of the landing zone as well as the slope between the plane and the end of the landing",
+    "<Aircraft Name>, Clear To Land!",
+    "<Aircraft Name>, Abort Landing!"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 3/4, 25 points) with tags [algebra] and secondary signals in [Sorting And Ordering, Cryptography And Encoding, Geometry And Trigonometry].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 25 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 18: Carrier Landing oe",
+    "problem_background": "You are in charge of directing a state-of-the-art, fifth-generation fighter jet to a safe landing aboard\nthe aircraft carrier USS Code Quest. If the aircraft glide-slope is too steep or too shallow, you must\nindicate to the pilot that he or she must abort the landing and retry. Only when the glide slopes to the\ntargeted landing zone are within tolerances are you to Indicate to the pilot that he or she may commit\nto the landing.",
+    "problem_description": "You must calculate the glide slopes and determine if they are within tolerance for a safe landing. If\nthe slope of approach is between -.8 and -1.6 [inclusive], the aircraft is clear to land - otherwise it is\nwaved off. Because you are landing on a carrier, you must consider both the slope between the plane\nand the front of the landing zone as well as the slope between the plane and the end of the landing\nzone. Both slopes must be within tolerance for a safe landing.\nY)\n(35.150)\n_ T\n(0,0)",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive number N representing the number of aircraft sections. Each section will have four\nlines of input.\n\no The name of the aircraft.\n\no The XandY coordinates of the aircraft separated by a comma.\n\no The XandY coordinates of the start of the landing zone separated by a comma.\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\no The Xand Y coordinates of the end of the landing zone separated by a comma.\n2\n1\nExamplePlane\n35,150\n150,20\n190,20\n2\nFreebird\n25,220\n150,20\n190,20\nLightning\n75,140\n110,20\n150,20",
+    "sample_output": "Your program should give instructions to the aircraft in the order they were encountered in the input\nfile. For a given aircraft, there are two possible outputs:\n<Aircraft Name>, Clear To Land!\nOr\n<Aircraft Name>, Abort Landing!\nExamplePlane, Clear To Land!\nFreebird, Clear To Land!\nLightning, Abort Landing!\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

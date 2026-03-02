@@ -1,0 +1,89 @@
+{
+  "problemId": 310,
+  "year": 2023,
+  "slug": "whos-your-supervisor",
+  "title": "Who's Your Supervisor?",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 93.67,
+  "tokenCount": 516,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 24,
+  "sampleOutputLines": 16,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "manager in the company, all the way up to the CEO. Each direct report has a single manager, but each"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L3 tricky, score 7/15; legacy 3/4, 75 points) with tags [data-management, lockheed-martin, resource-packet, sorting] and secondary signals in [Data Management And Aggregation, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 24 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 211: Who's Your Supervisor?",
+    "problem_background": "When working for a government contractor, you will find that requesting access to company resources\noften requires approval from your manager. Some examples of company resources include software\ninstallations, access to shared drives, access to applications on the intranet, budget allocation, etc.\nThese types of requests can be automated to send an approval request to the employee's manager\nwithout human intervention. But the manager may not be available or may have missed the\nnotification of the approval request. In that case, we would want the system to send the request to the\nnext manager in the chain, the manager of the manager, and so on, until someone approves or denies\nthe request.",
+    "problem_description": "Lockheed Martin wants to implement an automated manager notification system. You have been hired\nto program this system. The human resources department tracks the names of direct reports for each\nmanager in the company, all the way up to the CEO. Each direct report has a single manager, but each\nmanager may have one, zero, or multiple direct reports. The CEO will not have a manager. Some\nmanagers are newly hired and have not been assigned direct reports yet. The management structure\ncan be represented as a standard hierarchal structure, like the one below.\nCEO\nManager Manager Manager Manager\nEmployee Employee Employee Employee Employee Employee\n\nYour goal with this program is to create the hierarchal management structure, then print out the\nentire line of managers for each employee. The data received from human resources will not be in\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nhierarchical order of management. The output must be in alphabetical order by first name for each\nemployee.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include...\ne A positive integer, M, representing the total number of managers, including the CEO.\ne Msections, each containing information for each manager, including:\n\no Asingle line containing the name of the manager.\n\no An integer, N, representing the number of direct reports for that manager\n\no N lines containing the name of each direct report.\n1\n3\nBrett Shofiquel\n5\nBeth Burns\nBrennan McCloud\nIbrahim Harvey\nJacob Allard\nShannon Takamoto\nThomas Takamoto\n2\nBrett Shofiquel\nEnida MacConnell\nEnida MacConnell\n2\nJane Wong\nMarjorie Zaremby",
+    "sample_output": "For each test case, your program must print the name of each employee, followed by the name of\neach manager in the hierarchy for that employee. The output will be sorted ascending by first name of\neach employee. Each name in the manager chain will be separated by a forward slash.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nBeth Burns/Brett Shofiquel/Thomas Takamoto\nBrennan McCloud/Brett Shofiquel/Thomas Takamoto\nBrett Shofiquel/Thomas Takamoto\nEnida MacConnell/Thomas Takamoto\nIbrahim Harvey/Brett Shofiquel/Thomas Takamoto\nJacob Allard/Brett Shofiquel/Thomas Takamoto\nJane Wong/Enida MacConnell/Thomas Takamoto\nMarjorie Zaremby/Enida MacConnell/Thomas Takamoto\nShannon Takamoto/Brett Shofiquel/Thomas Takamoto\nThomas Takamoto\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

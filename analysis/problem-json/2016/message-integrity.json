@@ -1,0 +1,90 @@
+{
+  "problemId": 81,
+  "year": 2016,
+  "slug": "message-integrity",
+  "title": "Message Integrity",
+  "difficultyLevel": "3",
+  "points": 25,
+  "tags": [
+    "binary",
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 826,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "simulation-and-state",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "}1 08 1 1 | | <- P3",
+    "| 1 011 | | <- PB",
+    "| 1 @ afi | <- P3",
+    "| 1 of]1 1 | <- P3",
+    "| 1|/e 1 1a <- PB",
+    "|}e@ ® @ @ @ @© @© @|8@ @ 1| <- Remainder",
+    "}12 @ 1 1 | | <- PB",
+    "| 1 @® 1 41 | | <- PB"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 3/4, 25 points) with tags [binary, cryptography] and secondary signals in [Algebra And Arithmetic, Simulation And State, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n: Exclusive-OR gate\nProblem 36: Message Integrity |\na Ds Output\na . Input,\njofif tr |\nProblem Background rifof 1 |\nyi] o |\nYou are on vacation in orbit around the planet Neptune. You are having so much\nfun that you are willing to let your inhibitions fly away with the solar wind and take a selfie to send to\nyour relatives on Earth. Your space phone can send the image to Earth; however, since Neptune and\nEarth are so far away from each other, radiation interference can corrupt the data. Furthermore, in\norder to not tie up the space phone network, data must be sent in small chunks. Luckily for you,\ntechnology has advanced to the point that messages are received in the order they are sent. Because\nof the potential for interference, the space phone receiver on Earth may need to ask your space phone\nfor parts of the image multiple times depending on interference and data corruption. Aspace phone\ncompany, Luca Industries, uses the Patriot Protocolto ensure message integrity.",
+    "problem_background": "",
+    "problem_description": "Each Message [M] from your phone has Information [I] and a Remainder (R). Together they form what\nis known as the Luca Industries Data Chunk.\nThe Luca Industries Data Chunk\n$a nnn nnn nn ne nee ene nee ee ee eee t\n| Message |\n| Information | Remainder |\n}1 1 12 0 12 1 1 06'f]0 060 1 |\nee eo\nThe protocol provides a way for the message to the receiver to ensure with a high degree of certainty\nthat there was no data corruption. This is done by adding extra digits [the remainder] to the end of the\nmessage.\nThe sender and receiver of any transmission using the Luca Industries Patriot Protocoluse a pre-\ndefined polynomialas part of the protocol. We call this the Patriot Protocol Polynomial, or P3 for\nshort. Forthis problem, your P3 Is:\n1011\nWhen sending a message from your space phone, this polynomialis used to determine the remainder\nto append to the information for each message. This is done using binary long division of the message\nby the polynomial. The length of the remainder is the length of the polynomial minus one.\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nEncoding\nThe following example shows how we would encrypt the data 11101110 using the Patriot Protocol:\nData Remainder\n}1 1 12 0 12 14 1 0/0 08 @f\n}1 08 1 1 | | <- P3\n}e@ 1 0 1 12 1 1 0/0 8 @f\n| 1 011 | | <- PB\n|e ® @ @ @ 1 1 0/808 8 @f|\n| 1 @ afi | <- P3\n|e ® @ @ @ @® 1 1/1 0 @f\n| 1 of]1 1 | <- P3\n|e ® @ @ @ @© @ 1/80 1 @f\n| 1|/e 1 1a <- PB\n|}e@ ® @ @ @ @© @© @|8@ @ 1| <- Remainder\nThe remainder 001 is then appended to the message yielding the Luca Industries Data Chunk\n11101110001\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nDecoding\nThe receiving side performs the same binary long division. If the data integrity was maintained, there\nshould be no remainder after division. Otherwise, we can assume there was data corruption during\ntransmission.\nData Remainder\n}1 1 12 0 12 14 1 0/0 08 14]\n}12 @ 1 1 | | <- PB\n}e@ 1 0 1 12 14 14 0/0 08 14]\n| 1 @® 1 41 | | <- PB\n|e ® @ @ @ 1 1 0/808 8 14]\n| 1 @ 1/1 | <- PB\n|}e ® @ @ @ @® 1 1/1 0 14\n| 1 @{|1 1 | <- PB\n|e ® @ @ @ @© @ 14/80 1 14\n| 1|/e@ 2 1 |) <- P3\n}e ® @ @ @ @ @ @/0@ @ @| <- All zeroes!\nNotice that the P3 always slides to a positionwhere Its leftmost bit is beneath the leftmost bit in the\ndata that contains a1. Also notice that the divisionis done using the exclusive or function on the bits\nof the data and the P3 {meaning a 1 results if either the P3 or the data contains a 1, but not if both or\nneither do).",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle 11 digit pre-encoded Luca Industries Data Chunk.\n5\n11001101110\n10000111010\n10101011110\n10000110111\n11001111000",
+    "sample_output": "For each test case, your program should either output \"ok\" if the data was not found to be corrupt, or\n\"corrupt\" if it was.\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\nok\ncorrupt\ncorrupt\ncorrupt\nok\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 73,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 3,
+    "a": 1,
+    "s": 0,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

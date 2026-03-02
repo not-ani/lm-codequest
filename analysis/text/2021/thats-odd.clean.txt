@@ -1,0 +1,30 @@
+- www.lmcodequestacademy.com
+
+Problem 132:
+
+Problem Background
+Checking to see if a number is even or odd is a surprisingly common task in computer programming.
+For example, languages that do not provide Boolean data types can use even or odd integers in place
+of true or false.
+
+Problem Description
+Write a program that can determine if a number is even or odd. Even numbers are integers that are
+evenly divisible by 2 - that is, no remainder is left after the division. Any integer that is not even is odd.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line
+containing an integer.
+3
+0
+1
+2
+
+Sample Output
+For each test case, your program must print
+even, or .
+EVEN
+ODD
+EVEN
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

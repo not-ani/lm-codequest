@@ -1,0 +1,90 @@
+{
+  "problemId": 317,
+  "year": 2023,
+  "slug": "lost-in-the-mail",
+  "title": "Lost in the Mail",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "binary",
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 898,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "strings-and-text-processing",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "encoding-decoding",
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 21,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "FTextRepresentatin [tT =i AY >"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 4/4, 100 points) with tags [binary, data-management, lockheed-martin] and secondary signals in [Data Management And Aggregation, Strings And Text Processing, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Encoding Decoding, Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 218: Lost in the Mail",
+    "problem_background": "System Solutions, a division within Lockheed Martin Rotary and Mission Systems, helps to run postal\nsorting machines that sort around V% of the world's postal mail every day. They provide services to\ncompanies such as the United States Postal Service [USPS], Royal Mail, and PostNord.\nSystems like these use various methods to track and correctly sort mail so it gets to the correct\nrecipient. In the US, a system called intelligent mail barcode [IMb] is used to track all letter-based\nmail using a barcode which the sorting machines translate to route the post accordingly. This barcode\nsystem uses a series of long and short bars to encode information about who is sending some mall,\nwhat is being sent, how to send it, and where it's going.\neT ete athe til at ee",
+    "problem_description": "You are a Lockheed Martin Engineer working with USPS on a new mail sorting system using a new\nversion of the IMb system. You have been tasked with writing the program to translate the decoded\nbarcode from the 27-digit payload into the data elements the system needs to route the letter to the\ncorrect recipient. The data payload Is split into several elements, as described below:\ne Digits 1-18: Tracking code, which can be broken down further as follows:\no Digits 1-3: Service type identifier; for this problem, this will be one of these values:\n= 042 or 261 - Standard Class Mail\n# 040 or 300 - First Class Mail\n= 710 or 712 - Priority Mail\no Digits 4-9: Mailer ID Code, which uniquely identifies the sender\no Digits 10-18: Serial Number, which uniquely identifies the mail being sent\ne Digits 19-27: Routing code, which can be broken down further as follows:\no Digits 19-23: A five-digit ZIP code\no Digits 24-27: A four-digit ZIP+4 extension code\nThis payload data is concatenated into a single 27-digit number; for example, a company with the\nmailer ID \"123456\" might generate the following payload for something they intend send via first-class\nmail to Lockheed Martin headquarters in Bethesda, Maryland:\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n040 123456 123456789 20817 1803\nThis number is then encoded into a 48-character string used to generate the barcode itself, using the\nfollowing process:\n1. Start with a value of 100,001\n2. Add the 9-digit routing code to that value\n3. Multiply the value by 50\n4. For each of the 18 digits in the tracking code, from left to right, multiply the value by 10, then\nadd that digit of the tracking code.\n5. Convert the resulting value into a binary number\n6. Add leading 0's to bring the binary value to a length of 96 bits\n7. For each pair of bits in the binary value, from left to right, identify the resulting barcode\ncharacter as shown in the table below:\nBinary Value ee\nDecimal Value —~|0=d|S\nFull Bar\nFTextRepresentatin [tT =i AY >\nThis will result in a barcode consisting of 48 bars. This would be printed on envelopes using the\nbarcode characters shown above, but for this problem, we'll represent these bars with the letters\nshown in the \"Text Representation\" row. The example payload given above will result in the barcode:\nTDTADDAAFDDFAFFFFDDADFTAADATTFTAFTAAATADATFATAAA\nPPP Ly Poorceel FU UPL TALL\nYour task is to write a program which reads a series of the new |Mb barcodes, decodes them, and\ncompiles a set of statistics regarding the mail identified by those barcodes.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing a single positive integer, X, representing the number of barcodes to be read in\nthis test case\ne Xlines, each containing a single 48-character string containing the letters A, D, F, and/or T,\nrepresenting each of the barcodes to be read\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n1\n5\nTDTADDAAFDDF AF FFFDDADFTAADATTFTAFTAAATADAT FATAAA\nDTTADAFFTTFTDFDTFAAADAAFATATAFFTFTFFDDDATTDTDFTA\nTFAATTFTAFTAFAAADF DAAFAF FDDADDTTTFTTTDFFFFTAFDAA\nAFDDFFDAFATATATTTFTFTTFFTAFFTFFAAAFADATTTAFTTTDA\nTDTADDAAFDDFAFFFFFTFTTAAFFFFFADFTDTFFAADFTFDTTDA",
+    "sample_output": "For each test case, your program must print six lines of output:\n\ne Aline containing the text \"Packages Sorted: #\" where # is the number of barcodes processed\n\ne Aline containing the text \"Standard Class: #\" where # is the number of standard-class\npackages Included in the test case\n\ne Aline containing the text \"First Class: #\" where # is the number of first-class packages\nincluded in the test case\n\ne Aline containing the text \"Priority Mail: #\" where # is the number of priority mail packages\nincluded in the test case\n\ne Aline containing the text \"Most frequent mailer ID: #\" where # is the six-digit mailer ID that\noccurred most frequently amongst the processed barcodes. In the event of a tie, list the mailer\nID that appeared first in the list of barcodes.\n\ne Aline containing the text \"Most frequent ZIP code: #\" where # is the five-digit ZIP code that\noccurred most frequently amongst the processed barcodes. In the event of a tie, list the ZIP\ncode that appeared first in the list of barcodes.\n\nPackages Sorted: 5\nStandard Class: 1\nFirst Class: 2\nPriority Mail: 2\nMost frequent mailer ID: 123456\nMost frequent ZIP code: 20817\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 2,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

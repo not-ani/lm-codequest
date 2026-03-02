@@ -1,0 +1,87 @@
+{
+  "problemId": 115,
+  "year": 2019,
+  "slug": "sudoku",
+  "title": "Sudoku",
+  "difficultyLevel": "4",
+  "points": 290,
+  "tags": [
+    "arrays",
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 95,
+  "tokenCount": 573,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "strings-and-text-processing",
+    "sports-and-game-logic"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 24,
+  "sampleOutputLines": 23,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "that can solve a Sudoku puzzle in less than polynominal time (without having loops nested at least two",
+    "solve a Sudoku puzzle, you must fill in all the blank squares with a number between 1 and 9 inclusive,"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L3 tricky, score 8/15; legacy 4/4, 290 points) with tags [arrays, logic] and secondary signals in [Simulation And State, Strings And Text Processing, Sports And Game Logic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 24 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Tie-breaking rules; Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 112: Sudoku",
+    "problem_background": "Sudoku is a popular logic puzzle commonly found in\n 4 6 2 5 7 1 8 3 9\nnewspapers, magazines, and online. Most likely originating in\nIndiana in 1979, the puzzle format found great popularity in\n 9 1 3 4 6 8 5 7 2\nJapan in the 1980s and became a worldwide phenomenon in the 7 5 8 9 2 3 1 4 6\nnew millennium. Newspapers in particular contributed to the\n 1 9 4 7 5 6 2 8 3\n 8 2 7 3 4 9 6 5 1\nSudoku is played on a 9-by-9 grid of squares divided into 3-by-3 6 3 5 8 1 2 4 9 7\nsubgrids. Each square is filled in with one of the numbers from 5 4 1 6 9 7 3 2 8\n1 to 9 inclusive, such that in the final solution any given digit\n 2 8 9 1 3 4 7 6 5\nappears exactly once within its row, column, and subgrid. The\noriginal puzzle is mostly blank, with only some numbers pre- 3 7 6 2 8 5 9 1 4\nfilled as hints. The player must use these hints to determine\nhow to fill in the remaining squares through process of elimination, logical deduction, and trial and\nerror. In the image above, the bold black numbers are the original hints given by the puzzle; the italic\n\npuzzle, a given set of hints must have one unique solution.\n\nThe properties of Sudoku puzzles have lent it to a great deal of study by mathematicians and computer\nscientists. Considerable research has been put into finding the minimum number of clues that can be\ngiven while still producing a unique solution (17), and into finding puzzles that follow certain patterns.\nSolving Sudoku puzzles efficiently is a somewhat difficult task in computer science; it falls into the\n - This means that it is believed that no algorithm exists\nthat can solve a Sudoku puzzle in less than polynominal time (without having loops nested at least two\ndeep).",
+    "problem_description": "You will need to write a program that can read a Sudoku puzzle and find its solution. Remember, to\nsolve a Sudoku puzzle, you must fill in all the blank squares with a number between 1 and 9 inclusive,\nsuch that each number appears exactly once in each row, column, and 3-by-3 subgrid.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\nAll of the puzzles your program will be\nmeans that each puzzle will have exactly one valid solution.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include nine lines of text.\nEach line will contain only the digits from 1 through 9 inclusive and underscores (_). Underscores\nrepresent blank spaces in the puzzle that must be filled. Digits represent hints that should remain in\nplace in the final solution.\n2\n4_2______\n____6____\n_589_____\n_9__5__8_\n___34__51\n_________\n__16__32_\n_8_1_____\n3_62__9_4\n_________\n___16__52\n_7_5_4__6\n39_______\n62____39_\n_______6_\n9___3____\n_5_71_94_\n2__6__5_7",
+    "sample_output": "For each test case, your program must output the solved Sudoku puzzle, printing nine lines with nine\ndigits per line.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n462571839\n913468572\n758923146\n194756283\n827349651\n635812497\n541697328\n289134765\n376285914\n568327419\n439168752\n172594836\n394286175\n625471398\n781953264\n947835621\n856712943\n213649587\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

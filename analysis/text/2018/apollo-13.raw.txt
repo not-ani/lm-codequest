@@ -1,0 +1,79 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 77: Apollo 1 3 i Seo ANT ter! } ur exNyo0 ck . ‘TB VERIFICATION PGNS T/0
+ope . i DOCKED IMU COARSE ALIGN ‘x “4 SUIT FAN/H20 SEP CHECK
+Difficulty: Medium i 1 Verify CSM In Min DEADBAND ATT Woo 1 CB(16) ECS: SUIT FAN 2 = Open
+_ ; | 2 Calculate LM Ginbal Angles tere pi ean peal ts
+Originally Published: Code Quest 2018 i os Ig MG 2 CB(11) ECS: SUIT FAN 1 - Close
+: 300.00 180,00 360,00 H20 SEP SEL - PUSH SEP 1
+Probl Back d F-21046 ste (see ne) + SEN Com Leccortsees Cautions sae 57
+roblem backgroun BPA EZ gga oo 25g). alt swe tn” PE
+Houston, we've had a problem... i tae Cae oh zi Ea
+= 3 V4) N20E COARSE ALIGN IMU hem GLYCOL PUMP CHECK
+. . : F 21 22 LOAD ICDU ANGLES 0G,1G,MG (.01°) Foe. eget ere
+Those are words that nobody at NASA Mission i. “uae Siroe Lib OE) “ifaner tbry ce ton
+547 * SE *  ~ On Homentari ly
+Control ever wants to hear, but they were | 5 eg ee aru is: ue ee coe
+famously said on April 13th, 1970, during the at § eae ‘a
+Apollo 13 Mission. Just moments before, an ( in7 Basic Dae 26/7 =
+electrical fault had caused the explosion of one of \ ie
+. i : \ i N20E tes! Lt-oFf) Souk 2
+the oxygen tanks on the spacecraft carrying three | ¢ > ae ae Nee ;
+astronauts to the Moon. The loss of oxygen was i 7H OE N,N HONE TE Cnt 3
+causing the Command Module to rapidly lose ele 2
+power. The only hope for survival for the three Eire one 4 oi
+. . a YOS N20 On LM MARK ~ ENTR
+astronauts was to climb into the undamaged but eee ts 0, 10.10
+much smaller Lunar Module and use it as a 358g on eden aa cae 1 63 otis for Sigler
+lifeboat to return to Earth. b Zor Qiingde JamOll Pim — we neve - ow
+i & Voice Gimbal Angles And Time To MSFN AUDIO (Both): VHF B - T/R
+Unfortunately, the Apollo 13 crew wasn't headed i 7 in MHF Stopten Bo tee eek
+towards Earth; they'd already changed course to n,n oeiot =e [iethcome | bar ser
+K ASC BAT CK
+head towards the Moon. To make matters worse, ae
+the debris from the explosion had rendered their normal navigation systems useless. The Apollo crew
+had to work quickly with mission control to not only determine where they were in space, but get back
+onto a course towards Earth, and arrive before they ran out of food, water, air, or simply froze to
+death. Even the slightest error could have sent them hurtling off into space, never to be seen again.
+Within a few hours, however, they were able to develop new calculations that saw the crew of Apollo
+13 safely land in the Pacific Ocean a few days later.
+Problem Description
+One of the calculations the crew had to make was intended to determine the gimbal angles between
+the Command and Lunar Modules. While we don’t know the exact equations they used, we can
+simplify the problem somewhat since there aren't any lives on the line this time. If we assume that
+the Lunar Module and the Command Module are docked head-to-head, their gimbals should be
+positioned exactly opposite one another - offset by exactly 180° in all directions.
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+For this problem, you will need to calculate the position of the Lunar Module’s gimbals on the x, y, and
+z axes given the position of the Command Module’s gimbals and using the assumption described
+above.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+
+e Three decimal numbers on one line, separated by spaces, representing the Command Module’s
+gimbal angles on the x, y, and z axes [respectively]. These values will be between 0.0 and
+359.99, inclusive.
+
+2
+
+356.69 163.42 346.67
+
+302.26 345.92 011.79
+
+Sample Output
+
+For each test case, you should subtract 180° from each angle to provide the Lunar Module’s gimbal
+position. Your program should output the following:
+
+e Three decimal numbers on one line, separated by spaces, representing the Lunar Module’s
+gimbal angles on the x, y, and z axes [respectively]. These values should be between 000.00 and
+359.99, inclusive; negative angles should be converted to the equivalent positive angle. Leading
+and trailing zeroes should be included.
+
+176.69 343.42 166.67
+122.26 165.92 191.79
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

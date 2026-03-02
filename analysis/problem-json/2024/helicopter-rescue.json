@@ -1,0 +1,93 @@
+{
+  "problemId": 353,
+  "year": 2024,
+  "slug": "helicopter-rescue",
+  "title": "Helicopter Rescue",
+  "difficultyLevel": "4",
+  "points": 85,
+  "tags": [
+    "lockheed-martin",
+    "logic",
+    "machine-learning",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 91.69,
+  "tokenCount": 492,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "machine-learning-and-classification",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Direction/state update order (turn vs move) correctness",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "the height and width of the map. Both values will be between 1 and 100, inclusive.",
+    "o A positive integer less than 30,000, representing the elevation of the cell"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L3 tricky, score 9/15; legacy 4/4, 85 points) with tags [lockheed-martin, logic, machine-learning, resource-packet] and secondary signals in [Simulation And State, Machine Learning And Classification, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation, Sorting Ordering using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Tie-breaking rules; Direction/state update order (turn vs move) correctness; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 245: Helicopter Rescue",
+    "problem_background": "You are working with Lockheed Martin Rotary and Mission Systems to develop a program to assist\nSikorsky helicopter pilots on rescue missions. A critical component of this program is the ability to\nanalyze terrain for potential landing zones, ensuring that the helicopters are able to land in the safest\npossible areas.",
+    "problem_description": "The program must analyze a given terrain map to find all of the safest landing zones. The map is\nrepresented as a grid, where each cell will indicate the elevation at that point and if that location is\ncovered by water (e.g. a river or lake).\n\nA cell is considered to be a safe landing zone if it has a lower or equal elevation compared against\neach of the eight cells surrounding it (up, down, left, right, and diagonally) and does not contain water.\nCells that appear on the edges of the map need only consider the neighbors that actually exist in the\nmap; for example, the top-left corner may be a landing zone if it does not contain water and is lower\nthan the cells to its right, bottom-right, and bottom.\n\nYour program must locate all such cells and provide their coordinates, sorted by the following criteria:\n\n • By elevation, in ascending order\n • In the case of ties, by the Y-coordinate, in ascending order (the top row has Y-coordinate 0, so\n this is North to South)\n • In the case of continued ties, by the X-coordinate, in ascending order (the left column has X-\n coordinate 0, so this is West to East)",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A row containing two positive integers separated by a space, H and W, respectively representing\n the height and width of the map. Both values will be between 1 and 100, inclusive.\n • H rows, each containing W cells separated by spaces. Each cell contains the following\n information:\n o A positive integer less than 30,000, representing the elevation of the cell\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n o A capital letter \"L\" or \"W\", indicating if the cell contains land or water, respectively\n1\n3 3\n1000W 2000L 1100W\n2000W 3000L 2000W\n1200L 2000L 1500L",
+    "sample_output": "For each test case, your program must print a line for each potential landing zone presented in the\nmap. For each landing zone, the line printed should contain the following information, separated by\nspaces:\n\n • The elevation of the landing zone\n • The Y-coordinate of the landing zone (the top row has a Y-coordinate of 0)\n • The X-coordinate of the landing zone (the left column has an X-coordinate of 0)\n\nWhen multiple landing zones exist within a given map, sort the landing zones according to the criteria\nprovided above.\n1200 2 0\n1500 2 2\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

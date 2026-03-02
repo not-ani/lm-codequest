@@ -1,0 +1,61 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 50: Encode Quest
+Difficulty: Medium
+Originally Published: Code Quest 2017
+Problem Background
+Cryptography is the art of changing information in such a way that the average person will not be able
+to understand it, but whoever is meant to receive the information can reverse the changes and make it
+understandable. Ciphers and codes have been used for millennia to hide secrets by both private
+individuals and powerful governments, and many major historical events have hinged on how effective
+those ciphers were at hiding information.
+Problem Description
+A Vigenére cipher (named after a famous French cryptographer) uses a keyword to determine how to
+replace letters in the original message [the “plaintext”] to create the encrypted message [the
+“ciphertext”]. To use the Vigenére cipher, the first letter of the keyword is used to encrypt the first
+letter of the message. The keyword letter is the start of a “cipher” alphabet, the same as the normal
+English alphabet, but shifted over to account for the new starting letter. The plaintext letter is then
+replaced with the corresponding letter in the cipher alphabet. The second letter of the keyword is
+then used to encode the second letter of the plaintext, and so on; when you run out of letters in the
+keyword, you start with the first keyword letter again. If you encounter a space, just transfer it to the
+encoded message - only letters need to be encoded.
+Let’s use “CODE” as an example keyword, and “LOCKHEED"” as a sample plaintext message. First we
+need to build cipher alphabets for each letter in our keyword:
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+CDEFGHIJKLMNOPQRSTUVWXYZAB
+OPQRSTUVWXYZABCDEFGHIJKLMN
+DEFGHIJKLMNOPQRSTUVWXYZABC
+EFGHIJKLMNOPQRSTUVWXYZABCD
+CDEFGHISKLMNOPQRSTUVWXYZAB
+OPQRSTUVWXYZABCDEFGHIJKLMN
+DEFGHIJKLMNOPQRSTUVWXYZABC
+EFGHIJKLMNOPQRSTUVWXYZABCD
+Now that we have our cipher alphabets, we can start to encrypt our message. The first letter in the
+message Is L. Lis the 12th letter of the alphabet, so we need to replace it with the 12th letter in our
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+first cipher alphabet, N. The next letter is O [15th], and uses our second cipher alphabet, to be
+replaced with C. We then encrypt C using the third alphabet (getting F], and K with the fourth alphabet
+(getting 0). Our keyword was only four letters long, so for the fifth letter in our message, we go back
+to the first cipher alphabet, and replace H with J.
+The final product of the encryption is:
+Original: LOCKHEED
+Encrypted: NCFOJSHH
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line of uppercase text to encode
+e Asingle uppercase word to act as the keyword.
+2
+LOCKHEED
+CODE
+CODE QUEST IS SO COOL
+QUICHE
+Sample Output
+Your program should simply output each line of encoded text.
+NCFOJSHH
+SILG XYUMB KZ WE WWQS
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

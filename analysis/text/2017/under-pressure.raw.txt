@@ -1,0 +1,54 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 58: Under Pressure
+Difficulty: Hard
+Originally Published: Code Quest 2017
+Problem Background
+Launching rockets Is a tricky business. Each launch vehicle is required to be fueled at a launch site.
+Problem Description
+At our launch site, there are N identical large cylindrical tanks for storing fuel. The tanks are
+arranged ina circle on level ground. Each tank is connected to its two neighbors by means of a pipe
+situated at its base [tank 2 is connected to tanks 1 and 3, and so on]. There is a valve between each
+adjacent pair of tanks. All valves are initially closed. All the outlets and the pipes are at the same
+level and can hold a negligible amount of fuel.
+The volume in any tank is determined by measuring the height of the surface of the fuel above the
+level of the top of the outlets. If all valves [or all valves but one] are opened so that fuel can flow
+between the tanks, then the levels will eventually equalize.
+Conversely, if all tanks are initially at the same level, no valves need be opened to equalize the levels.
+Thus it may be necessary to only open some of the valves to achieve this equalization result.
+For example, consider the situation where we have N = 4 tanks, and the fuel level in these tanks starts
+at 4, 4,3, and 3. The fuel levels will equalize if we open the valves between tanks #2 and #3 and
+between #4 and #1, as suggested by the following diagram:
+#1 #2 #3 #4
+closed open closed open
+to #4 to #1
+Thus for this setup we need to open only two valves to achieve fuel equalization. Your Job is to write a
+program that will calculate the minimum number of valves that must be opened at a given launch site
+to equalize their fuel levels.
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+
+e The first line contains a descriptive title, which is a string of letters or spaces no more than 200
+characters long, containing at least 1 Letter.
+
+e The second line starts with the number of basins N where 3 < N < 200, a space, and then N
+integers in the range 0 to 99, separated by single spaces, representing the fuel levels in the
+tanks.
+
+2
+Cape Canaveral Launch Site
+44433
+Vandenberg Launch Site
+821122116
+Sample Output
+Output one line for each input scenario. The line consists of the first letter of each word In the
+descriptive title in upper case, followed by a colon, a space, and then the minimum number of valves
+that need to be opened to achieve equal heights in all tanks.
+CCLS: 2
+VLS: 5
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

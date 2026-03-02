@@ -1,0 +1,87 @@
+{
+  "problemId": 194,
+  "year": 2021,
+  "slug": "flip-flop",
+  "title": "Flip Flop",
+  "difficultyLevel": "3",
+  "points": 70,
+  "tags": [
+    "arrays"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 79.9,
+  "tokenCount": 271,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Empty input or empty strings",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "• R lines, each containing up to C table cells with integer values, separated by commas (,). Some"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L3 tricky, score 7/15; legacy 3/4, 70 points) with tags [arrays] and secondary signals in [Sorting And Ordering, Algebra And Arithmetic, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Empty input or empty strings; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 148: Flip Flop",
+    "problem_background": "make a mistake somehow. When asked to code something in Python, he went to the zoo. When asked\nto write a program in Java, he brewed coffee. When asked to sort something alphabetically, he sorted\n\nnumbers.\n\nit fal",
+    "problem_description": "Today your confounding coworker was asked to put a bunch of data into a table.\n the data is\ntransposed from where it should be. Each row in the table should actually be a column, and vice versa.\nSince y\nflipped around.\n 1 5\n 2 6 1 2 3 4\n [ ]→[ ]\n 3 7 5 6 7 8\n 4 8\nAs shown above, each table with X rows and Y columns needs to be flipped so it has Y rows and X\n\nMaybe you could write a program to do most of the work for you?",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by spaces:\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n o R\n o C table\n • R lines, each containing up to C table cells with integer values, separated by commas (,). Some\n cells in the table may be empty.\n2\n5 2\n1,11\n2,12\n3,13\n4,14\n5,15\n4 6\n1,2,3,,5,6\n11,12,13,14,15,16\n21,,23,24,,26\n,32,,,35,",
+    "sample_output": "For each test case, your program must print\nWithin each row, separate cells with commas (,) and keep empty cells empty.\n1,2,3,4,5\n11,12,13,14,15\n1,11,21,\n2,12,,32\n3,13,23,\n,14,24,\n5,15,,35\n6,16,26,\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

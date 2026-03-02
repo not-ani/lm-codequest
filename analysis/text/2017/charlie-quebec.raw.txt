@@ -1,0 +1,45 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 47: Charlie Quebec
+Difficulty: Easy
+Originally Published: Code Quest 2017
+Problem Background
+The International Civil Aviation Organization [ICAO] developed a system in the 1950s so that critical
+combinations of letters and numbers can be pronounced and understood by those exchanging voice
+messages by radio or telephone regardless of language or quality of the communication channel.
+Today it is widely used and known as the phonetic alphabet, the US Army alphabet, ICAO alphabet,
+NATO alphabet, or spelling alphabet. We probably hear it most in military applications or in movies.
+Problem Description
+lt is made up of 26 words that are assigned to the 26 letters of the English alphabet as follows:
+Code Word Code Word
+|B Bravo | Oscar
+| oc Charlie | P| Papa
+| D |elta | Quebec
+pe fecho | RL Romeo
+ee
+Your application should convert a string of text into its phonetic alphabet code.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Aline containing a positive integer, N, representing how many lines of text the message
+contains.
+e Nines, each containing a string of text to convert.
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+2
+2
+Code Quest
+Rocks
+1
+Lockheed
+Sample Output
+Your program should print out the ICAO version of each string from the input. Preserve spaces, and
+add a dash between letters of a word. There will not be any punctuation in the input, only letters and
+spaces.
+Charlie-Oscar-Delta-Echo Quebec-Uniform-Echo-Sierra-Tango
+Romeo-Oscar-Charlie-Kilo-Sierra
+Lima-Oscar-Charlie-Kilo-Hotel-Echo-Echo-Delta
+
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved

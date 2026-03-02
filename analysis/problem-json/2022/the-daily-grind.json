@@ -1,0 +1,88 @@
+{
+  "problemId": 255,
+  "year": 2022,
+  "slug": "the-daily-grind",
+  "title": "The Daily Grind",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "dates-times",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.44,
+  "tokenCount": 575,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "date-time-arithmetic",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 7/15; legacy 4/4, 110 points) with tags [dates-times, lockheed-martin] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Date Time Arithmetic, Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 185: The Daily Grind",
+    "problem_background": "The United States and many other countries make use of a 40-hour work week in professional\nsettings. However long an employee works each day, their schedule rounds out to about 40 hours over\neach seven-day period. Exactly how that 40 hours is reached, however, tends to vary, and the\ndifferences can drive the poor accountants in the payroll office absolutely bonkers.\n\nLockheed Martin has recently switched to a 4/10 work schedule - employees are asked to work only\nfour days a week (Monday through Thursday), but work ten hours each day. However, this schedule is\nflexible, and employees can work with their managers to find a schedule that works best for them.\nHuman Resources needs help sorting through the different schedule requests to determine how much\nwork will actually get done each month.",
+    "problem_description": "A variety of different work schedules have cropped up over the last few decades, and four of these\nhave seen fairly common use at Lockheed Martin recently:\n\n • A 40-hour schedule is a traditional work week; employees work 8 hours each day, 5 days a\n week (Monday through Friday)\n • A 4/10 schedule condenses the work week; employees work 10 hours each day, 4 days a week\n (Monday through Thursday)\n • A 9/80 schedule works a bit differently; employees work 9 hours each day, 4 days a week\n (Monday through Thursday), plus 8 hours every other Friday. This works out to a total of 80\n hours over a two-week period, averaging to 40 hours per week. There are two versions of this\n schedule, 9/80A and 9/80B, which determine which Fridays are taken off. For the purposes of\n this problem:\n o A 9/80A schedule will work the first Friday of each calendar year (without consideration\n of other years)\n o A 9/80B schedule will take off the first Friday of each calendar year (without\n consideration of other years).\n\n ys by period, rather than\ncalendar months. Each period is centered around a calendar month, but may not start or end on the\nsame dates. Each period ends on the last Friday of the calendar month; the next Monday, then, is the\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n\nstart of the next period. For example, the period for April 2022 runs from Monday, March 28th to Friday,\nApril 29th; the period for May 2022 runs from Monday, May 2nd to Friday, May 27th.\n\nThe Human Resources department has asked your team to create a calculator that determines the\ncorrect number of working days for each schedule in the period containing any given date. When a\ngiven date falls on a weekend (Saturday or Sunday), use the previous Friday to determine the correct\nperiod. ential time off; part of the reason HR\nwants this is to determine when that time off should be scheduled!",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a date in DD/MM/YYYY format.\n3\n14/03/2022\n24/04/2022\n29/05/2022",
+    "sample_output": "For each test case, your program must print a single line containing the number of working days for\neach work schedule within the period\ncount as an integer, separated by spaces, in the following order:\n\n • 40-hour\n • 4/10\n • 9/80A\n • 9/80B\n20 16 18 18\n25 20 23 22\n20 16 18 18\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

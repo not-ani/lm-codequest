@@ -1,0 +1,82 @@
+{
+  "problemId": 90,
+  "year": 2016,
+  "slug": "navigating-the-world",
+  "title": "Navigating the World",
+  "difficultyLevel": "3",
+  "points": 30,
+  "tags": [
+    "algebra",
+    "trigonometry"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 621,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 3/15; legacy 3/4, 30 points) with tags [algebra, trigonometry] and secondary signals in [Geometry And Trigonometry, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 33: Navigating the World A' pe\" sb. G\n\n| Ee ee\ngine MEGS Oe ieee\nProblem Background RG aaeeebace\nFEES atest\nIn today's world of GPS, mobile networks, and the multitude ' (\nof mapping tools that work on everything from your car to ob ———— aid\nyour phone, you are never more than a tap or click away from\nseeing a map of where you are anywhere on the globe. Lockheed Martin is developing a mapping tool\nfor use with the US army, you have been asked to write the code that will convert a file containing a list\nof zoom levels and associated GPS coordinates into URLs to download the corresponding map tile\nfrom Code Quest Academy.",
+    "problem_background": "",
+    "problem_description": "To make this possible, mapping tools break the world up into small images called tiles. These tiles\nrepresent the satellite and map imagery, and are organized by what part of the world they show and at\nwhat zoom level they show it. To support all the different app developers, most satellite and map\nimagery suppliers have tile servers that provide access to the map tiles from any standard HTTP/S\n(web] connection. The map tiles themselves are always 256 x 256 images and the size of the world\nthey cover depends upon the zoom level they represent.\ne Atazoom level of 0, one tile image represents the entire world.\ne Atazoom level of 1, the world is represented by a 2x2 grid of tile images [for a total of 4 tiles}.\ne Atazoom level of 2, the world is represented by a 4x4 grid of tile images (for a total of 16 tiles).\n¢ Atazoom level of N, the world is represented by 2%x2\" grid of tile images [for a total of 2\"\ntiles).\nAccessing a particular tile from a satellite or map imagery provider is usually as easy as following a\nstandard URL format. The most common format uses a directory structure where the first folder is\nthe zoom level, followed by the x coordinate with the y coordinate being the name of the tile image.\nThe following example is a URL to download a tile from Code Quest Academy. In the example below, z\nis the zoom level of the map tile and x, y are the Web Mercator projection of the Longitude and\nLatitude adjusted for the specified zoom level.\nhttp://map.lmcodequestacademy.com/z/x/y.png\nMercator projection is a method of projecting the world onto flat surface (such as a map]. Originally, it\nwas the standard projection used for nautical navigation charts and a variant of it, called Web\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nMercator, continues to see use today In most mapping tools. The following formulas convert Longitude\nand Latitude to the tile server x, y values:\nve [ones + 180 x 2zeom|\n360\nIn| tan (Latitude x zH0) + —____1____\ncos (Latitude 750)\ny= 1- x 2 (Zoom-1)\nvs\nNote: x and y will always be integers. Discard the decimal component to round down to the nearest\ninteger.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing zoom level followed by a space, the latitude followed by a space, and\nfinally the longitude.\n3\n13 39.555434 -105.162969\n16 40.689145 -74.044411\n15 -33.856922 151.215042",
+    "sample_output": "For each GPS coordinate, output the URL lone URL per line] to download the associated tile image\nusing the Code Quest Academy URL above (http://map.lmcodequestacademy.com/z/x/y.png).\nhttp: //map.lmcodequestacademy. com/13/1702/3114. png\nhttp: //map.lmcodequestacademy. com/16/19288/24645 . png\nhttp: //map.lmcodequestacademy. com/15/30147/19662.png\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

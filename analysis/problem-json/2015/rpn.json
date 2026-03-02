@@ -1,0 +1,87 @@
+{
+  "problemId": 105,
+  "year": 2015,
+  "slug": "rpn",
+  "title": "RPN",
+  "difficultyLevel": "4",
+  "points": 55,
+  "tags": [
+    "logic",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 93.94,
+  "tokenCount": 521,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "simulation-and-state",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 26,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "o A+B-C*D-->AB+CD*-",
+    "e Operators are used from left to right. Note the difference between these two lines because we",
+    "o A*B+C-->AB*C+",
+    "o A+B*C-->ABC*+"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 8/15; legacy 4/4, 55 points) with tags [logic, strings] and secondary signals in [Algebra And Arithmetic, Simulation And State, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 26 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 24: RPN",
+    "problem_background": "Reverse Polish Notation (RPN, also called postfix notation] is a mathematical notation where the\noperator (+, -, *, /, etc.) follows the operands. For example, 2 + 3 in postfix notation is 23+. This\nnotation has the advantage that it's easy to evaluate in a computer program and it doesn't require\nparenthesis to handle order of operations.",
+    "problem_description": "Your task is to write a program that will convert expressions from algebraic {also called infix} notation\nto RPN.\nSome Notes on RPN\n\ne Operators use the two operands to their left if you're looking at the final RPN equation. Once\n\nused, the result becomes available as an operand for another operation.\no A+B-C*D-->AB+CD*-\nIn this example, A and B are added together and saved for later. C and D are multiplied\ntogether and saved for later. The minus sign at the end acts on both saved values and\nsubtracts the two.\n\ne Operators are used from left to right. Note the difference between these two lines because we\nknow multiplication has to happen before addition. The order of the operators is switched in\nthe second example to account for the order in which the operations must happen.\n\no A*B+C-->AB*C+\no A+B*C-->ABC*+\n\ne Exponentiation is right-associative [meaning if two exponent operations are next to each other,\n\nthey happen from right to left instead of left to right):\no 2*2%*3isthe same as 2% (2% 3), not (2% 2) *3\n\ne The operands should stay in the same order in your output. For example, if you were given the\nexpression A + B, the answers A B + and BA+ are mathematically equivalent because of the\ncommutative property of addition. However, for the purposes of this problem, the only\nacceptable answer would be AB +.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne A positive number N representing the number of regular algebraic notation for you to convert.\ne N lines, containing one an expression in regular algebraic notation for you to convert. Each\ncharacter in the expression will be separated by a space.\ne The only non-operand characters you will encounter are PEMDAS characters:\no [and] for grouping\no \"for exponentiation\no *and/for multiplication and division\no +and - for addition and subtraction\ne If you are unfamiliar with PEMDAS, it is a ppeumonic device for remembering the order in\nwhich operations are performed:\no Parentheses first linnermost to outermost]\no Exponentiation second\no Multiplication and Division next (they have the same precedence]\no Addition and Subtraction last [they have the same precedence]\n2\n2\na*btce\n2°2%3\n3\n(a-b)*c/dt+e/ Ff\n((Ca+b)-(Cc-d)*x)+q*w\nA+B*C-D",
+    "sample_output": "Your program should convert the expressions in the order they are read to RPN. All your output\ncharacters should be separated by a single space.\nab*c+#+\n223%°%\nab-c*d/ef/+t\nab+tcd-x%* -qw* +\nABC *+D -\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,87 @@
+{
+  "problemId": 178,
+  "year": 2021,
+  "slug": "enter-the-matrix",
+  "title": "Enter the Matrix",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "algebra",
+    "arrays"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 908,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 3/4, 65 points) with tags [algebra, arrays] and secondary signals in [Arrays And Indexing, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 138: Enter the Matrix",
+    "problem_background": "In the fields of science, engineering, and technology, many products and projects that we deal with are\nhighly dependent on specific mathematical operations to be able to function properly. Matrices are an\nexcellent example of this; they have applications in computer graphics, aerospace engineering, and\nquantum mechanics. A matrix is a rectangular array of numbers, typically shown with two large\nsquare brackets:\n 𝑚11 ⋯ 𝑚𝑛1\n 𝑀=[ ⋮ ⋱ ⋮ ]\n 𝑚1𝑝 ⋯ 𝑚𝑛𝑝",
+    "problem_description": "Lockheed Martin is working with the United States Navy to test a new submersible drive system. The\nsystem involves two engines, which each have a different task in orienting the submarine. During the\ntesting process, the submarine performs two maneuvers repeatedly, which place different demands\non the two engines, as shown in this table:\n\n Fuel Consumption Maneuver 1 Maneuver 2\n Engine 1 2 barrels 5 barrels\n Engine 2 3 barrels 2 barrels\n\nBased on the total amount of fuel consumption by each engine, we need to determine how many times\neach engine was fired. We can solve this problem using matrices.\n\neach engine fired. This will be held in Matrix 𝐸:\n 𝐸 = [𝐸1 𝐸2 ]\n\nSecond, the table above can be represented as Matrix 𝐶, showing how much fuel is consumed by each\nengine during each maneuver:\n 𝐶1,1 𝐶2,1 2 5\n 𝐶=[ ]=[ ]\n 𝐶1,2 𝐶2,2 3 2\n\ninformation in Matrix 𝐹.\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n 𝐹 = [𝐹1 𝐹2 ]\n\nIf we were dealing with a single engine and a single maneuver, multiplying the number of times the\nengine was fired by its fuel consumption rate would tell us the total amount of fuel used. The\nadvantage of using matrices to hold all of this information is that this same logic holds true when\nworking with multiple engines and maneuvers:\n\n 𝐸×𝐶 = 𝐹\n\n [𝐸1 𝐸2 ] × [2 5\n ] = [𝐹1 𝐹2 ]\n 3 2\n mple. During one test, 49 barrels of fuel were spent on Maneuver 1 (𝐹1 ), and 73 barrels\nwere used on Maneuver 2 (𝐹2 ). How many times was each engine fired?\n\nIn a normal algebra problem, we would divide 𝐹 by 𝐶 to determine the value of 𝐸. However, matrices\n Instead, we can invert a matrix, then multiply that inverse by a matrix to get the same\nresult.\n\nTo calculate the inverse of a matrix, you can use the following formula:\n 𝑎 𝑏\n 𝑋=[ ]\n 𝑐 𝑑\n 𝑑 −𝑏\n 1 𝑑 −𝑏 (𝑎𝑑 − 𝑏𝑐) (𝑎𝑑 − 𝑏𝑐)\n 𝑋 −1 = [ ]= −𝑐 𝑎\n (𝑎𝑑 − 𝑏𝑐) −𝑐 𝑎\n [(𝑎𝑑 − 𝑏𝑐) (𝑎𝑑 − 𝑏𝑐)]\n\nIn short, we build a new matrix based on the values within the original; then each of those new values\n determinant. In order to be inverted, a matrix must be square, and it\nmust have a non-z\ninverting matrix 𝐶, which is square; in this example, 𝐶 |𝐶| = (2 × 2) − (5 × 3) = 4 −\n15 = −11, which is non-zero, so 𝐶 can be inverted. For all test cases, 𝐶 will have a non-zero\ndeterminant.\n\nOnce we invert 𝐶, we can multiply 𝐶 −1 by 𝐹 to determine the values in 𝐸. Using our example above:\n 2 −5\n 𝐶 −1 = [−11 −11] = [−.1818 . 4545\n ]\n −3 2 . 2727 −.1818\n −11 −11\n 𝐸 = 𝐹 × 𝐶 −1\n −.1818 . 4545\n 𝐸 = [49 73] × [ ]\n . 2727 −.1818\n 𝐸 = [(𝐶 −11,1 𝐹1 + 𝐶 −11,2 𝐹2 ) (𝐶 −1 2,1 𝐹1 + 𝐶 −1 2,2 𝐹2 )]\n\n 𝐸 = [((−.1818 × 49) + (. 2727 × 73)) ((. 4545 × 49) + (−.1818 × 73))]\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n 𝐸 = [10.9989 8.9991] ≈ [11 9]\nAnd we have our answer! Since 𝐸 = [11 9] (after rounding to the nearest whole number), we can see\nthat engine 1 was fired 11 times, and engine 2 was fired 9 times during the course of the test.\n\nIn order to automate this testing routine, your team has been asked to write a program that can\ncalculate the values in 𝐸 given the values of 𝐶 and 𝐹.",
+    "input": "",
+    "output": "",
+    "sample_input": ", received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include three lines,\ncontaining the information listed below. On each line, values are separated by spaces. All values will\nbe positive integers.\n\n • The first line will contain the values for 𝐶1,1 and 𝐶2,1; the fuel consumed by Engine 1 during\n Maneuver 1 and Maneuver 2, respectively.\n • The second line will contain the values for 𝐶1,2 and 𝐶2,2; the fuel consumed by Engine 2 during\n Maneuver 1 and Maneuver 2, respectively.\n • The third line will contain the values for 𝐹1 and 𝐹2 ; the total fuel consumed by both engines\n during Maneuver 1 and Maneuver 2, respectively.\n2\n2 5\n3 2\n49 73\n7 3\n4 5\n193 155",
+    "sample_output": "For each test case, your program must print a single line containing the values for 𝐸1 and 𝐸2 . These\nrepresent the number of times Engines 1 and 2 were fired during the test, respectively. Both values\nshould be rounded to the nearest integer and be separated by spaces.\n11 9\n15 22\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

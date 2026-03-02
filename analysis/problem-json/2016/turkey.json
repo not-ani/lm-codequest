@@ -1,0 +1,84 @@
+{
+  "problemId": 123,
+  "year": 2016,
+  "slug": "turkey",
+  "title": "Turkey",
+  "difficultyLevel": "3",
+  "points": 55,
+  "tags": [
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 812,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 13,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "the remaining pins are discarded, and a fresh Set of pins is set up to start the next frame. The only"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L3 tricky, score 9/15; legacy 3/4, 55 points) with tags [sports] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 13 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Zero-value handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 38: Turkey!\nef:",
+    "problem_background": "This problem isn't about Thanksgiving, it's about bowling! If you've ever gone bowling, then you know\nthat the scoring can be complicated. That's why we want you to write a program to doit.",
+    "problem_description": "Just in case you don't know, here is how a bowling game works:\nFrames\nIn bowling, each time the pins are set up for you to knock them down Is called a frame. There are ten\nframes in a bowling game. You get two chances to knock down all ten pins. After your second chance,\nthe remaining pins are discarded, and a fresh Set of pins is set up to start the next frame. The only\nexception to this is if you get astrike or a spare inthe 10th frame. If that happens, the 10th frame will\nhave three chances due to the scoring for strikes and spares [see below].\nThe Scorecard\nWhen you roll your bowling ball towards the pins, one of 4 things will happen:\ne If you hit no pins, the scoreboard will show a dash [-]. You won't see any zeroes ona bowling\nscorecard.\ne If youknock down all the pins onyour first attempt, it is called a strike. Astrikeis denoted by a\ncapital x (X).\ne If you knock down all the remaining pins on your second attempt, it is called a spare. A spare is\ndenoted by a forward slash (/].\ne If you knock down some pins but some still remain, you will see the number of pins you\nknocked down with that ball.\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nScoring\nIn general, every pin that you knock down gives you one point. There are two exceptions:\ne When you get a spare, you are awarded points forthe pins you knocked down to get the spare\nplus the number of pins you knock down with your next ball.\n\no Forexample, if in the first frame of the game you knocked down 4 pins and then 6 pins to\nget a spare, and in the second frame you knocked down 3 pins with your first ball, the\ntotal score for the first frame would be 13 points (4 + 6 +3).\n\ne When you get a strike, you are awarded points for the pins you knocked down to get the strike\n(always 10) plus the number of pins you knock down with your next two balls.\n\no Forexample, if in the first frame of the game you knock down all 10 pins with your first\nball to get a strike, and in the second frame you knock down 4 pins and then 3 pins, the\ntotal score for the first frame would be 17 points (10 + 4 +3).\n\no Another example: if in the first three frames you get a strike (three strikes in a rowis\ncalled a turkey, by the way], then the total score in the first frame would be 30 (10 + 10 +\n10). For this reason, the maximum bowling score is 300 (30 points for each of the 10\nframes].\n\nThe 10th Frame\nThe 10th frame is special because it is the last frame. Here is how the 10th frame works:\ne lf you do not get a strike or a Spare in the 10th frame, then it is scored just like any other frame.\nef youget aspare, you are awarded one more ball to bowl [so you can add those points to the\nspare). If you get a strike, no more attempts are awarded. The 10 pins you knocked down with\nyour extra ball are added to the spare, and the game is over.\nef you get a strike, you are awarded two more balls to bowl [so you can add those points to the\nstrike]. If you get a strike or a spare with your two extra balls, no more attempts are awarded.\nThe pins you knocked down with your extra balls (20 max] are added to the strike, and the game\nis over.\nWhew! Are you ready? Let's go bowling!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include a single line representing a\nsingle bowling scorecard (10 frames of scores}. Frames will be separated by commas. There will be\nno incomplete games. The only characters besides commas you will encounter will be:\ne Integers 1-9\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n\ne X [strike]\n\ne /(spare]\n\ne -({no pins knocked down)\n3\nX,X,X)X,X,XyX,XyXy XXX\nX,13,X,81,5/,X,18, 33,X,X36",
+    "sample_output": "For each test case, your program should print out the score of the bowling game.\n7)\n300\n142\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

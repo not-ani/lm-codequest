@@ -1,0 +1,88 @@
+{
+  "problemId": 350,
+  "year": 2024,
+  "slug": "website-layout",
+  "title": "Website Layout",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 86.04,
+  "tokenCount": 386,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L4 hard, score 10/15; legacy 4/4, 110 points) with tags [data-management, lockheed-martin, resource-packet] and secondary signals in [Arrays And Indexing, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Negative numbers/sign handling; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 242: Website Layout",
+    "problem_background": "Quest! Your first\nassignment is to work on some updates for the Code Quest Academy website. We need your help\nlaying out some elements to be added to a new version of the home page to determine if the layout can\nbe easily displayed on a mobile device.",
+    "problem_description": "Each of the elements to be added to the webpage has the same height but have differing widths and\nmust be positioned at differing offsets from the left edge of the screen. For example, the image below\nshows three elements:\n\n • A gray element with a width of 10 pixels and an offset of 20 pixels,\n • A white element with a width of 30 pixels and an offset of 10 pixels, and\n • A black element with a width of 20 pixels and an offset of 30 pixels\n\nClearly, the white element would overlap the other two if they were placed with the same vertical\noffset that is, in the same row. The gray and black elements can be comfortably placed side-by-side,\nbut the white element must be placed above or below them to be able to see all three elements in\ntheir entirety.\n\nGiven a list of elements identified by their widths and offsets from the left edge, you need to determine\nthe minimum number of rows needed to fully display all of those elements without overlapping. The\nwidth of yo",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a single positive integer, N, indicating the number of elements to be added to\n the webpage\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n • N lines, each containing two non-negative integers separated by a space, representing\n respectively:\n o The left offset of an element in pixels\n o The width of that element in pixels\n2\n3\n20 10\n10 30\n30 20\n5\n10 20\n20 30\n30 40\n40 50\n50 60",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the\nminimum number of rows required to fully display all elements described in the test case.\n2\n3\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

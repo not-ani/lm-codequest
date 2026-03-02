@@ -1,0 +1,96 @@
+{
+  "year": 2018,
+  "problem_count": 24,
+  "average_estimated_minutes": 26.9,
+  "top_primary_topics": [
+    {
+      "topic": "simulation-and-state",
+      "count": 6,
+      "percentage": "25.0%"
+    },
+    {
+      "topic": "strings-and-text-processing",
+      "count": 5,
+      "percentage": "20.8%"
+    },
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 4,
+      "percentage": "16.7%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 2,
+      "percentage": "8.3%"
+    },
+    {
+      "topic": "recursion-and-backtracking",
+      "count": 2,
+      "percentage": "8.3%"
+    },
+    {
+      "topic": "arrays-and-indexing",
+      "count": 1,
+      "percentage": "4.2%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "direct-implementation",
+      "count": 11,
+      "percentage": "45.8%"
+    },
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 5,
+      "percentage": "20.8%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 3,
+      "percentage": "12.5%"
+    },
+    {
+      "pattern": "number-theory",
+      "count": 3,
+      "percentage": "12.5%"
+    },
+    {
+      "pattern": "record-aggregation",
+      "count": 2,
+      "percentage": "8.3%"
+    },
+    {
+      "pattern": "recursion-backtracking",
+      "count": 2,
+      "percentage": "8.3%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 1,
+      "percentage": "4.2%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 1,
+      "percentage": "4.2%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 12,
+      "percentage": "50.0%"
+    },
+    {
+      "difficulty": "3",
+      "count": 10,
+      "percentage": "41.7%"
+    },
+    {
+      "difficulty": "4",
+      "count": 2,
+      "percentage": "8.3%"
+    }
+  ]
+}

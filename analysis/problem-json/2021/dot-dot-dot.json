@@ -1,0 +1,83 @@
+{
+  "problemId": 177,
+  "year": 2021,
+  "slug": "dot-dot-dot",
+  "title": "Dot Dot Dot",
+  "difficultyLevel": "3",
+  "points": 25,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 75.72,
+  "tokenCount": 193,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 3/15; legacy 3/4, 25 points) with tags [strings] and secondary signals in [Simulation And State, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 137: Dot Dot Dot",
+    "problem_background": "replaced with a\nseries of dots and dashes. You and your friends were planning to use a clicker device to send secret\nmessages to each other, but you realized that the devices only do one sort of click. You can make dots,\nbut no dashes. Fortunately, you have a backup plan.",
+    "problem_description": "Your new code replaces each letter with a series of dots, equal to its position in the alphabet. For\nexample, A gets replaced with one dot, B gets replaced with two, and so on, all the way to Z with 26\ndots. Your thumbs are likely to get exhausted pressing the button on the clicker that many times,",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line with a single\nword written in lowercase letters.\n4\ncode\nquest\ndot\nproblem",
+    "sample_output": "For each test case, your program must print the total number of dots (clicks) required to\ncommunicate the given word.\n27\n82\n39\n81\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,90 @@
+{
+  "problemId": 375,
+  "year": 2025,
+  "slug": "coloring-the-planet",
+  "title": "Coloring the Planet",
+  "difficultyLevel": "3",
+  "points": 50,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 720,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "sorting-and-ordering",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 30,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Your program must read in a Sea surface temperature and use a linear interpolation between the",
+    "A linear interpolation can be used to estimate a value in between two known points (our control points",
+    "o Adecimal number between 0 and 1 inclusive representing the position of the control",
+    "o An integer between 0 and 255 inclusive representing the red value of that control point",
+    "o An integer between 0 and 255 inclusive representing the green value of that control point",
+    "o An integer between 0 and 255 inclusive representing the blue value of that control point",
+    "e Aline including an integer, between L and H inclusive, representing the temperature in kelvin"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 8/15; legacy 3/4, 50 points) with tags [algebra] and secondary signals in [Simulation And State, Sorting And Ordering, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 30 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 260: Coloring the Planet",
+    "problem_background": "You have joined a team developing a digital twin of the Earth for the National Oceanic and Atmospheric\nAdministration. This new system will help climate scientists better understand the changing climate.\nYour team selects sea surface temperature as the first variable to show and you've been assigned the\njob of converting the temperature values into colors so that the scientists can visually inspect the\ntemperature data coming out of the digital twin.\nThe colors will be selected by a color bar [gradient] based upon the sea surface temperature in kelvin.",
+    "problem_description": "Please note that this problem overrules the general guidelines for rounding numbers provided in\nthe Reference Materials.\nYour program will be given the color bar as a list of control points [position on the bar and the color\nthey represent). The color bar will be provided as a row containing the number of control points and\nthe start, end temperature of the color bar [in Kelvin]. That will be followed by a single row for each\ncontrol point which will have the position of the point (0 = start of the bar, 1 = the end of the bar)\nfollowed by a red, green, and blue color values [from 0 to 255) for that control point.\nThe following is an example color bar with sample input:\n5 273 315\n@ 00 255\n@.25 @ 255 255\n@.75 255 255 @\n125500 273 K 315K\nYour program must read in a Sea surface temperature and use a linear interpolation between the\ncontrol points to determine the correct color for that temperature and print a single line containing\nthe red, green, and blue components of the color. Because the linear interpolation will return a\nfloating-point number, use a floor function to strip off the decimal portion of the red, green and blue\nvalues.\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nA linear interpolation can be used to estimate a value in between two known points (our control points\nin this problem]. The formula for a linear interpolation is (where a and b are the points and t ranges\nfrom 0 to 1):\nlerp(a,b,t)=(1—-t)*a+t*b\nFor example:\nlerp(5,10,0.0) =5\nlerp(5, 10,0.5) = 7.5\nlerp(5,10,1.0) = 10\nIn order to align your calculations with RGB color values, you'll need to round your results down if\nthey contain decimals.\nThe formula for finding the position of a value relative to the minimum and maximum endpoints will\nneed to be used in your calculations.\n(value — min)\n(max — min)",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing three integers separated by spaces, representing a color bar definition. These\nintegers represent:\no N, the number of control points\no L, the low temperature in kelvin\noH, the high temperature in kelvin\ne N lines representing control points, each containing the following values separated by spaces:\no Adecimal number between 0 and 1 inclusive representing the position of the control\npoint along the line. Control points will be listed in ascending order by this position.\no An integer between 0 and 255 inclusive representing the red value of that control point\no An integer between 0 and 255 inclusive representing the green value of that control point\no An integer between 0 and 255 inclusive representing the blue value of that control point\ne Aline including an integer, between L and H inclusive, representing the temperature in kelvin\nthat needs to be converted into a color.\nDue to its length, the sample input is provided on the next page to avoid breaking across pages.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n2\n5 273 315\n@@0 255\n@.25 @ 255 255\n0.5 @ 255 @\n@.75 255 255 @\n125500\n300\n2 250 350\n@@0 255\n125500\n310",
+    "sample_output": "For each test case, your program must print the red, green, and blue values as integers [use the floor\nfunction to ensure these are integers] separated by a space, representing the color for that\ntemperature.\n145 255 @\n153 @ 102\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

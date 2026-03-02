@@ -1,0 +1,82 @@
+{
+  "problemId": 133,
+  "year": 2018,
+  "slug": "zipper-text",
+  "title": "ZIPPER text",
+  "difficultyLevel": "3",
+  "points": 90,
+  "tags": [
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 92.06,
+  "tokenCount": 487,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 26,
+  "sampleOutputLines": 16,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 7/15; legacy 3/4, 90 points) with tags [strings] and secondary signals in [Cryptography And Encoding, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 26 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 83: ZIPPER text 4s, eS\n¢ ~?\n¢ %\n\"~_\nwe,",
+    "problem_background": "Did you know that the zipper was invented by an Electrical Engineer?\nMaybe that's the reason some parents say things like \"you can major in\nwhatever you want to in college, as long as it has the word engineering\nat the end\". Anyway, the zipper has been holding together fabric and\nmaterial since 1913. Today, you will tackle the zipper text cipher, which\nholds two different messages in one.",
+    "problem_description": "The zipper text cipher takes two messages — one In upper case letters, and the other in lower case\nletters — and zips them up into a single encoded message. Your task will be to decode such a\nmessage.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne The first line of each test case will contain a single integer. This is the number of lines in the\nupper case message [we'll call it U).\n\ne The second line of each test case will contain U integers separated by a single space each.\nThese are the line lengths of the upper case message.\n\ne The third line of each test case will contain a single integer. This is the number of lines in the\nlower case message [we'll call it L).\n\ne The fourth line of each test case will contain L integers separated by a single space each.\nThese are the line lengths of the lower case message.\n\ne The remaining lines of the file will contain the encoded message. No line in the encoded\nmessage will be longer than 80 characters. Spaces in the uppercase message will have been\nreplaced by a minus sign, and spaces in the lowercase message will have been replaced by an\nequal sign. There is no punctuation in either message\n\nNote: because of the format of the input file, the number of test cases will always be 1!\n1\n6\n35 26 28 17 21 18\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n5\n22 26 22 23 22\nI-REi=hopeA=LLyYou -=aHrOe=PE -YcOaU-LIrKefEu-THI1S-PwitROh=mBLEinMWus=sEi-TgHnI=a\nNK-IT-ISn-PREdTTY-COO=LCequalHsECKne -iTthHeE - r=ofL=tOWhER -em=cCAhSaE -MEnSSAGEFge\niORf=y -A-oLu=cIaTT1LE1-H=tIoupNpTCODerE - cQUEaSTs -eoIS -Ar=WESOMEGtOODo-L1lowUCK -er\ncEVasEe=RoYn0O=theNmE",
+    "sample_output": "Your program should output the following:\n\ne The uppercase message, using correct line lengths and with spaces restored.\n\ne A blank line.\n\ne The lowercase message, using correct line lengths and with spaces restored.\nI REALLY HOPE YOU LIKE THIS PROBLEM\nWE THINK IT IS PRETTY COOL\nCHECK THE LOWER CASE MESSAGE\nFOR A LITTLE HINT\nCODE QUEST IS AWESOME\nGOOD LUCK EVERYONE\ni hope you are careful\nwith minus sign and equals\nneither of them change\nif you call touppercase\nor tolowercase on them\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

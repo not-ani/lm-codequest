@@ -1,0 +1,79 @@
+                                                              - www.lmcodequestacademy.com
+
+Problem 118: Stalling Out
+Difficulty: Easy
+
+Author: Danny Lin, Greenville, South Carolina, United States
+
+Originally Published: Code Quest Australia 2019
+
+Problem Background
+Despite their size, airplanes are very delicate machines. They make use of the laws of aerodynamics to
+
+trajectory can reduce the amount of air moving past its wings, reducing its lift and causing the aircraft
+to lose altitude. In extreme cases, an airplane can lose so much lift that it begins falling; this is known
+as a stall.
+
+While pilots are trained to avoid stalling, and to recover from a stall should one occur, some airplane
+manufacturers have been adding safety mechanisms to warn pilots of an impending stall, or to
+
+                                                                                       airplane.
+
+
+
+
+An angle of attack above this point will cause the airplane to lose lift and can lead to a stall; in this
+                                                                           oid problems.
+
+Problem Description
+Your team has been tasked with designing an anti-
+
+on the airplane, your system will need to determine the course of action to take, if any.
+
+
+
+                    © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                            - www.lmcodequestacademy.com
+
+   •   If the average angle of attack reported by the sensors is at least 2.0°
+       critical angle of attack, the system should sound an alarm and begin bringing the
+       nose downward to avoid a stall.
+   •   If the average angle of attack reported by the sensors is less than 2.0° higher than the
+                  critical angle of attack, the system should remain inactive.
+
+Your system uses two sensors to avoid erroneous data. Since the two sensors are placed on opposite
+
+different readings may be an indication that the sensors have become misaligned and cannot be
+trusted. If, at any point, the difference between the two sensor readings exceeds 5.0°, the system
+should deactivate and turn on a warning light to notify the pilots that the system requires
+maintenance.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line with
+three decimal numbers separated by spaces. These numbers indicate, respectively:
+
+   •                                of attack, in degrees
+   •                                                         -side sensor, in degrees
+   •                                                               -side sensor, in degrees
+3
+15.5 13.2 14.1
+16.7 20.3 18.6
+16.5 14.2 19.3
+
+Sample Output
+For each test case, your program must print a single line, indicating the anti-
+
+   •   If the difference between the sensor readings is greater than 5.0°
+   •   Otherwise, if the average sensor reading is at least 2.0° greater than the critical angle of attack,
+
+   •
+OK
+ALARM
+WARNING
+
+
+
+
+                   © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+

@@ -1,0 +1,155 @@
+{
+  "dataset": {
+    "yearRange": [
+      2015,
+      2025
+    ],
+    "problemCount": 276
+  },
+  "yearCounts": {
+    "2015": 14,
+    "2016": 17,
+    "2017": 23,
+    "2018": 24,
+    "2019": 44,
+    "2020": 13,
+    "2021": 29,
+    "2022": 37,
+    "2023": 25,
+    "2024": 25,
+    "2025": 25
+  },
+  "avgSolveByYear": {
+    "2015": 35.5,
+    "2016": 31.6,
+    "2017": 27.3,
+    "2018": 26.9,
+    "2019": 34.3,
+    "2020": 26.1,
+    "2021": 39.1,
+    "2022": 33.3,
+    "2023": 35.2,
+    "2024": 37.8,
+    "2025": 35.2
+  },
+  "dominantTopicByYear": {
+    "2015": {
+      "topic": "strings-and-text-processing",
+      "count": 6,
+      "share": 42.9
+    },
+    "2016": {
+      "topic": "algebra-and-arithmetic",
+      "count": 4,
+      "share": 23.5
+    },
+    "2017": {
+      "topic": "strings-and-text-processing",
+      "count": 8,
+      "share": 34.8
+    },
+    "2018": {
+      "topic": "simulation-and-state",
+      "count": 6,
+      "share": 25.0
+    },
+    "2019": {
+      "topic": "algebra-and-arithmetic",
+      "count": 15,
+      "share": 34.1
+    },
+    "2020": {
+      "topic": "strings-and-text-processing",
+      "count": 6,
+      "share": 46.2
+    },
+    "2021": {
+      "topic": "strings-and-text-processing",
+      "count": 5,
+      "share": 17.2
+    },
+    "2022": {
+      "topic": "algebra-and-arithmetic",
+      "count": 9,
+      "share": 24.3
+    },
+    "2023": {
+      "topic": "algebra-and-arithmetic",
+      "count": 7,
+      "share": 28.0
+    },
+    "2024": {
+      "topic": "algebra-and-arithmetic",
+      "count": 6,
+      "share": 24.0
+    },
+    "2025": {
+      "topic": "strings-and-text-processing",
+      "count": 7,
+      "share": 28.0
+    }
+  },
+  "topTopicsOverall": {
+    "sorting-and-ordering": 24,
+    "algebra-and-arithmetic": 63,
+    "strings-and-text-processing": 55,
+    "data-management-and-aggregation": 16,
+    "cryptography-and-encoding": 28,
+    "dates-and-time": 17,
+    "machine-learning-and-classification": 5,
+    "recursion-and-backtracking": 14,
+    "arrays-and-indexing": 11,
+    "sports-and-game-logic": 10,
+    "simulation-and-state": 29,
+    "geometry-and-trigonometry": 4
+  },
+  "parsingPressureShare": {
+    "2015": 92.9,
+    "2016": 58.8,
+    "2017": 56.5,
+    "2018": 41.7,
+    "2019": 50.0,
+    "2020": 53.8,
+    "2021": 72.4,
+    "2022": 62.2,
+    "2023": 80.0,
+    "2024": 80.0,
+    "2025": 76.0
+  },
+  "debugPressureShare": {
+    "2015": 50.0,
+    "2016": 47.1,
+    "2017": 21.7,
+    "2018": 25.0,
+    "2019": 34.1,
+    "2020": 15.4,
+    "2021": 48.3,
+    "2022": 40.5,
+    "2023": 44.0,
+    "2024": 52.0,
+    "2025": 44.0
+  },
+  "extractionMix": {
+    "ocr_tesseract": 145,
+    "pdftotext": 131
+  },
+  "avgExtractionQualityByYear": {
+    "2015": 86.76,
+    "2016": 88.24,
+    "2017": 82.41,
+    "2018": 84.37,
+    "2019": 87.02,
+    "2020": 83.06,
+    "2021": 89.37,
+    "2022": 90.27,
+    "2023": 91.9,
+    "2024": 88.67,
+    "2025": 90.57
+  },
+  "charts": [
+    "analysis/visuals/yearly-volume-vs-time.png",
+    "analysis/visuals/topic-share-heatmap.png",
+    "analysis/visuals/implementation-difficulty-mix.png",
+    "analysis/visuals/parsing-vs-debug-pressure.png"
+  ]
+}

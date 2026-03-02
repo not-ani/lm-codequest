@@ -1,0 +1,86 @@
+{
+  "problemId": 346,
+  "year": 2024,
+  "slug": "set-the-stage",
+  "title": "Set the Stage",
+  "difficultyLevel": "3",
+  "points": 55,
+  "tags": [
+    "arrays",
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.52,
+  "tokenCount": 583,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 28,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "first be used to fill in height increments of less than a meter, since meter-high frames cannot replace",
+    "• Y lines, each containing up to X non-negative numbers separated by commas, representing the"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L3 tricky, score 7/15; legacy 3/4, 55 points) with tags [arrays, logic] and secondary signals in [Arrays And Indexing, Algebra And Arithmetic, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 28 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 238: Set the Stage",
+    "problem_background": "While actors and actresses get paid the most in movies and theater productions, their performances\n\nLighting and sound technicians, set designers, and the stage managers that coordinate all of their\nefforts can turn a bland recital into a blockbuster sensation. Properly setting the scene is critical to\nensuring an excellent performance.\n\nThis is just as true for small productions as big ones. To that end, your local community center needs\nyour help working out if they have enough parts to build stages for various productions.",
+    "problem_description": "The stages are built from three basic components:\n\n 1 square meter frames, which come in two 1 square meter deck panels, which fit on top of\n heights: 1 meter and 0.25 meters. the frames and make the stage floor.\n\nStages can be built to different heights by stacking the frames on top of each other. Each stack,\nregardless of height, will need a single deck panel placed on top. Depending on the type of\nperformance, the stage may need to have different widths from front to back and could have varying\n\n program that can read a planned stage design and calculate how many of each\ncomponent will be needed to build the stage and determine whether there are enough of each part\nremaining in the inventory. If you run out of 1-meter-high frames, you may need to use leftover\nquarter-meter-high frames to make up for the shortfall; however, quarter-meter-high frames should\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nfirst be used to fill in height increments of less than a meter, since meter-high frames cannot replace\nquarter-meter-high frames. If you also run out of quarter-meter-high frames while doing this\nreplacement, complete as many missing meter-high frames as possible, then report the remaining\nshortfall of meter-high frames. Areas of the stage with a height of zero meters do not require any\ncomponents, including a deck panel.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line o received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, Y and X, separated by a comma, representing the\n maximum depth and width of the stage in meters, respectively.\n • A line containing three non-negative integers, separated by commas, representing the current\n stock of deck panels, meter-high frames, and quarter-meter-high frames, respectively.\n • Y lines, each containing up to X non-negative numbers separated by commas, representing the\n height of each square meter section of the stage. For lines that contain fewer than X numbers,\n assume a height of 0 meters for any remaining sections in that row.\n3\n4,8\n25,4,35\n0,1,1,1,1,1,1,0\n0,0.75,0.75,0.75,0.75,0.75,0.75,0\n0,0.5,0.5,0.5,0.5,0.5,0.5,0\n0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25\n5,7\n35,10,55\n1.25,1.25,1.25,1.25,1.25,1.25,1.25\n1,1,1,1,1,1,1\n0.75,0.75,0.75,0.75,0.75,0.75,0.75\n0.5,0.5,0.5,0.5,0.5,0.5,0.5\n0.25,0.25,0.25,0.25,0.25,0.25,0.25\n3,6\n20,10,18\n1,1,1,1,1,1\n1,1,1,1,1,1\n1,1,1,1,1,1",
+    "sample_output": "For each test case, your program must print a single line containing the following information for each\ntype of stage component:\n\n • The number of components of that type that must be used from the existing inventory\n • A space\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n • Within parenthesis, the number of spare components of that type left over after the stage is\n built. If there were not enough in inventory, report any shortfall as a negative value.\n\nSeparate each report with a comma. Report deck panels first, then meter-high frames, then quarter-\nmeter-high frames.\n25 (-1),4 (-2),35 (-3)\n35 (0),10 (-3),53 (2)\n18 (2),10 (-4),16 (2)\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

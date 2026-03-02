@@ -1,0 +1,80 @@
+{
+  "problemId": 21,
+  "year": 2016,
+  "slug": "change-for-the-world",
+  "title": "Change for the World",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "money"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.72,
+  "tokenCount": 373,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 30,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [money] and secondary signals in [Sorting And Ordering, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 26: Change for the World",
+    "problem_background": "Some people really like coins. You happen to be one of those people! In a world filled with electronic\npayments and banking from your cell phone, you prefer to deal exclusively in cold, hard cash -\nspecifically, common coins. However, you are also practical. | mean, paying for your lunch in pennies?\nThat's just silly. In order to strike the right balance of quirky and practical, you need to be able to pay\nfor things using the fewest number of coins possible - and you'll write a program to do Just that.",
+    "problem_description": "Given a dollar value, you'll need to calculate the minimum number of coins necessary to pay the bill.\nThe coins you'll have available are those most commonly seen in the United States - quarters (worth\n$0.25], dimes (worth $0.10), nickels (worth $0.05), and pennies {worth $0.01). For example, a bill of\n$0.41 could be paid with as few as four coins - one of each of the types listed above.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include a single line containing\ndollar amount to convert to coinage. The amount will start with a dollar sign ($] and contain two\ndecimal places.\n4\n$3.87\n$2.74\n$14.84\n$0.76",
+    "sample_output": "For each test case, your program should output the following lines:\n\ne Aline containing the dollar amount being converted, as provided in the input\n\ne Aline reading \"Quarters=X\", where X is the number of quarters required\n\ne Aline reading \"Dimes=X\", where X is the number of dimes required\n\ne Aline reading \"Nickels=X\", where X is the number of nickels required\n\ne Aline reading \"Pennies=X\", where X is the number of pennies required\nMake sure to include all five lines of output, even if the number of coins of the given type is 0.\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n$3.87\nQuarters=15\nDimes=1\nNickels=0\nPennies=2\n$2.74\nQuarters=10\nDimes=2\nNickels=0\nPennies=4\n$14.84\nQuarters=59\nDimes=0\nNickels=1\nPennies=4\n$0.76\nQuarters=3\nDimes=0\nNickels=0\nPennies=1\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

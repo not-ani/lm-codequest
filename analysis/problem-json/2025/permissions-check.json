@@ -1,0 +1,85 @@
+{
+  "problemId": 380,
+  "year": 2025,
+  "slug": "permissions-check",
+  "title": "Permissions Check",
+  "difficultyLevel": "3",
+  "points": 60,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 908,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "recursion-and-backtracking",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 30,
+  "sampleOutputLines": 22,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 7/15; legacy 3/4, 60 points) with tags [lockheed-martin, resource-packet, strings] and secondary signals in [Recursion And Backtracking, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 30 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 265: Permissions Check",
+    "problem_background": "File permissions are an essential piece to the security model used by Linux systems. They determine\nwho can access files and folders (or directories) on a system and how. On the Linux system files and\nfolders the owner, group, and others are granted access based on the permission. We want to make\nsure that the permissions follow the Least Privilege principle, meaning that everyone has the access\nthey need, but nothing more than that.\nAs part of your internship with Lockheed Martin's Corporate Information Security division, you have\nbeen tasked with writing a program to determine if all of the files or directories in a given folder\ncontain the correct permissions, meaning they follow the Least Privilege principle. The input to your\nprogram will be a cleaned-up listing of a directory using the ls -1AR command which will recursively\nfind all files or directories and print out their permissions.",
+    "problem_description": "When the command 1s -1 is executed from a Linux command line, the output is a group of metadata\nthat includes the permissions on each file.\n-rw-rw-r--. 1 user group 10 Feb 26 07:08 file1\n-rw-rw-r--. 1 user group 1@ Feb 26 2017 file2\nHere are the components of the listing, separated by spaces:\n\ne File Attributes:\n\no File type: 1 character describing the type: - [file], or d (directory]\n\no Permission settings: 9 characters in groups of three; each group contains \"rwx\" in that\norder, although each letter can be replaced with a dash [-]. \"r\" stands for read, \"w\" for\nwrite, and \"x\" for execute; a \"-\" means that permission is denied.\n\n* Characters 1-3 are the owner's permissions.\n\n= Characters 4-6 are the group's permissions.\n\n\" Characters 7-9 are the others' (not the owner or member of the group]\npermissions.\n\no Extended attributes: For this example, will always be a dot (.)\n\ne Number of Hard Links\ne User owner: user\ne Group owner: group\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne File size, usually in MB\ne The date and time at which the file was created/modified\ne Name of the file\nYou'll need to inspect each file and directory you've been asked to check and compare their\npermissions to what we want set. The permissions must match exactly; if a user or group has either\nmore or fewer permissions than they should, it's incorrect and must be fixed.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include the following values\nseparated by spaces:\nA single line containing the following information, separated by spaces:\ne An uppercase letter, indicating whether to evaluate only Files (F) or Directories (D).\ne Three characters, representing the desired owner Permissions [a lowercase \"r\" or a dash, then\na lowercase \"w\" or a dash, then a lowercase \"x\" or a dash].\ne Three characters, representing the desired group Permissions (a lowercase \"r\" or a dash, then\na lowercase \"w\" or a dash, then a lowercase \"x\" or a dash].\ne Three characters, representing the desired other user Permissions (a lowercase \"r\" or a dash,\nthen a lowercase \"w\" or a dash, then a lowercase \"x\" or a dash].\ne A positive integer, N, indicating the number of lines of input that follow.\nThe next N lines contain the details for each directory you need to review. Each directory will be\nidentified by its relative path, followed by a colon [:); all relative paths will start with \"./\". Following that\nwill be one or more lines containing the ls -1 output from that directory, as outlined above.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n2\nFor-- p-- r-- 5\n-/lookHere:\ndrwxrwxrwx. 1 user group 10 Feb 26 2017 directory1\n-r-xr-xr--. 1 user group 1@ Feb 26 2017 filel\n-/lookHere/directory1:\n-r--r--r--. 1 user group 10 Feb 26 2017 file2\nDr-- r-- r-- 5\n-/lookHere:\ndrwxrwxrwx. 1 user group 10 Feb 26 2017 directory1\n-r-xr-xr--. 1 user group 1@ Feb 26 2017 filel\n-/lookHere/directory1:\n-r--r--r--. 1 user group 10 Feb 26 2017 file2",
+    "sample_output": "For each test case, and for each directory being searched in the order provided, your program must\nprint out a report as follows:\n\ne Ifthe permissions for all files/directories in a directory are correct lor there are no\nfiles/directories to review, print a single line containing the relative path to the directory, a\ncolon (:], a space, and the words ALL GOOD.\n\ne |f any permissions are incorrect, print a line containing the relative path to the directory,\nfollowed by a colon. Then print a separate line for each file with incorrect permissions, in the\norder they were originally listed, in the following format:\n\no The name of the file\n\no The text\": WRONG PERM: \"\n\no The user categories with incorrect permissions [one or more of Owner, Group, and/or\n\nOther, in that order] separated by a comma and a space.\nIn nested directory structures, only consider those immediate children of a directory when deciding to\nprint \"ALL GOOD\" or not; a child directory with a file with bad permissions doesn't reflect against the\nparent directory.\n-/lookHere:\nfile1: WRONG PERM: Owner, Group\n./lookHere/directory1: ALL GOOD\n-/lookHere:\ndirectory1: WRONG PERM: Owner, Group, Other\n./lookHere/directory1: ALL GOOD\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

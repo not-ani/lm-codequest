@@ -1,0 +1,120 @@
+                                                            - www.lmcodequestacademy.com
+
+Problem 106: Mandelbrot Set
+Difficulty: Medium
+
+Author: Louis Ronat, Denver, Colorado, United States
+
+Originally Published: Code Quest 2019
+
+Problem Background
+The Mandelbrot set is drawn by considering the recursive function 𝑍𝑛+1 = 𝑍𝑛 2 + 𝑐, where 𝑐 is a
+complex number of the form 𝑎 + 𝑏𝑖 (in mathematics, 𝑖 is an imaginary number with the value of √−1;
+thus, 𝑖 2 = −1). By iterating repeatedly, using each value of 𝑍 to calculate the next value, we find that
+for some input values of 𝑐, 𝑍 grows without bound. For others, 𝑍 remains bound.
+
+                                                                                    -axis represents the
+value of 𝑎, and the vertical y-axis represents the value of 𝑏. Each point is colored based on the number
+of iterations (𝑛) we can perform before the absolute value of 𝑍 (|𝑍𝑛 |) becomes greater than a specified
+                                                                      the image below, black indicates
+that |𝑍𝑛 | remained below a prescribed value for all values of 𝑛. Blue pixels represent points at which it
+took many iterations to get |𝑍𝑛 | above that value; red pixels required fewer iterations.
+
+
+
+
+                     © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                            - www.lmcodequestacademy.com
+
+                                            𝑐 = 1.1 + 2𝑖.
+
+Regardless of the value of 𝑐, the value of 𝑍0 always equals 0. We can use this to determine the value of
+𝑍1 :
+
+                                           𝑍1 = 𝑍0 2 + 𝑐
+                                           𝑍1 = 02 + 1.1 + 2𝑖
+                                           𝑍1 = 1.1 + 2𝑖
+
+From this, we can see that for any value of 𝑐, 𝑍1 = 𝑐. Now we need to determine if the function has
+                                                           the function to have diverged if |𝑍𝑛 | ≥ 100.
+Since 𝑖 is an imaginary number, we use this formula to determine the absolute value of numbers of
+the form 𝑎 + 𝑏𝑖:
+
+                                           |𝑍1 | = √𝑎1 2 + 𝑏1 2
+
+                                           |𝑍1 | = √1.12 + 22
+                                           |𝑍1 | = √1.21 + 4
+                                           |𝑍1 | ≈ 2.2825
+
+
+determine when it diverges, if ever:
+
+                            𝑍2 = 𝑍1 2 + 𝑐
+                            𝑍2 = (𝑎1 + 𝑏1 𝑖)2 + 𝑎0 + 𝑏0 𝑖
+                            𝑍2 = (1.1 + 2𝑖)2 + 1.1 + 2𝑖
+                            𝑍2 = 1.12 + 1.1(2𝑖) + 1.1(2𝑖) + (2𝑖)2 + 1.1 + 2𝑖
+                            𝑍2 = 1.21 + 4.4𝑖 − 4 + 1.1 + 2𝑖
+                            𝑍2 = −1.69 + 6.4𝑖
+                            𝑎2 = −1.69
+                            𝑏2 = 6.4
+                            |𝑍2 | = √−1.692 + 6.42
+                            |𝑍2 | ≈ √2.8561 + 40.96
+                            |𝑍2 | ≈ 6.6194
+
+(Remember that 𝑖 2 = −1, so above, (2𝑖)2 = 22 ∗ 𝑖 2 = 4 ∗ −1 = −4.)
+
+|𝑍2 |
+point?
+
+   n                 Z                       a                  b                  |Z|
+   1              1.1 + 2i                  1.1                 2                2.2825
+   2            -1.69 + 6.4i               -1.69               6.4               6.6194
+   3         -37.0039 - 19.632i          -37.0039            -19.632            41.8892
+   4       984.9732 + 1454.9211i         984.9732           1454.9211          1756.9769
+
+                   © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                            - www.lmcodequestacademy.com
+
+So at 𝑛 = 4, we see that the value of |𝑍| > 100. This means that for this value of 𝑐, the function has
+diverged at 4. We color the point at x = 1.1, y = 2 an appropriate color for that value, and move on to the
+next value of 𝑐 to be checked.
+
+Problem Description
+Your program must identify the color to use in a rendering of the Mandelbrot set for a given value of 𝑐.
+Use the following table and the explanation above to determine what colors should be used:
+
+                          Value of 𝑛 when function diverges Color
+                            10                                  RED
+                          11-20                                 ORANGE
+                          21-30                                 YELLOW
+                          31-40                                 GREEN
+                          41-50                                 BLUE
+                            51                                  BLACK
+For the example calculation above, the function diverged at 𝑛 = 4, so the color for that value of 𝑐
+should be red.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line of
+input with two decimal numbers separated by spaces. These numbers represent the values for 𝑎 and
+𝑏, respectively. Remember that 𝑐 = 𝑎 + 𝑏𝑖.
+4
+1.1 2.0
+-0.7 0.2
+-0.5 0.65
+-0.5 0.608
+
+Sample Output
+For each test case, your program must output the value of 𝑐, followed by a space, followed by the color
+used to render that value of 𝑐 according to the table above. The color should be printed in uppercase
+letters. Decimal values should be printed as they were received from the input.
+1.1+2.0i RED
+-0.7+0.2i BLACK
+-0.5+0.65i ORANGE
+-0.5+0.608i BLUE
+
+
+
+
+                   © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+

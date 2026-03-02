@@ -1,0 +1,34 @@
+{
+  "modelVersion": "v1-qualitative-pdase",
+  "dbPath": "./data/codequest.sqlite",
+  "overridesPath": "./analysis/difficulty-overrides.json",
+  "totalProblemsScored": 264,
+  "classDistribution": {
+    "L1-quick-win": 50,
+    "L2-standard": 78,
+    "L3-tricky": 79,
+    "L4-hard": 54,
+    "L5-brutal": 3
+  },
+  "labelDistribution": {
+    "brutal": 3,
+    "hard": 54,
+    "quick-win": 50,
+    "standard": 78,
+    "tricky": 79
+  },
+  "averageDimensions": {
+    "p": 2.5,
+    "d": 0.79,
+    "a": 0.92,
+    "s": 1.56,
+    "e": 0.77
+  },
+  "overrideCount": 0,
+  "competitorHardFlagCount": 0,
+  "notes": [
+    "Legacy API difficulty remains in problems.difficulty_level and problems.legacy_difficulty_level.",
+    "New class uses P/D/A/S/E rubric with score range 0..15 and classes L1..L5.",
+    "Tie-break preference is encoded via difficulty_sort_score = difficulty_score_final * 10 + difficulty_d."
+  ]
+}

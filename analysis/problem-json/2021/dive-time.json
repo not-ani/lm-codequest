@@ -1,0 +1,91 @@
+{
+  "problemId": 176,
+  "year": 2021,
+  "slug": "dive-time",
+  "title": "Dive Time",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.6,
+  "tokenCount": 1229,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 29,
+  "sampleOutputLines": 15,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Since performing these decompression stops accurately can mean the difference between life and",
+    "the table that show a depth equal to or greater than that depth. Then, they must calculate their",
+    "must find any entries in the table that pertain to the next time greater than or equal to their bottom",
+    "38 minutes, so they must use the schedule for the first time greater than or equal to that amount; in"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L5 brutal, score 13/15; legacy 4/4, 100 points) with tags [data-management, lockheed-martin] and secondary signals in [Algebra And Arithmetic, Dates And Time, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 29 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Tie-breaking rules; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 153: Dive Time",
+    "problem_background": "SCUBA diving can be an amazing experience, but divers have to overcome one major obstacle:\nbreathing. Divers typically breathe from a tank of compressed air using specialized equipment that\nallows them to breathe almost normally. However, the body is subject to very high pressures when\nunderwater, which can cause some difficulties of its own.\n\nMost of the air we breathe is comprised of nitrogen, which our bodies largely ignore. However, when in\na high-pressure environment (such as when someone is diving), the nitrogen is forcibly dissolved into\nour blood. As a diver returns to normal pressure, the nitrogen precipitates, or begins to return to a\ngaseous form. As long as this return is done gradually, the nitrogen leaves via the lungs, gets\n ny problems.\n\nHowever, if a diver ascends too quickly, the nitrogen remains in the bloodstream as it precipitates,\nforming small bubbles. This causes an extremely painful and potentially fatal condition called\ndecompression sickness, more commonly known as\nup in pain. To avoid this condition, divers must ascend very slowly, and in many cases must wait at\ncertain depths for a period of time to allow the nitrogen enough time to leave the bloodstream. These\n\nwere wondering, is finally where software engineering gets involved.\n\nDivers can make use of computers that measure how long a diver remains at a particular depth, and\nautomatically determine at what depths a diver has to make a decompression stop, and for how long.\nSince performing these decompression stops accurately can mean the difference between life and\n alculations.",
+    "problem_description": "Lockheed Martin has been contracted by the United States Navy to develop a new system to calculate\nrequired decompression stops for SCUBA divers. The US Navy maintains a set of commonly-used dive\ntables which outline the required decompression stops for dives of various durations and depths. Your\nprogram will need to use the information in these tables, which will be provided to your program, to\ndetermine the appropriate decompression schedule.\n\nDive tables can vary widely, depending on a wide range of factors. Your program will be provided with\ndive table information appropriate to the circumstances of the dive being undertaken.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nTo use a dive table, a diver must determine the maximum depth they reached, then find the entries in\nthe table that show a depth equal to or greater than that depth. Then, they must calculate their\n\nmust find any entries in the table that pertain to the next time greater than or equal to their bottom\ntime. These entries will indicate how long they need to stop for decompression, and at what depth(s).\n\nFor example, consider a diver that reached a depth of 115 feet and started returning to the surface\nafter spending 38 minutes underwater. The table below shows an excerpt of the dive table they are\nusing.\n\n Max Depth Stop Depth\n Decompression Schedules for Bottom Times (minutes)\n (feet) (feet)\n 20 25 30 35 40 45 50\n 110\n 20 5 14 27 39 50 71\n 15 20 25 30 35 40 45\n 120 30 2 3\n 20 4 9 24 38 49 71\n 12 15 20 25 30 35 40\n 130 30 2 5 6\n 20 3 8 17 32 44 66\n\nThe diver exceeded a depth of 110 feet, so cannot use the information in that section of the table. They\nmust use the next-\n38 minutes, so they must use the schedule for the first time greater than or equal to that amount; in\nthis case, the 40-minute schedule. That schedule indicates they must make two decompression stops;\none for two minutes at 30 feet, and another for 49 minutes at 20 feet.\n\nYour program must read in provided dive table information and data about individual dives to\ndetermine the appropriate decompression schedule to use for each dive. As shown above, some dives\nmay require multiple decompression stops; in this case, you will receive multiple dive table entries for\nthe same depth and bottom time. Some very short or very shallow dives may not require any\ndecompression stops; these will be represented with dive table entries that indicate a decompression\nstop of 0 minutes is required at a depth of 0 feet.\n\nSafety Disclaimer: The information given here, and in any inputs provided to your program, is provided as a\nreference for solving this problem only. It has been simplified from the real US Navy dive tables, but, as a\nresult, is incomplete. DO NOT USE THIS INFORMATION FOR ACTUAL SCUBA DIVES. Contact your diving\ncertification authority, consult with your divemaster, and/or use a real dive computer (not one you wrote\nyourself!) to determine the appropriate decompression schedule for any SCUBA dives you make. As stated\nabove, SCUBA diving is a dangerous sport that requires extensive training and adherence to strict safety\nprotocols to avoid permanent bodily harm or death.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by a space:\n o X, the number of entries in the dive table to be used for the test case\n o D, the number of dives conducted using that dive table\n • X lines, each representing an entry in the dive table, and containing four integers separated by\n spaces, each representing:\n o The maximum depth (in feet) for this entry. This value will be positive.\n o The maximum bottom time (in feet) for this entry. This value will be positive.\n o The depth (in feet) at which a compression stop is required. This value will not be\n negative; a value of 0 indicates no compression stops are required.\n o The time (in minutes) at which a diver must stop at that depth for decompression. This\n value will not be negative; a value of 0 indicates no compression stops are required.\n • D lines, each representing a dive performed using the given dive table, and containing two\n positive integers separated by spaces, each representing:\n o The maximum depth (in feet) reached by the diver. This value will not exceed the\n maximum depth defined by the dive table.\n o nutes). This value will not exceed the maximum bottom\n time for the given depth, as defined by the dive table.\n1\n5 3\n20 600 0 0\n30 371 0 0\n30 380 20 5\n120 40 30 2\n120 40 20 49\n28 375\n16 240\n117 38",
+    "sample_output": "For each test case, your program must output information about the decompression stops the divers\nmust make during their ascents, if any, in order to avoid decompression sickness.\n\nFor each stop a diver is required to make in each dive, your program must print one line containing\ntwo integers separated by spaces, each representing:\n\n • The depth (in feet) at which a decompression stop should be made\n • The amount of time (in minutes) at which the diver should remain at that depth\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nWhen multiple decompression stops are required, they must be printed in order of decreasing depth.\nIf a dive does not require any\n20 5\nNo Stop\n30 2\n20 49\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 13,
+  "difficultyScoreFinal": 13,
+  "difficultySortScore": 133,
+  "difficultyClassLevel": 5,
+  "difficultyClassLabel": "brutal",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

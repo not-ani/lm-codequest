@@ -1,0 +1,89 @@
+{
+  "problemId": 34,
+  "year": 2019,
+  "slug": "diode-dance",
+  "title": "Diode Dance",
+  "difficultyLevel": "4",
+  "points": 230,
+  "tags": [
+    "arrays"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.52,
+  "tokenCount": 747,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 32,
+  "sampleOutputLines": 21,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L4 hard, score 12/15; legacy 4/4, 230 points) with tags [arrays] and secondary signals in [Simulation And State, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 32 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover); Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 127: Diode Dance",
+    "problem_background": "Light-Emitting Diodes (LEDs) are increasingly common for all\nsorts of lighting\nlast much longer than incandescent or florescent light\nsources, and can be built to display a wide range of colors.\n or\nblue light. When two diodes of different colors are placed\n\ncreate additional colors. Many modern displays for\ntelevisions and computers pack together millions of red,\ngreen, and blue LEDs to create every possible color.\n\nAmongst\ncomputing circuits, making it easy for computer programmers like yourselves to create\nprogrammable light displays.",
+    "problem_description": "able strip of LED clusters. Each cluster in the strip contains a\nred, a green, and a blue LED, which can each be individually controlled. The clusters are built tightly\nenough that activating multiple LEDs creates different colors:\n\n • If no LEDs are lit, the cluster appears black (represented with an X)\n • If one LED is lit, the cluster appears either red (R), green (G), or blue (B), depending on the LED\n • If two LEDs are lit, the cluster appears either yellow (red and green, Y), cyan (green and blue,\n C), or magenta (red and blue, M)\n • If all three LEDs are lit, the cluster appears white (W)\n\nYour program will control the colors displayed by each cluster of LEDs. Initially, each cluster will be\nturned off (black) or will display one of the primary colors (red, green, or blue). Every second, the strip\nwill shift some of these colors forward or backward on the strip, allowing the colors to combine in\n\nthe other direction.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\nFor example, consider a small strip of five clusters. Initially, cluster 0 will be red, moving to the right,\nand cluster 4 will be green, moving to the left.\n\n R X X X G\n\nAfter one second, the colors will move for the first time. The red color from cluster 0 moves to the\nright (to cluster 1), and the green color from cluster 4 moves left (to cluster 3). The strip now appears\nas shown below.\n\n X R X G X\n\nAfter the next shift, the red and green colors are both located on cluster 2. Red and green combine to\ncreate a yellow light.\n\n X X Y X X\n\nAfter the third shift, the red and green colors separate again, moving to clusters 3 and 1, respectively.\nThey will continue to move outward until they reach the edge of the strip, after which point they will\nrebound and move inward again.\n\n X G X R X",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing three positive integers, separated by a space\n o The first integer, W, represents the number of LED clusters in the light strip\n o The second integer, X, represents the number of LED clusters that are initially lit\n o The third integer, S, represents the number of seconds over which the light strip should\n run, with lights moving every second\n • X lines containing information about the initially lit LED clusters, including the following values,\n separated by spaces:\n o An uppercase letter R, G, or B, indicating if the cluster is red, green, or blue\n (respectively)\n o A non-negative integer representing the index number of the cluster (the left-most\n cluster is index 0; the right-most is index W-1)\n o\n ▪ 1 indicates the color moves to the right\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n ▪ 0 indicates the color is stationary and does not move\n ▪ -1 indicates the color moves to the left\n\nRemember that colors reverse direction upon reaching the end of the strip.\n2\n5 3 5\nR 0 1\nB 2 0\nG 4 -1\n9 6 9\nR 0 1\nR 1 1\nG 2 1\nG 3 1\nB 4 1\nB 5 1",
+    "sample_output": "For each test case, your program must output S+1 lines, each representing the state of the light strip\nafter each second, starting with the initial state. Lines should contain W uppercase letters,\nrepresenting the color of each LED cluster in the strip from left to right. The letters used to represent\neach color are indicated in the description above.\nRXBXG\nXRBGX\nXXWXX\nXGBRX\nGXBXR\nXGBRX\nRRGGBBXXX\nXRRGGBBXX\nXXRRGGBBX\nXXXRRGGBB\nXXXXRRGCB\nXXXXXRMCG\nXXXXXBMYG\nXXXXBBGYR\nXXXBBGGRR\nXXBBGGRRX\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 122,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

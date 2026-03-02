@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "Advanced": {
+      "1": {
+        "count": 7,
+        "min": 275,
+        "max": 470,
+        "mean": 369.3,
+        "median": 365
+      },
+      "2": {
+        "count": 7,
+        "min": 175,
+        "max": 460,
+        "mean": 287.1,
+        "median": 255
+      },
+      "3": {
+        "count": 7,
+        "min": 170,
+        "max": 315,
+        "mean": 247.1,
+        "median": 220
+      }
+    },
+    "Novice": {
+      "1": {
+        "count": 6,
+        "min": 95,
+        "max": 195,
+        "mean": 155,
+        "median": 157
+      },
+      "2": {
+        "count": 6,
+        "min": 95,
+        "max": 145,
+        "mean": 122.5,
+        "median": 125
+      },
+      "3": {
+        "count": 6,
+        "min": 55,
+        "max": 105,
+        "mean": 85,
+        "median": 92
+      }
+    }
+  },
+  "recommendedTargets": {
+    "Advanced": {
+      "1": 365,
+      "2": 255,
+      "3": 220
+    },
+    "Novice": {
+      "1": 157,
+      "2": 125,
+      "3": 92
+    }
+  },
+  "charts": [
+    "analysis/visuals/placement-points-trends.png",
+    "analysis/visuals/placement-points-distribution.png"
+  ]
+}

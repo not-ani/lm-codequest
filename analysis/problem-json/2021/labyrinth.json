@@ -1,0 +1,87 @@
+{
+  "problemId": 180,
+  "year": 2021,
+  "slug": "labyrinth",
+  "title": "Labyrinth",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "mazes"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 698,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 25,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "The Minotaur will always seek to reduce the straight-line distance between him and Theseus.",
+    "between himself and Theseus.",
+    "If the only moves available to the Minotaur would increase the distance between himself and Theseus,"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L3 tricky, score 9/15; legacy 4/4, 100 points) with tags [mazes] and secondary signals in [Simulation And State, Algebra And Arithmetic, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 25 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 159: Labyrinth",
+    "problem_background": "difficult-to-navigate maze, but the word originates\nfrom Greek mythology. According to legend, the Greek Labyrinth was a massive, complex maze on the\nisland of Crete, which held the fearsome half-human, half-bull Minotaur at bay. Anyone who entered\nthe Labyrinth would become hopelessly lost and would eventually be devoured by its resident monster.\nAccording to that same legend, the hero Theseus entered the Labyrinth to slay the Minotaur and took\na ball of thread with him to mark the path he followed so that he could eventually escape.\n\nnot to slay the Minotaur, but to steal a priceless treasure hidden inside. Secondly, Theseus is rather\nforgetful and has forg",
+    "problem_description": "You will be provided with a map of the Labyrinth as viewed from above. On this map, you will be given\nthe locations of both Theseus and the Minotaur. Theseus managed to find the treasure on his own\nwithout incident, but now he needs to escape as quickly as possible. You must find the shortest path\nTheseus can take to the exit that allows him to avoid the approaching Minotaur. If Theseus and the\nMinotaur ever run into each other (occupy the same position on the map), the Minotaur will eat\nTheseus.\n\nEach cell within the map represents one step. Both Theseus and the Minotaur move at the same pace\n- one step at a time - but will take turns doing so. Theseus will move first, then the Minotaur, then\nTheseus again, and so on. Neither Theseus nor the Minotaur may move through walls or diagonally.\nThe Minotaur may move through the exit as though it is an open space.\n\nblack cells are impassible walls.\n\n T T\n → M\n M\nThe Minotaur will always seek to reduce the straight-line distance between him and Theseus.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n T T\n\n →\n M\n M\nThe Minotaur cannot move through walls, but will ignore walls when determining the distance\nbetween himself and Theseus.\n\n T T\n\n →\n M M\n\nIf the only moves available to the Minotaur would increase the distance between himself and Theseus,\nthe Minotaur will not move.\n\n T T\n →\n M M\nGiven two choices that would result in an equal distance, the Minotaur will prefer to move left or right\nrather than up or down.\n\nYou program must calculate the fewest number of steps required to get Theseus safely to the exit. At\neach step, Theseus may move up, down, left or right. The Minotaur will then move in response to\n till for one step; in this case, the\nMinotaur will still move on his turn, according to the rules above.\n\nWhile the goal is to get Theseus to the exit as quickly as possible, be careful. If the Minotaur would\never move into the space occupied by Theseus, Theseus will be eaten and the path is invalid. Theseus\nmay need to take a less direct route or lure the Minotaur into a dead end in order to safely reach the\nexit.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers separated by spaces, X and Y, representing the width and\n height of the map, respectively.\n • Y lines, each containing X characters, representing the map of the labyrinth as follows:\n o An uppercase letter X represents an impassible wall.\n o An uppercase letter E represents the exit from the labyrinth. There is only one exit in\n each map, and it may occur anywhere within the map.\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n o\n each map.\n o\n once in each map.\n o Spaces represent navigable hallways. The exit and both starting positions should also be\n considered navigable spaces.\n1\n8 7\nXXXXXXEX\nX X\nX XXXX X\nX X M X\nX XXXX X\nX TX\nXXXXXXXX",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the\nfewest number of steps required to allow Theseus to escape the maze unharmed.\n15\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 92,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

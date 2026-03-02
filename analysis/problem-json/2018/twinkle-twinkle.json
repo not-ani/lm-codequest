@@ -1,0 +1,88 @@
+{
+  "problemId": 124,
+  "year": 2018,
+  "slug": "twinkle-twinkle",
+  "title": "Twinkle Twinkle",
+  "difficultyLevel": "3",
+  "points": 85,
+  "tags": [
+    "trigonometry"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 617,
+  "primaryTopic": "geometry-and-trigonometry",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 14,
+  "sampleOutputLines": 14,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "The program already has the capability to draw line segments between points so all you need to do is",
+    "points, and five in between the points. You can draw a circle through all the vertices on the star's",
+    "points and another smaller circle through all the vertices between the points. The center point of both",
+    "circles is the same as the center point of the star. The angles between the star's vertices relative to",
+    "the center are the all the same and add up to 360 degrees or 2n radians. You can take advantage of",
+    "angle between the point and the point on the circumference of the circle at zero degrees. For a point",
+    "star's points and r, is the radius of the circle that goes through the vertices between the star's",
+    "each vertex in the star with a comma in between the x- and y-coordinates and a space between each"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Geometry And Trigonometry problem (L2 standard, score 5/15; legacy 3/4, 85 points) with tags [trigonometry] and secondary signals in [Algebra And Arithmetic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 14 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 85: Twinkle Twinkle",
+    "problem_background": "You are working on a drawing program and you have been tasked with creating a function to draw star\nshapes.",
+    "problem_description": "The program already has the capability to draw line segments between points so all you need to do is\ncalculate the coordinates for the vertices of the star. The number of vertices in a star is double the\nnumber of the star's points, so a five-pointed star will have ten vertices: five on the tips of the star's\npoints, and five in between the points. You can draw a circle through all the vertices on the star's\npoints and another smaller circle through all the vertices between the points. The center point of both\ncircles is the same as the center point of the star. The angles between the star's vertices relative to\nthe center are the all the same and add up to 360 degrees or 2n radians. You can take advantage of\nthese facts to calculate the coordinates of the star's vertices using the formula for the coordinates of a\npoint on a circle:\nx=r*cosat+X,\ny=r* sinat y\nwhere r is the radius of the circle, [x.y] are the coordinates of the center of the circle, and a is the\nangle between the point and the point on the circumference of the circle at zero degrees. For a point\ndirectly above the center of the circle, a will be 90 degrees or n/ 2 radians.\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n_ Pi (Xe, Yc + r)\nveo JK = (ry * CoS(A1) + Xey\nva r, * sin(a;) + yc)\nP2 (rz * cos(az) + Xe, a\nre , sin(a2) + Ye) _--- P10 \\\nP3 « Ps\nH \\\n! \\Le\\ |\n' i)\n\\ ;\n\\ Pa Ps i\n\\ i\nN De ra\nPs os. we D7\nHint: Make sure you know if your programming language's sin and cos functions take degrees or\nradians and convert your angles as needed.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing five integers in the format:\nX.Y. PM P,\nwhere x. is the x-coordinate of the star's center point, y. is the y-coordinate of the star's center\npoint, p is the number of points in the star, r, is the radius of the circle that goes through the\nstar's points and r, is the radius of the circle that goes through the vertices between the star's\npoints!\n3\n@05 100 50\n5@ 58 8 120 70\n-50 -50 4 80 40\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===",
+    "sample_output": "For each test case, your program should output one line. The line should contain the coordinates for\neach vertex in the star with a comma in between the x- and y-coordinates and a space between each\nvertex. The star should be oriented so that one point is directly above the center of the star at\ncoordinates (x, y.+ r,]. The list of vertices should start with this point and continue around the star in\na counter-clockwise direction listing each vertex only once. The coordinates for each vertex should be\nrounded to two decimal places.\nQ.00,100.00 -29.39,40.45 -95.11,30.9@ -47.55,-15.45 -58.78,-80.90 0.00, -50.00\n58.78, -80.90 47.55,-15.45 95.11,30.98 29.39,40.45\n5@.00,170.00 23.21,114.67 -34.85,134.85 -14.67,76.79 -70.00,50.00 -14.67,23.21 -\n34.85,-34.85 23.21,-14.67 50.00,-70.00 76.79,-14.67 134.85, -34.85 114.67,23.21\n170.00,50.00 114.67,76.79 134.85,134.85 76.79,114.67\n-50.00,30.00 -78.28,-21.72 -130.00,-50.00 -78.28,-78.28 -50.00,-130.00 -21.72,-\n78.28 30.00,-50.00 -21.72,-21.72\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

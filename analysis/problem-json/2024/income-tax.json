@@ -1,0 +1,85 @@
+{
+  "problemId": 333,
+  "year": 2024,
+  "slug": "income-tax",
+  "title": "Income Tax",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "logic",
+    "money",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 77.94,
+  "tokenCount": 233,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "data-management-and-aggregation",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 6/15; legacy 2/4, 15 points) with tags [logic, money, resource-packet] and secondary signals in [Simulation And State, Data Management And Aggregation, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 226: Income Tax",
+    "problem_background": "You've just started your first job at Lockheed Martin! However, it's everyone's favorite time of year\ntax season and you need to figure out how much you owe.",
+    "problem_description": "Income tax is usually a percentage of your total income, with higher levels of income usually paying a\nlarger percentage. You'll need to determine your total income tax assuming you have no deductions or\nwithholdings (that is, nothing to subtract from what you owe). Use the tax rates shown in the following\ntable for each test case.\n\n Minimum Income Maximum Income Tax Rate (% of total income)\n $0 $11,000 10%\n $11,001 $44,725 12%\n $44,726 $95,375 22%\n $95,376 $182,100 24%\n $182,101 $231,250 32%\n $231,251 $578,125 35%\n $578,126 or more N/A 37%",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a positive integer representing your total annual income in dollars.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n4\n5000\n50000\n100000\n200000",
+    "sample_output": "For each test case, your program must print a single line containing an integer representing the\nincome tax you owe based upon your income. Round all values to the nearest integer using the\nrounding rules provided in the Reference Materials.\n500\n11000\n24000\n64000\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

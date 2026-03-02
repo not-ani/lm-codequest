@@ -1,0 +1,91 @@
+{
+  "year": 2017,
+  "problem_count": 23,
+  "average_estimated_minutes": 27.3,
+  "top_primary_topics": [
+    {
+      "topic": "strings-and-text-processing",
+      "count": 8,
+      "percentage": "34.8%"
+    },
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 5,
+      "percentage": "21.7%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 2,
+      "percentage": "8.7%"
+    },
+    {
+      "topic": "simulation-and-state",
+      "count": 2,
+      "percentage": "8.7%"
+    },
+    {
+      "topic": "sorting-and-ordering",
+      "count": 2,
+      "percentage": "8.7%"
+    },
+    {
+      "topic": "data-management-and-aggregation",
+      "count": 1,
+      "percentage": "4.3%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "direct-implementation",
+      "count": 12,
+      "percentage": "52.2%"
+    },
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 6,
+      "percentage": "26.1%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 4,
+      "percentage": "17.4%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 2,
+      "percentage": "8.7%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 1,
+      "percentage": "4.3%"
+    },
+    {
+      "pattern": "recursion-backtracking",
+      "count": 1,
+      "percentage": "4.3%"
+    },
+    {
+      "pattern": "state-machine-simulation",
+      "count": 1,
+      "percentage": "4.3%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 13,
+      "percentage": "56.5%"
+    },
+    {
+      "difficulty": "3",
+      "count": 7,
+      "percentage": "30.4%"
+    },
+    {
+      "difficulty": "4",
+      "count": 3,
+      "percentage": "13.0%"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+=== PAGE 1 ===
+Problem 33: Navigating the World A' pe" sb. G
+
+| Ee ee
+gine MEGS Oe ieee
+Problem Background RG aaeeebace
+FEES atest
+In today's world of GPS, mobile networks, and the multitude ' (
+of mapping tools that work on everything from your car to ob ———— aid
+your phone, you are never more than a tap or click away from
+seeing a map of where you are anywhere on the globe. Lockheed Martin is developing a mapping tool
+for use with the US army, you have been asked to write the code that will convert a file containing a list
+of zoom levels and associated GPS coordinates into URLs to download the corresponding map tile
+from Code Quest Academy.
+Problem Description
+To make this possible, mapping tools break the world up into small images called tiles. These tiles
+represent the satellite and map imagery, and are organized by what part of the world they show and at
+what zoom level they show it. To support all the different app developers, most satellite and map
+imagery suppliers have tile servers that provide access to the map tiles from any standard HTTP/S
+(web] connection. The map tiles themselves are always 256 x 256 images and the size of the world
+they cover depends upon the zoom level they represent.
+e Atazoom level of 0, one tile image represents the entire world.
+e Atazoom level of 1, the world is represented by a 2x2 grid of tile images [for a total of 4 tiles}.
+e Atazoom level of 2, the world is represented by a 4x4 grid of tile images (for a total of 16 tiles).
+¢ Atazoom level of N, the world is represented by 2%x2" grid of tile images [for a total of 2"
+tiles).
+Accessing a particular tile from a satellite or map imagery provider is usually as easy as following a
+standard URL format. The most common format uses a directory structure where the first folder is
+the zoom level, followed by the x coordinate with the y coordinate being the name of the tile image.
+The following example is a URL to download a tile from Code Quest Academy. In the example below, z
+is the zoom level of the map tile and x, y are the Web Mercator projection of the Longitude and
+Latitude adjusted for the specified zoom level.
+http://map.lmcodequestacademy.com/z/x/y.png
+Mercator projection is a method of projecting the world onto flat surface (such as a map]. Originally, it
+was the standard projection used for nautical navigation charts and a variant of it, called Web
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+Mercator, continues to see use today In most mapping tools. The following formulas convert Longitude
+and Latitude to the tile server x, y values:
+ve [ones + 180 x 2zeom|
+360
+In| tan (Latitude x zH0) + —____1____
+cos (Latitude 750)
+y= 1- x 2 (Zoom-1)
+vs
+Note: x and y will always be integers. Discard the decimal component to round down to the nearest
+integer.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line containing zoom level followed by a space, the latitude followed by a space, and
+finally the longitude.
+3
+13 39.555434 -105.162969
+16 40.689145 -74.044411
+15 -33.856922 151.215042
+Sample Output
+For each GPS coordinate, output the URL lone URL per line] to download the associated tile image
+using the Code Quest Academy URL above (http://map.lmcodequestacademy.com/z/x/y.png).
+http: //map.lmcodequestacademy. com/13/1702/3114. png
+http: //map.lmcodequestacademy. com/16/19288/24645 . png
+http: //map.lmcodequestacademy. com/15/30147/19662.png
+© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.

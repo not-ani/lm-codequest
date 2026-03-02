@@ -1,0 +1,88 @@
+{
+  "problemId": 311,
+  "year": 2023,
+  "slug": "time-troubles",
+  "title": "Time Troubles",
+  "difficultyLevel": "3",
+  "points": 70,
+  "tags": [
+    "dates-times",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 91,
+  "tokenCount": 468,
+  "primaryTopic": "dates-and-time",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 15,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "of different time zones, and being able to work between these time zones is often a problem in"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Dates And Time problem (L3 tricky, score 8/15; legacy 3/4, 70 points) with tags [dates-times, lockheed-martin] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 15 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 212: Time Troubles",
+    "problem_background": "Time may not actually be money, but it's still very important when it comes to organizing our daily\nlives. Unfortunately, when working with other people around the world, times tend to be different.\nWhat's early in the morning in New Zealand is late at night in France. The world is divided into dozens\nof different time zones, and being able to work between these time zones is often a problem in\ncomputer programming.",
+    "problem_description": "Your tearm is working on a scheduling application that will be used at multiple Lockheed Martin sites\naround the world. Users of the application will want to see events displayed in their own time zone, but\nin order to keep everything organized, your application will store times of events in the UTC time zone\n(Coordinated Universal Time... the acronym is based on French, if you're wondering).\nEach time zone in the world is defined using a UTC offset - the number of hours by which that time\nzone is ahead or behind of UTC. For example, most of the Eastern coast of the United States has a\nUTC offset of -4 hours for much of the year (written as UTC-4). This means that when it's 11:00 AM in\nthe UTC time zone, it's 7:00 AM in the US Eastern time zone [11 - 4 = 7).\nYour program will be given a time entered by the user, and the UTC offset of the user's time zone.\nYou'll need to convert that time from the user's time zone into UTC for storage in your system's\ndatabase.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following\nvalues, separated by spaces:\ne The date of the event, formatted as MM/DD/YYYY, where \"MM\" is the two-digit month (January\nis 01, December is 12), \"DD\" is the two-digit day of the month, and \"YYYY\" is the four-digit year\ne The time of the event, formatted as HH:MM, using the 24-hour clock and two digits for both\nnumbers (00:00 is 12:00 AM, 23:59 is 11:59 PM]\ne Anumber representing the offset of the user's time zone from UTC, in hours. This number may\ncontain decimal values.\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n08/17/2019 12:00 8\nQ8/17/2019 12:00 -4\n08/01/2019 04:15 7.5",
+    "sample_output": "For each test case, your program must output the date and time of the event, converted to the UTC\ntime zone using the given hour offset. The date and time must be formatted as \"MM/DD/YYYY HH:MM\"\nas shown in the input.\nQ8/17/2019 04:00\nQ8/17/2019 16:00\n07/31/2019 20:45\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 80,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,81 @@
+{
+  "year": 2020,
+  "problem_count": 13,
+  "average_estimated_minutes": 26.1,
+  "top_primary_topics": [
+    {
+      "topic": "strings-and-text-processing",
+      "count": 6,
+      "percentage": "46.2%"
+    },
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 3,
+      "percentage": "23.1%"
+    },
+    {
+      "topic": "recursion-and-backtracking",
+      "count": 2,
+      "percentage": "15.4%"
+    },
+    {
+      "topic": "geometry-and-trigonometry",
+      "count": 1,
+      "percentage": "7.7%"
+    },
+    {
+      "topic": "simulation-and-state",
+      "count": 1,
+      "percentage": "7.7%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "direct-implementation",
+      "count": 7,
+      "percentage": "53.8%"
+    },
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 3,
+      "percentage": "23.1%"
+    },
+    {
+      "pattern": "recursion-backtracking",
+      "count": 2,
+      "percentage": "15.4%"
+    },
+    {
+      "pattern": "frequency-counting",
+      "count": 1,
+      "percentage": "7.7%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 1,
+      "percentage": "7.7%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "1",
+      "count": 1,
+      "percentage": "7.7%"
+    },
+    {
+      "difficulty": "2",
+      "count": 6,
+      "percentage": "46.2%"
+    },
+    {
+      "difficulty": "3",
+      "count": 5,
+      "percentage": "38.5%"
+    },
+    {
+      "difficulty": "4",
+      "count": 1,
+      "percentage": "7.7%"
+    }
+  ]
+}

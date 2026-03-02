@@ -1,0 +1,91 @@
+{
+  "problemId": 315,
+  "year": 2023,
+  "slug": "modem-mania",
+  "title": "Modem Mania",
+  "difficultyLevel": "3",
+  "points": 60,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 650,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "dates-and-time",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 17,
+  "sampleOutputLines": 11,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "o |Pv4 addresses consist of four integers, between 0 and 255 inclusive, separated by"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 12/15; legacy 3/4, 60 points) with tags [data-management, lockheed-martin, resource-packet, sorting] and secondary signals in [Data Management And Aggregation, Dates And Time, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 17 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Tie-breaking rules; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 216: Modem Mania",
+    "problem_background": "Internet Service Providers (ISPs] are your gateway to the rest of the world. They provide the\ninfrastructure and hardware necessary to allow your ever-growing list of internet connected devices\nthe ability to actually connect to the internet. This internet connectivity is quickly becoming a crucial\npart of everyday life, a fact that's only been highlighted over the events of the past two years. As a\nresult, many feel that ISPs should be treated as a utility service, like an electric company. If this\nhappens, this may result in some changes In how ISPs operate their businesses.",
+    "problem_description": "Lockheed Martin has been contracted by Quickfire Internet Services to develop new hardware for their\nmodems. Quickfire wants to change their billing model to charge users based on the number of\ndevices they're using, rather than on the speed of their internet connection; they're planning to use the\nnew modems to help with this process.\nInternet traffic is managed using IP (Internet Protocol) addresses, which you've likely heard of. When\nyou access the internet, your computer connects through your modem, which is assigned an IP\naddress. This address is used by websites to send you data you've requested. However, IP addresses\ncan be shared by multiple devices. Since your modem is actually what's connecting to the internet, it's\nwhat receives the IP address visible on the internet; behind the modem, on your local network, could\nbe dozens of devices, all sharing that same connection. This also applies when companies like\nLockheed Martin use proxy servers to manage traffic, or countries such as China or Qatar use\nfirewalls to manage and censor internet access to their citizens.\nWithin these local networks, these devices are assigned Internal IP addresses, but they are also\nidentified by a unique MAC (Media Access Control) address. A MAC address is a series of twelve\nhexadecimal digits assigned by the device's manufacturer. You can think of an IP address as a mailing\naddress used to ship someone a package; the MAC address is then the unique signature a person\nmust give when receiving that package.\nQuickfire wants their new modems to track the MAC addresses connected to them and transmit these\naddresses to their central billing server. Users will then be billed based on the number of unique MAC\naddresses connected to their modem. Each time a device attempts to access data on the internet, the\nmodem will send a message to Quickfire listing the IP address of the modem and the MAC address of\nthe device. They want your team to develop an algorithm to collate this data for billing purposes.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing a single integer, X, representing the number of address pairings in the test\n\ncase\ne X lines, each containing an |Pv4 address and a MAC address, separated by a space.\no |Pv4 addresses consist of four integers, between 0 and 255 inclusive, separated by\nperiods (.).\no MAC addresses consist of six pairs of hexadecimal digits, with each pair separated by a\ncolon (:).\n\n1\n6\n143 .228.1.43 01:23:45:67:89:0A\n192.197.82.189 BC:DE:F0:12:34:56\n194.60.0.255 78:90:AB:CE:EF:01\n192.197.82.189 23:45:67:89:0A:BC\n143.228.1.43 DE:F0:12:34:56:78\n143.228.1.43 90:AB:CD:EF:01:23",
+    "sample_output": "For each test case, your program must print one line for each unique IP address listed in the input,\nincluding:\n\ne The IP address\n\ne Aspace\n\ne The number of unique MAC addresses listed for that IP address\nIP addresses should be listed in ascending numeric order; if the first numbers within two IP addresses\nare equal, break ties with the second numbers, and so on.\n143.228.1.43 3\n192.197.82.189 2\n194.600.080.255 1\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 123,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

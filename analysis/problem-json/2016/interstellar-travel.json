@@ -1,0 +1,92 @@
+{
+  "problemId": 66,
+  "year": 2016,
+  "slug": "interstellar-travel",
+  "title": "Interstellar Travel",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "mazes"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 670,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "graph-search",
+    "grid-simulation",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "hash-map",
+    "queue-or-stack",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 32,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "high",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L4 hard, score 12/15; legacy 4/4, 75 points) with tags [mazes] and secondary signals in [Simulation And State, Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 32 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Graph Search, Grid Simulation, Record Aggregation using Array List, Graph Adjacency List, Hash Map, Queue Or Stack, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover); Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: high, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 40: Interstellar Travel ASSy\nProblem Background YE\nAn exciting new planet in another planetary system has been discovered by the\nKepler telescope. Scientists want to launch a satellite to this new planet and have asked you to write a\nprogram to plota course that will require the least amount of time to get there.",
+    "problem_background": "",
+    "problem_description": "The scientists believe the satellite can escape our solar system leaving with the speed of over about\n17Km/s and thus taking around 20,000 years to travel a light year. The satellite has a solar chargeable\nbattery that can hold a maximum 20 units of energy to power its instruments and thrusters. The\nsatellite consumes 1 unit of energy every light year It travels. The idea is to hop from star to star\nconsuming energy until the destination is reached without draining the entire battery.\n\nHere are the guidelines for your journey:\n\ne In order to simplify your distance calculations, you break space up into a series of cubes, each\nwith a volume of one cubic lightyear. This means that it will take one unit of energy to travel\nfrorn the center of one cube to the center of any adjacent cube.\n\ne Diagonal movements are not allowed. You have carefully managed the orientation of the space\ncubes such that movements along the x, y, and z axes will avoid collisions with stars and black\nholes.\n\ne You start your journey in the origin cube (0, 0, 0). Your destination is in cube (N-1, N-1, N-1].\n\ne The battery can only hold a maximum of 20 units of energy, and you start with a full battery.\n\ne The battery can be briefly charged by flying through a cube that contains asun. The amount of\nenergy units gained is based on the star type in the table below. Remember, 20 units is a fully\ncharged battery. Any excess solar energy is lost.\n\nM8\nee\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne lf you approach a cube without a sun with the battery drained, then the mission fails. For\nexample, if you have 1 energy unit left and then move to the cube below you and no star is\nthere, then the mission fails; however, if you move above you with a G-type star, then you'll end\nup with 5 units of energy in that cube with the star.\ne You can't return toa star you already flew by as this will affect your momentum.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne The first line of each test case will contain a positive integer L denoting the width, length, and\ndepth of the star map you created in lightyears. For example, if Lis 2, then space is broken into\n8 cubes (2x2x2].\ne The second line of each test case will contain a positive integer N denoting the number of stars\navailable for youto harness on your journey.\ne The next N lines will each contain the star-type and the x,y,z coordinates of the space cube\ncontaining that star all separated by commas.\n2\n10\n4\nM,1,2,1\nG,3,4,1\nM,1,8,3\nF,2,2,3\n12\n12\nM,2,10,7\nB,8,1,2\nB,1,7,5\nA,9,2,9\nB,3,9,2\nA,7,2,5\nA,3,7,5\n0,2,6,5\n0,6,8,4\nM,1,7,2\nB,10,3,3\nB,7,9,3\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===",
+    "sample_output": "Your program should display the shortest distance the satellite must travel to reach the destination in\nlightyears. From the example above, in one possible solution you travel to M[1,2,1] and lose 4 energy\nunits, gain 3 energy units because it's a M-type star, travel to F{2,2,3] and lose 3 energy units, gain 6\n(only 4 are usable to fill your tank though], and then lose 20 to travel to the destination at (9,9,9). The\ntotal travel distance is 4+3+20=27 lightyears:\n27\n33\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 122,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 3,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

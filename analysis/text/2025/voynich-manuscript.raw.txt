@@ -1,0 +1,83 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+Problem 269: Voynich Manuscript
+Difficulty: Hard
+Author: Gary Hoffmann, Denver, Colorado, United States
+Originally Published: Code Quest 2025
+Problem Background
+The Voynich Manuscript is an enigmatic, hand-written manuscript dating from the 15" century. Named
+for its owner in the 20" century, Wilfrid Voynich, the document is often described as the most
+mysterious book in the world. It is filled with an as-of-yet undeciphered script known as “Voynichese”
+that does not appear to match any known language. This writing has stumped linguists,
+cryptographers, and codebreakers alike, and it remains unknown whether the text is a constructed
+language, some form of code or cipher, or if the entire document is simply a hoax perpetrated by
+Voynich himself.
+Problem Description
+Your team has been tasked with building a tool that can help to analyze blocks of text using an
+approach previously used to research the Voynich Manuscript.’ This approach attempts to determine
+the informational value of each word that appears within the text by analyzing its frequency within
+specific sections of the text, compared against its frequency in sections of randomly shuffled versions
+of the text. For example, a math textbook might have the word “calculus” appear more frequently in
+some chapters than others; we can assume that’s a key topic in the textbook.
+Your tearm will be presented with a large block of text to analyze. The text will be divided into several
+sections, each containing an equal number of words. Before beginning your analysis, you should
+remove all punctuation and numbers from the original text [don’t replace these characters with
+spaces; this may cause words you would read as separate words to be merged into a single word] and
+convert all letters to lowercase.
+To calculate a word’s entropy within a section of text, count the number of times the word appears in
+the relevant section (S) and how many times it appears in the entirety of the text, across all sections
+(N). Then input those values into this formula to calculate E,, the entropy of the word for that section.
+Ss Ss
+
+‘Montemurro MA, Zanette DH (2013) Keywords and Co-Occurrence Patterns in the Voynich Manuscript: An Information-
+Theoretic Analysis. PLoS ONE 8[6]: e66344. https://doi.org/10.1371/journal.pone.0066344
+
+© 2025 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+If a word does not appear in a particular section, its entropy for that section is zero (0). Once you've
+calculated a word's entropy within each section, add those values together to determine the word's
+overall entropy for the text (Eoriginat).-
+Part of this analysis also requires calculating the average entropy for each word across an infinite
+number of randomly shuffled versions of the text (Esnurfiea); that is, texts using the same words, but in
+a randomly determined order. Since you don’t have an infinite amount of time, we've already
+calculated these values for you, and they will be provided in the input.
+To calculate a word's informational value, count the number of times it appears across all sections of
+the text [again, N) and the total number of words in the text (C). Use those values along with the
+calculated (Eo+igina) and provided (Esnurfiea) entropy values to complete this formula:
+N
+l= G (Esnusrtea _ Eoriginat)
+Finally, compare the informational values of each word and determine the top three keywords in each
+text; a higher value indicates a more important word.
+Important note: If your programming language does not provide the native means to calculate a base-2
+logarithm, you can calculate it using the natural logarithm [which it should support):
+log, X =InX /|In2
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+e Aline containing two positive integers, separated by spaces:
+oS, the number of sections within the text to be evaluated
+o W, the number of words for which the value of Esnurfiea has been calculated.
+
+e Slines, each containing a single section of the text to be analyzed. Lines may contain any
+printable characters, but will each contain the same number of words [within a test case). Lines
+will contain fewer than 2,000 characters.
+
+e Whines, each containing a word that appears in the text (in lowercase letters], a space, anda
+decimal number representing that word's Espugriea Value. Words that appear in the text that are
+not listed in this section have an Eshur fied Value of 0.0. Words will be listed in alphabetical
+order.
+
+Due to its length, the sample input will not be replicated here. Please download the sample input from the
+contest website.
+© 2025 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+From Lockheed Martin Code Quest’ Academy - https://Imcodequestacademy.com
+Sample Output
+For each test case, your program must print the three words in the text with the highest informational
+values, on a single line and separated by spaces, in descending order of informational value. Print
+words using lowercase letters only.
+chocolate pasta broccoli
+© 2025 Lockheed Martin Corporation. All Rights Reserved.

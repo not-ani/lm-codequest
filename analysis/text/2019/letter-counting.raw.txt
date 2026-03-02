@@ -1,0 +1,42 @@
+                                                           - www.lmcodequestacademy.com
+
+Problem 113: Letter Counting
+Difficulty: Easy
+
+Author: Louis Ronat, Denver, Colorado, United States
+
+Originally Published: Code Quest Australia 2019
+
+Problem Background
+In many older programming languages, programmers must            0       1       2         3      4
+manually reserve (or allocate) the appropriate amount of
+memory for their variables. Allocating the proper amount of
+                                                                   C       O       D       E      \0
+space for a variable is important; too much and you may run out of memory, but too little and you may
+run into errors. Additionally, sometimes we must specify the number of characters to be copied into a
+string, which means we need ways to count the number of letters in a string.
+
+Problem Description
+You will be given one word per line and must print the number of characters in the word plus 1. The
+extra character is used to denote the terminator character at the end of the string.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will contain a single line with a
+word containing upper- and/or lower-case letters.
+3
+Opera
+WINTER
+outback
+
+Sample Output
+For each test case, your program must output the number of characters in the word, plus one.
+6
+7
+8
+
+
+
+
+                   © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+

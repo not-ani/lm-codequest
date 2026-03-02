@@ -1,0 +1,84 @@
+{
+  "problemId": 301,
+  "year": 2023,
+  "slug": "make-a-budget",
+  "title": "Make a Budget",
+  "difficultyLevel": "2",
+  "points": 20,
+  "tags": [
+    "data-management",
+    "money"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 94.39,
+  "tokenCount": 529,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "strings-and-text-processing",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 35,
+  "sampleOutputLines": 17,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 2/4, 20 points) with tags [data-management, money] and secondary signals in [Data Management And Aggregation, Strings And Text Processing, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 35 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 202: Make a Budget",
+    "problem_background": "Adulting can be a difficult and grueling task. One of those complicated parts is managing what you can\nand should spend money on. You've got the basic expenses: gas for your car, a cell phone plan, meals,\nand rent. If you want anything extra like a new car, new computer, or an exotic vacation, you've got to\nsave up money. The best way to manage all this is to create a budget!",
+    "problem_description": "For this problem, you'll be creating a program that can help you stick to your budget by telling you if\nyou should or shouldn't go through with a purchase. Your budget will be organized into a series of\ncategories, each of which will have a starting balance. You can think of these as separate bank\naccounts that can't be overdrawn.\nAs you spend (or plan to spend) money, you'll enter transactions against your budget. Expenses like\ngoing to a restaurant or paying the rent should subtract money from the relevant category. If that\ncategory doesn't have enough money left to handle the transaction, it shouldn't deduct anything but\ninstead tell you not to make the purchase. Some transactions might increase the amount of money In\na category, like getting a paycheck or an extra $100 from your grandparents for your birthday. These\ntransactions can be added without validation.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing two positive integers separated by spaces, C and T, representing the number\nof categories in your budget and the total number of transactions you're planning for.\n\ne Clines listing the categories in your budget. Each line will contain a string of upper and\nlowercase letters [representing the name of the category], a space, then a non-negative integer\nrepresenting the initial balance of that category.\n\ne T lines listing the transactions you are planning for your budget. Each line will contain the\nname of a category [from amongst those previously listed], a space, a plus or minus sign\n(indicating if the transaction is income or an expense], a space, and a positive integer\n(representing the amount of money to add or subtract from the category]\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n35\nRestaurants 25\nNewCellPhone 8@\nGroceries 100\nGroceries + 20\nNewCellPhone - 800\nGroceries - 80\nRestaurants - 20\nRestaurants - 20\n38\nRestaurants 25\nNewCellPhone 8@\nGroceries 100\nNewCellPhone + 400\nNewCellPhone - 800\nGroceries - 80\nNewCellPhone + 200\nRestaurants - 25\nNewCellPhone + 200\nRestaurants - 50\nNewCellPhone - 800",
+    "sample_output": "For each test case, your program must print one line for each transaction, containing the word \"YES\"\nif the transaction was accepted, or \"NO\" if it was rejected. Transactions should be rejected whenever\nthere is an attempt to remove more money from a category than the category currently contains.\nYES\nNO\nYES\nYES\nNO\nYES\nNO\nYES\nYES\nYES\nYES\nNO\nYES\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

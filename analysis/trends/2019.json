@@ -1,0 +1,96 @@
+{
+  "year": 2019,
+  "problem_count": 44,
+  "average_estimated_minutes": 34.3,
+  "top_primary_topics": [
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 15,
+      "percentage": "34.1%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 6,
+      "percentage": "13.6%"
+    },
+    {
+      "topic": "simulation-and-state",
+      "count": 6,
+      "percentage": "13.6%"
+    },
+    {
+      "topic": "arrays-and-indexing",
+      "count": 5,
+      "percentage": "11.4%"
+    },
+    {
+      "topic": "strings-and-text-processing",
+      "count": 4,
+      "percentage": "9.1%"
+    },
+    {
+      "topic": "dates-and-time",
+      "count": 3,
+      "percentage": "6.8%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 16,
+      "percentage": "36.4%"
+    },
+    {
+      "pattern": "direct-implementation",
+      "count": 12,
+      "percentage": "27.3%"
+    },
+    {
+      "pattern": "binary-bit-logic",
+      "count": 8,
+      "percentage": "18.2%"
+    },
+    {
+      "pattern": "record-aggregation",
+      "count": 8,
+      "percentage": "18.2%"
+    },
+    {
+      "pattern": "graph-search",
+      "count": 6,
+      "percentage": "13.6%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 5,
+      "percentage": "11.4%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 4,
+      "percentage": "9.1%"
+    },
+    {
+      "pattern": "grid-simulation",
+      "count": 3,
+      "percentage": "6.8%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 14,
+      "percentage": "31.8%"
+    },
+    {
+      "difficulty": "3",
+      "count": 17,
+      "percentage": "38.6%"
+    },
+    {
+      "difficulty": "4",
+      "count": 13,
+      "percentage": "29.5%"
+    }
+  ]
+}

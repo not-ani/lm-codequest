@@ -1,0 +1,83 @@
+{
+  "problemId": 106,
+  "year": 2017,
+  "slug": "scrambled-equations",
+  "title": "Scrambled Equations",
+  "difficultyLevel": "4",
+  "points": 90,
+  "tags": [
+    "algebra",
+    "logic",
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 77.5,
+  "tokenCount": 225,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "machine-learning-and-classification",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 4/4, 90 points) with tags [algebra, logic, machine-learning] and secondary signals in [Simulation And State, Machine Learning And Classification, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 56: Scrambled Equations",
+    "problem_background": "You will be given a set of positive integers and operators. It will be your job to write a program to\ndetermine If the integers and operators can be arranged to produce a specific result.",
+    "problem_description": "The possible operators are: +, -, *, and/. These specify addition, subtraction, multiplication, and\ndivision respectively. Basic order of operations should be applied when evaluating any equation!\nThere are no parentheses or exponents allowed.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include a single line containing:\n\ne A positive integer, representing the result you are trying to attain.\n\ne Acolon(:]\n\ne Alist of positive integers and mathematical operators, separated by spaces. Integers and\n\noperators may be repeated within a test case, and may be presented in any order.\n\n4\n12:43 9 * /\n14:8 122 - 17 *\n2133:+ +5 6 7 20 -\n1:* 771 /",
+    "sample_output": "For each test case, your program should output either:\n\ne TRUE if the entire set of integers and operators can be combined to evaluate to the given\n\nsolution.\n\ne FALSE if they cannot.\nTRUE\nTRUE\nFALSE\nTRUE\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

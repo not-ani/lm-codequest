@@ -1,0 +1,80 @@
+- www.lmcodequestacademy.com
+
+Problem 151: Bring John Glenn Home
+
+Problem Background
+ -American woman
+working at NASA during the Mercury missions. At that time in history, computers were still
+ lex calculations to
+ensure that missions were executed successfully. Despite her crucial contributions to the program,
+Johnson faced a great deal of discrimination from her colleagues. Only recently have Johnson and her
+fellow African-American colleagues received due recognition for their work in space exploration; she
+was awarded the Presidential Medal of Freedom in 2015, and the Congressional Gold Medal in 2019.
+Katherine Johnson died in 2020 at the age of 101.
+
+In one key scene of the movie, Johnson descr
+
+Problem Description
+
+ t, you solve the equation for the given initial values,
+then step to the next value based on the slope of the line calculated.
+
+ sin(𝑥)
+ 𝑦 = 𝑓(𝑥) = ∫ 𝑑𝑥
+ 𝑥
+
+this function, which is:
+ sin(𝑥)
+ 𝑓 ′ (𝑥) =
+ 𝑥
+
+ 𝑦𝑛 = 𝑦𝑛−1 + ℎ ∗ 𝑓 ′ (𝑥𝑛−1 )
+
+In this formula, 𝑥 and 𝑦 represent coordinates on a grid, and ℎ is the step size used for the
+approximation; the amount by which 𝑥 increases during each step
+start with a set of initial values, 𝑥0 and 𝑦0 . Whenever the value for 𝑥 is 0, assume that 𝑓 ′ (0) = 1.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ using the initial values of:
+𝑥0 = −1.5𝜋, 𝑦0 = −2, ℎ = .3.
+
+This table and chart show how the values of 𝑥 and 𝑦 change following each step of the equation, and
+how they compare to the actual solution to this equation.
+ sin 𝑥𝑛−1
+ 𝑛 𝑦𝑛 = 𝑦𝑛−1 + ℎ ∗ ( ) 𝑥𝑛 = ℎ + 𝑥𝑛−1
+ 𝑥𝑛−1
+ 0 -2 -1.5 = -4.7124
+ 1 -2.0637 -4.4124
+ 2 -2.1286 -4.1124
+ 3 -2.1888 -3.8124
+ 4 -2.2377 -3.5124
+ 5 -2.2687 -3.2124
+ 6 -2.2753 -2.9124
+
+formula given above.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line, with
+the following values, separated by spaces:
+
+ • 𝑥0 , a number representing the initial 𝑥 value.
+ • 𝑦0 , a number representing the initial 𝑦 value.
+ • ℎ, a number representing the constant step value.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ • 𝑛, a positive integer representing the total number of iterations to perform.
+2
+1 5 0.5 6
+-.54 0 0.01 8
+
+Sample Output
+For each test case, your program must print a single line containing the value of 𝑦𝑛 , the value of 𝑦
+obtained after performing 𝑛 iterations. Values should be rounded to 3 decimal places, not including
+any trailing zeroes.
+6.074
+0.077
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

@@ -1,0 +1,91 @@
+{
+  "problemId": 384,
+  "year": 2025,
+  "slug": "voynich-manuscript",
+  "title": "Voynich Manuscript",
+  "difficultyLevel": "4",
+  "points": 110,
+  "tags": [
+    "algebra",
+    "cryptography",
+    "machine-learning",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 822,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "machine-learning-and-classification",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding",
+    "frequency-counting",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 16,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L3 tricky, score 7/15; legacy 4/4, 110 points) with tags [algebra, cryptography, machine-learning, resource-packet] and secondary signals in [Cryptography And Encoding, Machine Learning And Classification, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 16 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding, Frequency Counting, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 269: Voynich Manuscript",
+    "problem_background": "The Voynich Manuscript is an enigmatic, hand-written manuscript dating from the 15\" century. Named\nfor its owner in the 20\" century, Wilfrid Voynich, the document is often described as the most\nmysterious book in the world. It is filled with an as-of-yet undeciphered script known as \"Voynichese\"\nthat does not appear to match any known language. This writing has stumped linguists,\ncryptographers, and codebreakers alike, and it remains unknown whether the text is a constructed\nlanguage, some form of code or cipher, or if the entire document is simply a hoax perpetrated by\nVoynich himself.",
+    "problem_description": "Your team has been tasked with building a tool that can help to analyze blocks of text using an\napproach previously used to research the Voynich Manuscript.' This approach attempts to determine\nthe informational value of each word that appears within the text by analyzing its frequency within\nspecific sections of the text, compared against its frequency in sections of randomly shuffled versions\nof the text. For example, a math textbook might have the word \"calculus\" appear more frequently in\nsome chapters than others; we can assume that's a key topic in the textbook.\nYour tearm will be presented with a large block of text to analyze. The text will be divided into several\nsections, each containing an equal number of words. Before beginning your analysis, you should\nremove all punctuation and numbers from the original text [don't replace these characters with\nspaces; this may cause words you would read as separate words to be merged into a single word] and\nconvert all letters to lowercase.\nTo calculate a word's entropy within a section of text, count the number of times the word appears in\nthe relevant section (S) and how many times it appears in the entirety of the text, across all sections\n(N). Then input those values into this formula to calculate E,, the entropy of the word for that section.\nSs Ss\n\n'Montemurro MA, Zanette DH (2013) Keywords and Co-Occurrence Patterns in the Voynich Manuscript: An Information-\nTheoretic Analysis. PLoS ONE 8[6]: e66344. https://doi.org/10.1371/journal.pone.0066344\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nIf a word does not appear in a particular section, its entropy for that section is zero (0). Once you've\ncalculated a word's entropy within each section, add those values together to determine the word's\noverall entropy for the text (Eoriginat).-\nPart of this analysis also requires calculating the average entropy for each word across an infinite\nnumber of randomly shuffled versions of the text (Esnurfiea); that is, texts using the same words, but in\na randomly determined order. Since you don't have an infinite amount of time, we've already\ncalculated these values for you, and they will be provided in the input.\nTo calculate a word's informational value, count the number of times it appears across all sections of\nthe text [again, N) and the total number of words in the text (C). Use those values along with the\ncalculated (Eo+igina) and provided (Esnurfiea) entropy values to complete this formula:\nN\nl= G (Esnusrtea _ Eoriginat)\nFinally, compare the informational values of each word and determine the top three keywords in each\ntext; a higher value indicates a more important word.\nImportant note: If your programming language does not provide the native means to calculate a base-2\nlogarithm, you can calculate it using the natural logarithm [which it should support):\nlog, X =InX /|In2",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing two positive integers, separated by spaces:\noS, the number of sections within the text to be evaluated\no W, the number of words for which the value of Esnurfiea has been calculated.\n\ne Slines, each containing a single section of the text to be analyzed. Lines may contain any\nprintable characters, but will each contain the same number of words [within a test case). Lines\nwill contain fewer than 2,000 characters.\n\ne Whines, each containing a word that appears in the text (in lowercase letters], a space, anda\ndecimal number representing that word's Espugriea Value. Words that appear in the text that are\nnot listed in this section have an Eshur fied Value of 0.0. Words will be listed in alphabetical\norder.\n\nDue to its length, the sample input will not be replicated here. Please download the sample input from the\ncontest website.\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===",
+    "sample_output": "For each test case, your program must print the three words in the text with the highest informational\nvalues, on a single line and separated by spaces, in descending order of informational value. Print\nwords using lowercase letters only.\nchocolate pasta broccoli\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

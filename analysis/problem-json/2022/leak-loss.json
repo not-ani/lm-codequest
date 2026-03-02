@@ -1,0 +1,80 @@
+{
+  "problemId": 233,
+  "year": 2022,
+  "slug": "leak-loss",
+  "title": "Leak Loss",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 78.98,
+  "tokenCount": 256,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "did get filled eventually, you know that the amount of water going into the pool was greater than the"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [algebra] and secondary signals in [Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 163: Leak Loss",
+    "problem_background": "Your family has an above-\nand get damaged. Summer is approaching, and your parents have asked you to use the garden hose to\nfill it back up again. The pool is filling a lot more slowly than usual, but eventually you get it filled up.\nWhen you go to pull the hose back out of the pool, you notice that the drain valve is still open, and",
+    "problem_description": "did get filled eventually, you know that the amount of water going into the pool was greater than the\namount leaking out of it. As a result, you can use this formula to determine the amount lost:\n 𝑉𝑜𝑙𝑢𝑚𝑒 𝑜𝑓 𝑃𝑜𝑜𝑙\n ∗ 𝑅𝑎𝑡𝑒 𝑜𝑓 𝐿𝑒𝑎𝑘 = 𝑉𝑜𝑙𝑢𝑚𝑒 𝑜𝑓 𝑊𝑎𝑠𝑡𝑒\n (𝑅𝑎𝑡𝑒 𝑜𝑓 𝐹𝑖𝑙𝑙 − 𝑅𝑎𝑡𝑒 𝑜𝑓 𝐿𝑒𝑎𝑘)",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining three positive decimal numbers, separated by spaces:\n\n • The volume of the pool, in liters\n • The rate at which water was entering the pool, in liters per minute\n • The rate at which water was leaving the pool, in liters per minute\n2\n700 10 3\n2000 100 20",
+    "sample_output": "For each test case, your program must print the amount of water that leaked out of the pool while it\nwas being filled, rounded to the nearest liter.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n300\n500\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

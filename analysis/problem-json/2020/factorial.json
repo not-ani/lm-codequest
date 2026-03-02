@@ -1,0 +1,81 @@
+{
+  "problemId": 44,
+  "year": 2020,
+  "slug": "factorial",
+  "title": "Factorial",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "recursion"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 73.17,
+  "tokenCount": 147,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "recursion-backtracking"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 6,
+  "sampleOutputLines": 4,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 18,
+  "complexityTarget": "Use pruning/memoization where possible; naive recursion can blow up quickly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "and all positive integers less than it. For example, 3! is equal to 1*2*3 =6. a"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L2 standard, score 5/15; legacy 2/4, 15 points) with tags [recursion] and secondary signals in [Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 6 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Recursion Backtracking using Array List, Recursion Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Use pruning/memoization where possible; naive recursion can blow up quickly. Estimated solve window is ~18 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nFrom Lockheed Martin Quest™ Academy - www.lmquestacademy.com\nProblem 2: Factorial!",
+    "problem_background": "Factorials make numbers appear exciting! Represented by an exclamation point\nafter an integer, a factorial of a number is equal to the product of that number /,\nand all positive integers less than it. For example, 3! is equal to 1*2*3 =6. a",
+    "problem_description": "Write a program that can calculate the factorial of a given integer. Be careful; factorials get verylarge,\nvery fast.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining a positive integer.\n2\n3\n4",
+    "sample_output": "For each test case, your program must print the factorial of the given number.\n6\n24\n\n© 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 52,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

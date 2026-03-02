@@ -1,0 +1,100 @@
+                                                            - www.lmcodequestacademy.com
+
+Problem 150: Reschedule It!
+Difficulty: Hard
+
+Author:                  , Mielec, Poland
+
+Originally Published: Code Quest 2021
+
+Problem Background
+The Lockheed Martin F-35 Lightning II is a versatile stealth fighter currently in use by air forces
+around the world. With three primary variants to allow the fighter jet to be deployed from land or
+aircraft carriers, the F-35 stands to be the dominant force in the air for decades to come.
+
+Lockheed Martin manufactures the F-35 in its production facility outside of Fort Worth, Texas. With
+high demand for the aircraft from multiple branches of the US military, not to mention the armed
+forces of other countrie                                                         . At the same time,
+
+secure, and maintain them can quickly add up over time. A great deal of planning and management is
+needed to ensure that production proceeds at exactly the right pace.
+
+Problem Description
+                                                                                       -35 manufacturing
+line. Your task is to make sure that production is proceeding at the correct pace, or if changes need to
+be made to the schedule. You are working primarily with two sets of data: the production schedule,
+which tells you how many aircraft will come off the production line on which days; and purchase
+orders, which tell you how many aircraft need to be delivered on which days.
+
+You need to ensure that you have enough aircraft on hand to fulfill every purchase order, but that you
+                                                                               trictions that you have
+to keep track of:
+
+   •   Once an aircraft comes off the production line, it cannot be sold until at least the next day. This
+       allows time for US Air Force pilots to conduct test flights on the new aircraft.
+   •   Aircraft must be sold within four weeks (28 days) after they come off the production line.
+       Beyond this point, the aircraft would be due for routine maintenance, which would cut into
+
+
+If at any point you do not have enough aircraft to fulfill a purchase order, or an aircraft is left in a
+hangar for more than 4 weeks, your production schedule has failed. Your team must write a program
+to analyze the production and order schedules and highlight these problems before they have a
+chance to occur.
+
+
+                      © 2021 Lockheed Martin Corporation. All Rights Reserved.
+                                                          - www.lmcodequestacademy.com
+Sample Input
+The first                            received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+   •   A line containing two positive integers, separated by spaces:
+           o P, representing the number of entries in the production schedule
+           o O, representing the number of purchase orders
+   •   P lines containing information about the production schedule. Production schedule information
+       is presented in chronological order. Each line will contain the following information, separated
+       by spaces:
+           o A date, in YYYY-MM-DD format, showing the date on which one or more aircraft will be
+               completed
+           o A positive integer representing the number of aircraft to be completed on that date
+   •   O lines containing information about purchase orders. Purchase orders are presented in
+       chronological order. Each line will contain the following information, separated by spaces:
+           o A date, in YYYY-MM-DD format, showing the date on which one or more aircraft must be
+               delivered
+           o A positive integer representing the number of aircraft to be delivered on that date
+3
+2 3
+2020-06-15 5
+2020-06-25 4
+2020-06-16 3
+2020-06-26 3
+2020-07-02 3
+3 2
+2020-06-15 2
+2020-06-24 2
+2020-06-25 2
+2020-06-26 3
+2020-07-25 3
+2 2
+2020-06-15 2
+2020-06-24 3
+2020-06-26 2
+2020-06-25 2
+
+Sample Output
+For each test case, your program must determine if the given production and order schedule has
+
+
+
+
+                      © 2021 Lockheed Martin Corporation. All Rights Reserved.
+                                           - www.lmcodequestacademy.com
+OK
+NOT OK
+NOT OK
+
+
+
+
+         © 2021 Lockheed Martin Corporation. All Rights Reserved.
+

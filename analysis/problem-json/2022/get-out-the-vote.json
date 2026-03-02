@@ -1,0 +1,89 @@
+{
+  "problemId": 248,
+  "year": 2022,
+  "slug": "get-out-the-vote",
+  "title": "Get Out The Vote",
+  "difficultyLevel": "4",
+  "points": 75,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.36,
+  "tokenCount": 864,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "dates-and-time",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 34,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Direction/state update order (turn vs move) correctness",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L3 tricky, score 9/15; legacy 4/4, 75 points) with tags [lockheed-martin, resource-packet] and secondary signals in [Algebra And Arithmetic, Dates And Time, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 34 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Zero-value handling; Direction/state update order (turn vs move) correctness; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 178: Get Out the Vote",
+    "problem_background": "Voting is a critically important part of a functioning democracy.\n\n ry\nparty about the principles you support. Anyone with the right to\nvote should be sure to exercise that right at every opportunity;\nthis helps to ensure a better future for everyone.\n\nUnfortunately, t often turns out that even if many\ncandidates are running in an election, only two or three of them stand any real chance of winning. If a\n any\n s not actually worth voting at all. In order to combat these feelings, some\njurisdictions are switching to a new system of running elections, called Ranked Choice Voting. Under\nthis system, a voter who votes for a losing candidate still gets a say in which of the other candidates\ngets elected.",
+    "problem_description": "Lockheed Martin is working with a state government to implement a new electronic voting system that\nutilizes Ranked Choice Voting. Your team has been asked to work on the algorithm that will tally the\nfinal votes. While several different versions of Ranked Choice Voting exist, the one the state is using\nworks as follows.\n\nVoters list candidates in order of preference; the candidate they support most is listed first, followed\nby their second choice, and so on. Once all the ballots have been cast, the results are tallied using the\nfirst choice listed on each ballot. If any candidate has a clear majority of votes - half of the total\nnumber of ballots, plus one - they win the election. Otherwise, the candidate that garnered the least\nnumber of votes is disqualified, and a second tally begins; in the event of a tie for last place, all\ncandidates with the lowest vote count are disqualified together. Any ballot listing the disqualified\ncandidate as the first choice now contributes its second choice to the tally. Once again, if any\ncandidate has a clear majority, they win; otherwise, one or more candidates are disqualified, and a\nthird tally is performed, using second- or third-choices as needed. This continues until a clear winner\nemerges.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\nFor example, consider an election in which four candidates are running. After the first tally, the results\nare as shown below:\n\n Candidate First-Choice Votes Percentage\n Candidate A 10 40%\n Candidate B 7 28%\n Candidate C 5 20%\n Candidate D 3 12%\n\nfewest votes, and so is disqualified. Of the 3 people that voted for Candidate D, 2 marked Candidate B\nas their second choice, and 1 marked Candidate C. After the second tally, the result is:\n\n Candidate 1st-Choice 2nd-Choice Total Percentage\n Candidate A 10 0 10 40%\n Candidate B 7 2 9 36%\n Candidate C 5 1 6 24%\n Candidate D 3 0 0 Disqualified\n\n so we do one more elimination now, removing Candidate C from the\nrunning. Anyone who voted for Candidates C or D as their first (or second) choice now must resort to\ntheir second (or third) choice. In this scenario:\n\n • The person who listed Candidate D as their first choice and Candidate C as their second choice\n chose Candidate A as their third choice, which is now counted.\n • 2 people who voted for Candidate C as their first choice chose Candidate D as their second\n choice. Since Candidate D is disqualified, they resort to their third choice: Candidate A.\n • The other 3 people who voted for Candidate C first chose Candidate B as their second choice.\n\n Candidate 1st-Choice 2nd-Choice 3rd-Choice Total Percentage\n Candidate A 10 0 3 13 52%\n Candidate B 7 5 0 12 48%\n Candidate C 5 1 0 0 Disqualified\n Candidate D 3 2 0 0 Disqualified\n\nAfter this count, Candidate A has a clear majority now, with 52% of the vote. They are declared the\nwinner.\n\nYour algorithm must read in a number of ballots cast for an election and determine the winner.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers, separated by spaces:\n o B, the number of ballots cast in the election\n o C, the number of candidates running in the election\n • B lines representing each of the ballots cast. Each line will contain C characters, each\n representing a candidate, listed in order of preference.\n1\n25 4\nABCD\nABDC\nACBD\nACDB\nADBC\nADCB\nABCD\nADCB\nACDB\nABDC\nBACD\nBADC\nBCAD\nBCDA\nBDAC\nBDCA\nBACD\nCDAB\nCDAB\nCBAD\nCBDA\nCBAD\nDBAC\nDBCA\nDCAB",
+    "sample_output": "For each test case, your program must announce the winner of the election, by printing the sentence\n X won with P% of the vote after T\n\n • X is the uppercase letter used to identify the candidate in the input.\n • P% is the percentage of the final vote, rounded to one decimal place and including any trailing\n zeroes.\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n • T is the number of tallies that had to be conducted to reveal a winner.\nCandidate A won with 52.0% of the vote after 3 tallies\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

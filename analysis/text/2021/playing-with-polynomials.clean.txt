@@ -1,0 +1,94 @@
+- www.lmcodequestacademy.com
+
+Problem 147: Playing with Polynomials
+
+Problem Background
+ polynomial expressions. These
+expressions usually take a form similar to the one shown below:
+
+ 𝑓(𝑥) = 𝑎 + 𝑏𝑥 + 𝑐𝑥 2 + 𝑑𝑥 3 + ⋯
+
+The letters in this expression (except for 𝑥) represent the coefficients of each term in the equation.
+The small numbers appearing above most of the 𝑥
+like these are often used in physics; for example, the equation below can be used to find the distance
+travelled by an accelerating object.
+
+ 𝑑(𝑡) = 𝑥 + 𝑣𝑡 + 0.5𝑎𝑡 2
+
+ polynomial expressions together to create an even larger
+expression. Multiplying small polynomials can be done by hand without too much trouble, but very
+large ones can prove di
+
+Problem Description
+When multiplying polynomial expressions, each term in the first expression needs to be individually
+
+school for multiplying two-term polynomials together. To demonstrate,
+(2𝑥 + 3𝑥 2 ) and (4𝑥 + 𝑥 2 ).
+
+The letters in FOIL stand for First, Outer, Inner, and Last, indicating how the terms should be
+multiplied together. We start with the first term in each expression:
+
+ 2𝑥 ∗ 4𝑥 = 8𝑥 2
+
+Just as in normal multiplication, we multiply the coefficients together. The exponents over the 𝑥
+ er that 𝑥 × 𝑥 =
+𝑥 .
+ 2
+
+We repeat this process with the three other pairs of terms; the outer terms (first term of the first
+expression and second term of the second expression), the inner terms (second term of the first and
+first term of the second), and the last terms (of both expressions):
+ 2𝑥 ∗ 𝑥 2 = 2𝑥 3
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+ 3𝑥 ∗ 4𝑥 = 12𝑥 3
+ 2
+
+ 3𝑥 2 ∗ 𝑥 2 = 3𝑥 4
+
+Each of these new terms gets added together to form a new polynomial expression with four terms:
+ (2𝑥 + 3𝑥 2 ) ∗ (4𝑥 + 𝑥 2 ) = 8𝑥 2 + 2𝑥 3 + 12𝑥 3 + 3𝑥 4
+
+ see, there are two terms with an exponent of 3; 2𝑥 3 and
+12𝑥 3 . Since these terms have the same exponent, we can simplify the expression by simply adding
+their coefficients together. This results in a final answer of:
+ (2𝑥 + 3𝑥 2 ) ∗ (4𝑥 + 𝑥 2 ) = 8𝑥 2 + 14𝑥 3 + 3𝑥 4
+
+The FOIL method specifically applies to two-term polynomial expressions, but the same principle
+applies to polynomials with more terms. Each term in the first expression gets multiplied by each
+term in the second expression; multiplying coefficients and adding exponents. Once all the terms have
+been multiplied, simplify the expression by adding together coefficients that share an exponent.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include two lines
+representing polynomial expressions. Each line will contain between 2 and 9 (inclusive) integers
+separated by spaces, representing the coefficients of a polynomial expression. The first integer
+represents the coefficient paired with the exponent 0; the second, the coefficient paired with the
+exponent 1, and so on.
+2
+0 2 3
+0 4 1
+1 2 3 4
+0 5 6
+
+Sample Output
+For each test case, your program must print a single line containing the polynomial expression
+obtained by multiplying the two given expressions together. Each term in the polynomial with a non-
+zero coefficient should be printed in order of increasing exponent. These terms should be separated
+from other terms by a plus sign (+) or minus sign (-) (use a minus sign when the following coefficient is
+negative), and should contain the following:
+
+ • The integer coefficient. The coefficient should not be printed if its absolute value is equal to 1
+ AND the exponent is not equal to 0.
+ • The lowercase letter x, a caret (^), and the integer exponent. The caret and exponent should not
+ be printed if the exponent is less than or equal to 1. The letter x should not be printed if the
+ exponent is equal to 0.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+8x^2+14x^3+3x^4
+5x+16x^2+27x^3+38x^4+24x^5
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

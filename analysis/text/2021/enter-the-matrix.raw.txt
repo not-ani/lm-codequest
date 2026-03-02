@@ -1,0 +1,136 @@
+                                                                - www.lmcodequestacademy.com
+
+Problem 138: Enter the Matrix
+Difficulty: Medium
+
+Author: Dr. Francis Manning, Owego, New York, United States
+
+Originally Published: Code Quest 2021
+
+Problem Background
+In the fields of science, engineering, and technology, many products and projects that we deal with are
+highly dependent on specific mathematical operations to be able to function properly. Matrices are an
+excellent example of this; they have applications in computer graphics, aerospace engineering, and
+quantum mechanics. A matrix is a rectangular array of numbers, typically shown with two large
+square brackets:
+                                             𝑚11        ⋯   𝑚𝑛1
+                                          𝑀=[ ⋮         ⋱    ⋮ ]
+                                             𝑚1𝑝        ⋯   𝑚𝑛𝑝
+
+Problem Description
+Lockheed Martin is working with the United States Navy to test a new submersible drive system. The
+system involves two engines, which each have a different task in orienting the submarine. During the
+testing process, the submarine performs two maneuvers repeatedly, which place different demands
+on the two engines, as shown in this table:
+
+                            Fuel Consumption Maneuver 1 Maneuver 2
+                            Engine 1         2 barrels  5 barrels
+                            Engine 2         3 barrels  2 barrels
+
+Based on the total amount of fuel consumption by each engine, we need to determine how many times
+each engine was fired. We can solve this problem using matrices.
+
+
+each engine fired. This will be held in Matrix 𝐸:
+                                              𝐸 = [𝐸1    𝐸2 ]
+
+Second, the table above can be represented as Matrix 𝐶, showing how much fuel is consumed by each
+engine during each maneuver:
+                                              𝐶1,1   𝐶2,1    2     5
+                                        𝐶=[               ]=[       ]
+                                              𝐶1,2   𝐶2,2    3     2
+
+
+information in Matrix 𝐹.
+                       © 2021 Lockheed Martin Corporation. All Rights Reserved.
+                                                                       - www.lmcodequestacademy.com
+                                                 𝐹 = [𝐹1        𝐹2 ]
+
+If we were dealing with a single engine and a single maneuver, multiplying the number of times the
+engine was fired by its fuel consumption rate would tell us the total amount of fuel used. The
+advantage of using matrices to hold all of this information is that this same logic holds true when
+working with multiple engines and maneuvers:
+
+                                                  𝐸×𝐶 = 𝐹
+
+                                       [𝐸1    𝐸2 ] × [2       5
+                                                               ] = [𝐹1     𝐹2 ]
+                                                      3       2
+              mple. During one test, 49 barrels of fuel were spent on Maneuver 1 (𝐹1 ), and 73 barrels
+were used on Maneuver 2 (𝐹2 ). How many times was each engine fired?
+
+In a normal algebra problem, we would divide 𝐹 by 𝐶 to determine the value of 𝐸. However, matrices
+                Instead, we can invert a matrix, then multiply that inverse by a matrix to get the same
+result.
+
+To calculate the inverse of a matrix, you can use the following formula:
+                                                          𝑎     𝑏
+                                                 𝑋=[              ]
+                                                          𝑐     𝑑
+                                                               𝑑        −𝑏
+                                      1      𝑑      −𝑏     (𝑎𝑑 − 𝑏𝑐) (𝑎𝑑 − 𝑏𝑐)
+                         𝑋 −1 =            [           ]=     −𝑐         𝑎
+                                  (𝑎𝑑 − 𝑏𝑐) −𝑐      𝑎
+                                                          [(𝑎𝑑 − 𝑏𝑐) (𝑎𝑑 − 𝑏𝑐)]
+
+In short, we build a new matrix based on the values within the original; then each of those new values
+                                  determinant. In order to be inverted, a matrix must be square, and it
+must have a non-z
+inverting matrix 𝐶, which is square; in this example, 𝐶                   |𝐶| = (2 × 2) − (5 × 3) = 4 −
+15 = −11, which is non-zero, so 𝐶 can be inverted. For all test cases, 𝐶 will have a non-zero
+determinant.
+
+Once we invert 𝐶, we can multiply 𝐶 −1 by 𝐹 to determine the values in 𝐸. Using our example above:
+                                        2        −5
+                               𝐶 −1 = [−11       −11] = [−.1818             . 4545
+                                                                                   ]
+                                       −3         2      . 2727             −.1818
+                                       −11       −11
+                                                 𝐸 = 𝐹 × 𝐶 −1
+                                                       −.1818            . 4545
+                                    𝐸 = [49     73] × [                         ]
+                                                        . 2727           −.1818
+                          𝐸 = [(𝐶 −11,1 𝐹1 + 𝐶 −11,2 𝐹2 ) (𝐶 −1 2,1 𝐹1 + 𝐶 −1 2,2 𝐹2 )]
+
+               𝐸 = [((−.1818 × 49) + (. 2727 × 73))             ((. 4545 × 49) + (−.1818 × 73))]
+                      © 2021 Lockheed Martin Corporation. All Rights Reserved.
+                                                           - www.lmcodequestacademy.com
+                                    𝐸 = [10.9989   8.9991] ≈ [11 9]
+And we have our answer! Since 𝐸 = [11 9] (after rounding to the nearest whole number), we can see
+that engine 1 was fired 11 times, and engine 2 was fired 9 times during the course of the test.
+
+In order to automate this testing routine, your team has been asked to write a program that can
+calculate the values in 𝐸 given the values of 𝐶 and 𝐹.
+
+Sample Input
+                                     , received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include three lines,
+containing the information listed below. On each line, values are separated by spaces. All values will
+be positive integers.
+
+   •    The first line will contain the values for 𝐶1,1 and 𝐶2,1; the fuel consumed by Engine 1 during
+        Maneuver 1 and Maneuver 2, respectively.
+   •    The second line will contain the values for 𝐶1,2 and 𝐶2,2; the fuel consumed by Engine 2 during
+        Maneuver 1 and Maneuver 2, respectively.
+   •    The third line will contain the values for 𝐹1 and 𝐹2 ; the total fuel consumed by both engines
+        during Maneuver 1 and Maneuver 2, respectively.
+2
+2 5
+3 2
+49 73
+7 3
+4 5
+193 155
+
+Sample Output
+For each test case, your program must print a single line containing the values for 𝐸1 and 𝐸2 . These
+represent the number of times Engines 1 and 2 were fired during the test, respectively. Both values
+should be rounded to the nearest integer and be separated by spaces.
+11 9
+15 22
+
+
+
+
+                       © 2021 Lockheed Martin Corporation. All Rights Reserved.
+

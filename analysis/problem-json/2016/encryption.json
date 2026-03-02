@@ -1,0 +1,84 @@
+{
+  "problemId": 41,
+  "year": 2016,
+  "slug": "encryption",
+  "title": "Encryption",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 87.89,
+  "tokenCount": 412,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L3 tricky, score 7/15; legacy 3/4, 40 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 35: Encryption",
+    "problem_background": "Security has become one of the most important topics in the computing industry. There is no shortage\nof people trying to steal data or gain access to things they shouldn't. At the heart of protecting our\nsystems is encryption. Encryption is the process of encoding data into a form that only the people who\nare allowed to view the data are able to decode and read it.\nOne method of encryption involves using a substitution cipher. A substitution cipher is where each\nletter in a message is substituted for another letter. For example, \"hello\" might be encrypted into\n\"ifmmp\" by substituting i=h, e=f, lem, and o=p.",
+    "problem_description": "You have been hired to encrypt and decrypt messages according to the cipher key (the mapping for the\nalphabet into the new encoding]. You must be able to both encrypt and decrypt messages, where\nencrypt means to map from the standard English alphabet to the cipher key and decrypt means to\nmap from the cipher key to the standard English alphabet. You must also be adaptable to being given\na different cipher key each time.\n\ne Spaces should not be encrypted or decrypted, merely transferred to the encrypted or decrypted\nmessage directly.\n\ne The letters map to the cipher regardless of capitalization [i.e. 'a' and 'A' will both map to the\nsame letter, but the capitalization will be different]. Capitalization should be preserved from\ninput to output messages.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne The first line of each test case will contain either \"ENCRYPT\" or \"DECRYPT\".\n\ne The second line of each test case will contain the cipher key which will be 26 characters which\nmap in order to the standard English alphabet.\n\ne A positive integer N representing the number of messages to follow.\n\ne N lines, each containing a message which need to either be encrypted or decrypted depending\non the first line of the test case.\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n2\nENCRYPT\nqwertyuiopasdfghjklzxcvbnm\n2\nTesting\nit works\nDECRYPT\npoiuytrewqlkjhgfdsamnbvcxz\n2\nVykigiy\nxgn uwu wm",
+    "sample_output": "For each test case, print each encrypted or decrypted message on a separate line.\nZtlzofu\noz vgkal\nWelcome\nyou did it\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

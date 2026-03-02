@@ -1,0 +1,83 @@
+{
+  "problemId": 23,
+  "year": 2020,
+  "slug": "chinese-zodiac",
+  "title": "Chinese Zodiac",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 91,
+  "tokenCount": 481,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "cryptography-and-encoding",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 6/15; legacy 2/4, 5 points) with tags [algebra] and secondary signals in [Arrays And Indexing, Cryptography And Encoding, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 1: Chinese Zodiac",
+    "problem_background": "Chinese Zodiac is an ancient tradition stemming from the legend of the Jade Emperor. He decreed\nthat each calendar year would be named after animals in the order in which they finished a race. Each\n\ntrickery, the noble dragon was delayed as he helped nearby villages, and the lazy pig came in last after\nstopping for a nap.\npersonality is linked to that of the animal associated with the year of their birth.",
+    "problem_description": "The Chinese Zodiac consists of a 60-year rotation created by two separate cycles. The Five Elements -\nWood, Fire, Earth, Metal, and Water - dictate the first cycle. The 12 animals of the Zodiac represent\neach of the 12 years within a lunar cycle. Additionally, each year is associated with the Yin or Yang\nfrom Taoist beliefs.\n\nTo determine the Zodiac sign for a given year, the following process can be used:\n\n • Yin or Yang\n o Even-numbered years are Yang (positive)\n o Odd-numbered years are Yin (negative)\n • Five Elements - Wood, Fire, Earth, Metal, Water\n o Subtract 4 from the year\n o Divide that value by 10 and take the remainder\n o Divide that value by 2, and round down to the nearest integer (e.g. 7 / 2 = 3.5, which\n rounds down to 3)\n o Use that value to locate the element from the list above (Wood = 0, Fire = 1, etc.)\n • 12 Animals - Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, Pig\n o Subtract 4 from the year\n o Divide that value by 12 and take the remainder\n o Use the remainder to locate the animal from the list above (Rat = 0, Ox = 1, etc.)\n\n etal Rat:\n\n • Aspect\n o 2020 is even = Yang\n • Element\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n\n o 2020 - 4 = 2016\n o 2016 % 10 = 6\n o 6/2=3\n o Element at index 3 is Metal\n • Animal\n o 2020 - 4 = 2016\n o 2016 % 12 = 0\n o Animal at index 0 is Rat\n\nWrite a program that can determine the Zodiac sign for any given calendar year.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line of text\ncontaining a four digit year no earlier than 1984.\n4\n1984\n2012\n2020\n2043",
+    "sample_output": "For each test case, your program must print a single line with the following values, separated by\nspaces:\n\n • The calendar year\n • The element of the year (first letter capitalized, others lowercase)\n • The animal of the year (first letter capitalized, others lowercase)\n1984 Yang Wood Rat\n2012 Yang Water Dragon\n2020 Yang Metal Rat\n2043 Yin Water Pig\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 60,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

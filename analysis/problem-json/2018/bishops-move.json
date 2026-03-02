@@ -1,0 +1,84 @@
+{
+  "problemId": 14,
+  "year": 2018,
+  "slug": "bishops-move",
+  "title": "Bishop's Move",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.11,
+  "tokenCount": 362,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 22,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "(1,1], and the bottom right will be [R, C]. Both R and C will be greater than or equal to 2, and",
+    "less than or equal to 1,000."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L3 tricky, score 7/15; legacy 3/4, 75 points) with tags [sports] and secondary signals in [Simulation And State, Algebra And Arithmetic, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 22 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 79: Bishop's Move",
+    "problem_background": "Chess is a well-known and well-studied game. Thousands of computer\nprograms have been written about chess. Some play the game interactively, while others analyze and\npredict strategies. One thing is certain: if you don't know how the chess pieces move, your program\nwill not be any good.",
+    "problem_description": "For this problem, we are going to take a look at a chess piece called the bishop. The bishop can move\nany number of squares, but it has to move diagonally in a straight line. Also, what fun is a standard\nchess board? We are going to be using boards of random size. One good thing though: your bishop\nwill be the only piece on the board.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne The first line of each test case will contain two numbers, R and C, separated by a single comma\nthat tell us how many rows and columns our chess board has. The top left square will be space\n(1,1], and the bottom right will be [R, C]. Both R and C will be greater than or equal to 2, and\nless than or equal to 1,000.\ne The second line of each test case will contain two numbers, rl and cl, separated by a single\ncomma denoting the starting row and column for our bishop.\ne The last line of each test case will contain two numbers, r2 and c2, separated by a single\ncomma denoting the ending row and column for our bishop.\n3\n8,8\n1,1\n8,8\n10,20\n5,6\n7,8\n100,100\n50,50\n20,21\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "Since we are just interested in you being able to make your bishop move, your program should simply\noutput \"Yes\" if the bishop can move from the starting space to the ending space in any number of\nmoves, and \"No\" if it can't.\nYes\nYes\nNo\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

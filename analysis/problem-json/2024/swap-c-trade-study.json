@@ -1,0 +1,86 @@
+{
+  "problemId": 335,
+  "year": 2024,
+  "slug": "swap-c-trade-study",
+  "title": "SWAP-C Trade Study",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "sorting"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 91.11,
+  "tokenCount": 480,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sports-and-game-logic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 25,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "only worth replacing the original design if the replacement component scores at least 20% better than",
+    "the current component. If no potential replacement is at least 20% better, we should continue using",
+    "the current component. Be sure to round values to at least three decimal places before making this"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L2 standard, score 6/15; legacy 2/4, 25 points) with tags [sorting] and secondary signals in [Algebra And Arithmetic, Sports And Game Logic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 25 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 228: SWAP-C Trade Study",
+    "problem_background": "In research and development, there are four key attributes of any component within a system:\n\n • Size: How big is it?\n • Weight: How heavy is it?\n • Power: How much energy does it produce or consume?\n • Cost: How expensive is it?\n\nTogether, these attributes are abbreviated as \"SWAP-C\" Yes, the 'A' doesn't match up with anything,\nbut it makes the acronym pronounceable.\n\nYou're part of the engineering team for the Atlas V rocket. This is the same rocket that took the Apollo\nmissions to the moon in the 1960's and 1970's, but it hasn't been updated since then. It's time to see if\nthere are any new components that provide the same functionality with a better SWAP-C.",
+    "problem_description": "Some components might be better on some attributes or worse on others, so there's usually a\ncomplex calculation to consider all of those factors based on the project you're working on. In this\ncase, we'll make it simple; simply add the scores together. Lower total scores are considered to be\nbetter components.\n\nAny design change will involve some overhead costs: labor, facility maintenance, etc. As a result, it's\nonly worth replacing the original design if the replacement component scores at least 20% better than\nthe current component. If no potential replacement is at least 20% better, we should continue using\nthe current component. Be sure to round values to at least three decimal places before making this\ncomparison.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer N representing the number of components to compare.\n • A line containing information about the currently installed component, including the following\n values separated by spaces:\n o A six-digit model number, consisting of numbers\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\n o A positive integer representing the size rating of the component\n o A positive integer representing the weight rating of the component\n o A positive integer representing the power rating of the component\n o A positive integer representing the cost rating of the component\n • N lines containing information about the potential replacement components. These lines will\n contain the same information and format as for the current component. All model numbers\n within a test case will be unique.\n2\n2\n392984 45 88 3 124\n320298 45 80 3 124\n357159 45 85 3 120\n3\n203948 22 34 54 10000\n357208 17 33 51 9999\n857490 22 37 54 1111\n258456 15 22 50 7777",
+    "sample_output": "For each test case, your program must print a single line containing the model number of the\ncomponent that should be used and its total score, separated by a space.\n392984 260\n857490 1224\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 61,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

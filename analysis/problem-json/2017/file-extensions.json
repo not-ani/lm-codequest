@@ -1,0 +1,82 @@
+{
+  "problemId": 47,
+  "year": 2017,
+  "slug": "file-extensions",
+  "title": "File Extensions",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "data-management",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 76.94,
+  "tokenCount": 215,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 10,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "of times the extension was found. A single space should be between the extension and the count. The"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 3/15; legacy 2/4, 10 points) with tags [data-management, strings] and secondary signals in [Data Management And Aggregation, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 63: File Extensions BEBEBB\nIS ay",
+    "problem_background": "Often, when working with files, it's helpful to separate the extension from the filename. This is useful\nwhen wanting to perform an action on certain type of file. An example would when you want to move\nor rename all text files.",
+    "problem_description": "Your task is to take a list of filenames as input and create a list of extensions along with their count.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Alist of filenames with extensions. Each filename will be on its own line.\n6\nFile1.txt\nFile2.doc\nFile3.out\nFile4.txt\nFile5.so\nFile6.d1l1",
+    "sample_output": "The output of the program should be the list of file extensions without the dot, followed by the number\nof times the extension was found. A single space should be between the extension and the count. The\nextensions will each be on separate lines and should only be listed once. List the file extensions in the\norder that you encounter them in the input file.\ntxt 2\ndoc 1\nout 1\nso 1\ndll 1\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

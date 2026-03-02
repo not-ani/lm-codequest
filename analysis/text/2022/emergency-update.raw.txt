@@ -1,0 +1,85 @@
+           From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+
+Problem 171: Emergency Update
+Difficulty: Medium
+
+Author: Kelly Reust, Denver, Colorado, United States
+
+Originally Published: Code Quest 2022
+
+Problem Background
+Each year, Lockheed Martin employees are encouraged to update their emergency contact
+information. This information is most often used to warn employees of facility closures due to severe
+weather or other extreme situations, but can also be used to alert employees to situations they may
+need to be aware of when travelling, like transportation strikes or notices from local authorities.
+
+
+have a record of the changes that were made. Audits of this sort are important to ensure that data is
+correct; if any data is incorrect, they help investigators track down the source of the errors. As the
+
+                                                              the work for us!
+
+Problem Description
+
+
+moved or gotten new phones, and needed to update their records. Additionally, some employees have
+left or joined the company during the past year, and their records need to be deleted or created,
+respectively. Your program will need to identify all of these changes and accurately report them.
+
+
+names are unique (for the purposes of this problem)
+                                     eft Lockheed Martin, and their record should be deleted.
+                                                        represents a new employee, whose record
+should be created. When the same name appears in both files, the address and phone number will
+need to be compared between the two versions. If either (or both) are different, the record needs to be
+updated with the new information. If all the information for an employee is the same in both files, no
+changes were made, and nothing needs to be reported.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+   •   A line containing two positive integers separated by spaces, O and N, representing the number
+       of old and new records, respectively.
+                                                       © 2022 Lockheed Martin Corporation. All Rights Reserved.
+          From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+   •   O
+       values, separated by commas:
+          o The employee                                     - and lower-case letters and/or spaces.
+          o                                                    -digit positive integer
+          o                                                             - and lower-case letters,
+              and/or spaces
+   •   N                                                                            s the following
+       values, separated by commas:
+          o The employee                                     - and lower-case letters and/or spaces.
+          o                                                    -digit positive integer
+          o                                                             - and lower-case letters,
+              and/or spaces
+1
+3 3
+John Doe,1234567890,123 Anywhere Street
+Jane Doe,9876543210,456 Somewhere Road
+Billy Bob Joe,1472583690,789 Nowhere Avenue
+Jane Doe,9876543210,456 Somewhere Road
+Joe Bob Bill,9638520147,159 Over There Lane
+John Doe,1597538462,123 Anywhere Street
+
+Sample Output
+For each test case, your program must print a list of those employees who had records created,
+updated, or deleted. One employee should be listed per line, in alphabetical order by name (as
+presented; first name first). Lines should be formatted as follows:
+
+   •
+
+   •
+
+
+Billy Bob Joe DELETED
+Joe Bob Bill CREATED
+John Doe UPDATED PHONE NUMBER
+
+
+
+
+                                                    © 2022 Lockheed Martin Corporation. All Rights Reserved.
+

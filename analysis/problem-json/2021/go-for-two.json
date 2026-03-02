@@ -1,0 +1,83 @@
+{
+  "problemId": 179,
+  "year": 2021,
+  "slug": "go-for-two",
+  "title": "Go For Two",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "lockheed-martin",
+    "sports"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 89.61,
+  "tokenCount": 443,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "point by kicking the ball between the goal posts at the end of the field, or an extra two points by"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [lockheed-martin, sports] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 134: Go for Two?",
+    "problem_background": "American Football is a hugely popular sport in the United States. Major companies often sponsor\n\nperform at their best.\n\nThis pressure has increased the prevalence of sports analytics - the collection and analysis of\nhistorical statistics to help a team gain a competitive advantage over their opponent. Professional\nteams often have entire staffs dedicated to analyzing data and helping coaches make decisions based\non that information.",
+    "problem_description": "One example of how analytics can be applied to a game is in making the decision to go for a one-point\nor two-point conversion after scoring a touchdown in American Football, particularly in the fourth\nquarter of the game. After scoring a touchdown, teams have the option to attempt to score an extra\npoint by kicking the ball between the goal posts at the end of the field, or an extra two points by\ncarrying the ball past the opposing team into the end zone.\n\nYour team of analysts is working with a college competing in the Lockheed Martin Armed Forces Bowl\nto advise the coach when to call for a two-\n th this table of recommendations,\nbased on how far ahead or behind your team is compared to their opponents.\n\n Margin Decision Margin Decision Margin Decision\n Down by 15 2 Down by 5 2 Up by 5 2\n Down by 14 1 Down by 4 2 Up by 6 1\n Down by 13 2 Down by 3 1 Up by 7 1\n Down by 12 1 Down by 2 2 Up by 8 1\n Down by 11 2 Down by 1 1 Up by 9 1\n Down by 10 2 Tied 1 Up by 10 1\n Down by 9 1 Up by 1 2 Up by 11 1\n Down by 8 2 Up by 2 1 Up by 12 2\n Down by 7 1 Up by 3 1\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n Down by 6 1 Up by 4 1\n\nyour team is up by 5 points and should try to make a two-point conversion. Any score margins not\nlisted on the table should result in an attempt for a one-point conversion.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two non-negative\n\n score.\n4\n13 14\n20 3\n14 13\n12 20",
+    "sample_output": "For each test case, your program must print a single line containing the number 1 or 2, indicating how\nmany points your team should attempt to convert.\n1\n1\n2\n2\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 31,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

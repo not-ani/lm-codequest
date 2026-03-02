@@ -1,0 +1,92 @@
+{
+  "problemId": 173,
+  "year": 2021,
+  "slug": "complex-code",
+  "title": "Complex Code",
+  "difficultyLevel": "3",
+  "points": 55,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.76,
+  "tokenCount": 789,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "sports-and-game-logic",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 45,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "If num > 2",
+    "If num > 3",
+    "If num > 4",
+    "less, a second if num is 3, a third if num is 4, and a fourth if num is greater than 4.",
+    "comparison. Comparisons will be made between a variable (containing only lowercase",
+    "letters) and an integer number, and may use one of the operators >, <, >=, <=, ==, or !=.",
+    "• If both of the above metrics were equal to or less than their limits (C and N, respectively), print"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L4 hard, score 10/15; legacy 3/4, 55 points) with tags [lockheed-martin, resource-packet, strings] and secondary signals in [Sports And Game Logic, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 45 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 143: Complex Code",
+    "problem_background": "With a Code Quest problem, the main goal is to make sure your program gets the correct solution. It\n\nget you points regardless.\n\nIn practice, however, software programs need to be maintainable. Writing neat code and creating\ndetailed documentation helps others understand what your code does, which in turn makes it much\neasier for any developer to correct bugs in your code when they are found. Conversely, needlessly\ncomplicated code can be difficult to maintain, since it takes more time to figure out what the code is\ndoing.",
+    "problem_description": "engineers at Lockheed Martin to scan a section of code to determine if that code exceeds acceptable\nlimits for these metrics.\n\nCyclomatic complexity is a measure of how many possible paths exist through a section of code. For\nexample, consider the pseudocode below:\nPrint \"Hello\"\nPrint \"World\"\nPrint \"This is not complex\"\n\noffers no alternative paths to take. It has a cyclomatic complexity of 1.\n\nNow consider the snippet on the next page:\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\nPrint \"I have a number\"\nIf num > 2\n{\n Print \"It's more than 2\"\n}\nElse\n{\n Print \"It's 2 or less\"\n}\n\nIn this snippet, the first print statement will always be executed. However, the program could execute\neither of the other two print\npaths for the snippet to take, resulting in a cyclomatic complexity of 2.\n\nNesting depth indicates the maximum number of nested statements within a section of code. The first\nsnippet above only included print statements; no nesting was involved. It has a nesting depth of 0. The\nsecond snippet included if and else statements. Each of those statements included a nested print\nstatement. That snippet has a nesting depth of 1. The snippet below has a nesting depth of 3:\nIf num > 2\n{\n If num > 3\n {\n If num > 4\n {\n Print \"It's really big\"\n }\n Else\n {\n Print \"It's pretty big\"\n }\n }\n Else\n {\n Print \"It's kinda big\"\n }\n}\nElse\n{\n Print \"It's not big\"\n}\n\nThe first two print statements are each nested within three layers of statements, resulting in the\nnesting depth of 3. Even though the code contains other nested statements, none are nested at a\ngreater level than that, so they do not count towards the nesting depth. This snippet also has a\ncyclomatic complexity of 4, since there are four possible paths through the snippet; one if num is 2 or\nless, a second if num is 3, a third if num is 4, and a fourth if num is greater than 4.\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing three integer values separated by spaces:\n o L, a positive integer representing the number of lines of code to evaluate\n o C, a positive integer representing the highest acceptable cyclomatic complexity for the\n code snippet\n o N, a non-negative integer representing the highest acceptable nesting depth for the\n code snippet\n • L lines containing a snippet of pseudocode, which will consist of a series of print, if, and else\n statements. Lines will not include indentation; the examples above were indented only to\n demonstrate the relevant concepts.\n o Print statements are a single line and will begin with the\n\n o\n comparison. Comparisons will be made between a variable (containing only lowercase\n letters) and an integer number, and may use one of the operators >, <, >=, <=, ==, or !=.\n The next line will contain a left curly bracket ({). A later line will contain a matching right\n curly bracket (}), which terminates the if statement.\n o Else statements cover multiple lines, and will only occur immediately after the\n\n will contain a left curly bracket ({). A later line will contain a matching right curly bracket\n (}), which terminates the else statement.\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n2\n9 2 1\nPrint \"I have a number\"\nIf num > 2\n{\nPrint \"It's more than 2\"\n}\nElse\n{\nPrint \"It's 2 or less\"\n}\n11 2 2\nIf num > 3\n{\nIf num > 4\n{\nPrint \"It's really big\"\n}\nElse\n{\nPrint \"It's pretty big\"\n}\n}",
+    "sample_output": "For each test case, your program must print a single line containing the following values, separated by\nspaces:\n\n • If both of the above metrics were equal to or less than their limits (C and N, respectively), print\n\n2 1 PASS\n3 2 FAIL\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 100,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

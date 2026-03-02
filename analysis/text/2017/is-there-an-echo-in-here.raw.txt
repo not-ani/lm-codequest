@@ -1,0 +1,25 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 42: Is There an Echo In Here?
+Difficulty: Easy
+Originally Published: Code Quest 2017
+Problem Background
+An echo is when sound waves bounce off something and come back to you, so you hear yourself saying
+what you just said. An echo is when sound waves bounce off something and come back to you, so you
+hear yourself saying what you just said. Wait, did you hear that?
+Problem Description
+You have been tasked to create an echo program.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line of text that should be echoed.
+2
+Code Quest rules!
+I’m definitely coming back next year.
+Sample Output
+Your program should create an echo by printing each line twice, back to back.
+Code Quest rules!
+Code Quest rules!
+I’m definitely coming back next year.
+I’m definitely coming back next year.
+© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.

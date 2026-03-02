@@ -1,0 +1,85 @@
+{
+  "problemId": 371,
+  "year": 2025,
+  "slug": "ai-robot",
+  "title": "AI Robot",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "lockheed-martin",
+    "logic"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 90,
+  "tokenCount": 450,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 14,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs"
+  ],
+  "edgeCases": [
+    "Direction/state update order (turn vs move) correctness"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L3 tricky, score 7/15; legacy 2/4, 25 points) with tags [lockheed-martin, logic] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 14 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation using Array List, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 256: Al Robot",
+    "problem_background": "Lockheed Martin is working on developing a reconnaissance robot that will eventually receive orders\nfrom an Al system. The Al system is still under development, but the robot Is nearly ready to go; the\nteam just needs to test that it's able to receive and process navigational commands correctly. They'd\nlike you to write a program to simulate the orders that will be sent from the Al, then indicate the\nrobot's expected position after it's followed those orders.",
+    "problem_description": "For the testing process, the robot will be placed on an X,Y coordinate grid, which can be considered to\nbe infinite in all directions. To start with, you will be given the robot's current position and the direction\nit's facing:\n\ne North {in the +Y direction)\n\ne East [in the +X direction]\n\ne South [in the -Y direction)\n\ne West [in the -X direction]\nThe robot can receive three possible navigational commands:\n\ne R-Turn right 90 degrees (e.g. North to East)\n\ne L-Turn left 90 degrees (e.g. North to West]\n\ne A- Advance one position on the grid in the direction the robot is facing\nCommands are issued as a string of those characters and executed in sequence; the string \"RAAL\"\ntells the robot to turn right, move forward twice, then turn left. Given the starting position and facing\nand a series of instructions, you'll need to determine where the robot should end up, and in which\ndirection it is facing.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with\nthe following information, separated by spaces:\n\ne An integer representing the robot's starting X coordinate\n\ne An integer representing the robot's starting Y coordinate\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\ne Anuppercase letter N, E, S, or W, representing the direction in which the robot is initially facing\n(North, East, South, or West, respectively]\ne A string of one or more uppercase letters R, A, and/or L, representing a series of commands\nfor the robot to follow.\n2\n@@N RAAL\n7 3 N RAALAL",
+    "sample_output": "For each test case, your program must printa single line containing the following information,\nseparated by spaces:\ne An integer representing the robot's final X coordinate\ne An integer representing the robot's final Y coordinate\ne Anuppercase letter N, E, S, or W, representing the direction in which the robot Is facing after\nexecuting all instructions (North, East, South, or West, respectively)\n20N\n94W\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

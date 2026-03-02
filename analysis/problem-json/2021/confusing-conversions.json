@@ -1,0 +1,83 @@
+{
+  "problemId": 174,
+  "year": 2021,
+  "slug": "confusing-conversions",
+  "title": "Confusing Conversions",
+  "difficultyLevel": "3",
+  "points": 25,
+  "tags": [
+    "lockheed-martin",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 86.09,
+  "tokenCount": 384,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "dates-and-time",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 9,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 3/15; legacy 3/4, 25 points) with tags [lockheed-martin, strings] and secondary signals in [Dates And Time, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 9 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 141: Confusing Conversions",
+    "problem_background": "A useful feature in many programming languages is the ability to create functions; sections of code\n\nalgorithms over and over again. Functions are often given a\n\nvalue, which can be saved to a variable for later use or passed to another function as an argument.\nCollections of similar or related functions called libraries form the basis of many programming\nlanguages and allow developers to create powerful programs much more quickly.",
+    "problem_description": "set of libraries containing\ncommon utility functions, to be shared by all projects across the Lockheed Martin corporation. Your\nteam has been assigned the library focused on data conversions. The quality control team has already\ncreated a series of tests to run against your new library; your job is simply to create the functions\nnecessary to pass those tests. The functions you need to create include:\n\n • formatHeight\n o Arguments:\n ▪ X - an integer representing the number of feet\n ▪ Y - an integer representing the number of inches\n o Returns a text string in the format (the number of feet, an apostrophe, the number\n of inches, and a quote)\n • formatDate\n o Arguments:\n ▪ X - an integer representing the year\n ▪ Y - an integer representing the month\n ▪ Z - an integer representing the day of the month\n o Returns a text string containing the given date in YYYYMMDD format\n • concatenate\n o Arguments:\n ▪ - One or more text strings\n o Returns a text string containing all arguments in the order presented, with each\n argument separated from the next with a comma\n © 2021 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line\ncontaining the name of a function listed above, followed by the arguments for that function. All values\nwill be separated by spaces.\n4\nformatHeight 5 8\nformatDate 2020 5 2\nconcatenate These are all arguments\nconcatenate Text can be 123 numbers too",
+    "sample_output": "For each test case, your program must execute the named function with the provided arguments and\nprint its return value on a single line.\n5'8\"\n20200502\nThese,are,all,arguments\nText,can,be,123,numbers,too\n\n © 2021 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

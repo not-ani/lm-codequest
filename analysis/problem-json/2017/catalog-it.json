@@ -1,0 +1,81 @@
+{
+  "problemId": 19,
+  "year": 2017,
+  "slug": "catalog-it",
+  "title": "Catalog It",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "data-management",
+    "lockheed-martin"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 83.78,
+  "tokenCount": 338,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "sorting-and-ordering",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 16,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L2 standard, score 4/15; legacy 3/4, 65 points) with tags [data-management, lockheed-martin] and secondary signals in [Algebra And Arithmetic, Sorting And Ordering, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 54: Catalog It!",
+    "problem_background": "You have been tasked with creating a catalog of Lockheed Martin's products. The products are\norganized in a hierarchy with several categories and subcategories of products. You load this data\nfrom a database, but unfortunately the only information you have access to is a listing of each product\nor category and its immediate parent.",
+    "problem_description": "Your task is to convert this flat listing into a nested view that better shows the hierarchy of the\nproducts.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne AThe line will consist of the product/category's name followed by a comma and the name of\nthe product/category's parent. If the parent is \"None\", that indicates that the product/category\nis at the top of the hierarchy and has no parent. You need to be able to handle a hierarchy any\nnumber of levels deep. Names are guaranteed to be unique, and parents will appear in the\ninput file before any of their children. There could also be more than one top level item.\n\n11\nAll Products,None\nSpace Products,All Products\nAeronautic Products,All Products\nSatellites,Space Products\nGPS, Satellites\nA2100,Satellites\nManned Spacecraft, Space Products\nOrion,Manned Spacecraft\nFighter Planes,Aeronautic Products\nF-35 Lightning 2,Fighter Planes\nF-22 Raptor,Fighter Planes\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "Output a hierarchical listing of all of the products/categories in the input where each item is nested\nunderneath its parent. Each item should be preceded by dashes to show its depth in the hierarchy and\nshould have one more dash than its parent has. All products that share a parent should be listed in\nalphabetical order. This applies to top level categories as well\nAll Products\n-Aeronautic Products\n--Fighter Planes\n---F-22 Raptor\n---F-35 Lightning 2\n-Space Products\n--Manned Spacecraft\n---Orion\n--Satellites\n---A2100\n---GPS\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

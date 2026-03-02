@@ -1,0 +1,96 @@
+{
+  "year": 2022,
+  "problem_count": 25,
+  "average_estimated_minutes": 37.8,
+  "top_primary_topics": [
+    {
+      "topic": "algebra-and-arithmetic",
+      "count": 5,
+      "percentage": "20.0%"
+    },
+    {
+      "topic": "cryptography-and-encoding",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "topic": "data-management-and-aggregation",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "topic": "sorting-and-ordering",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "topic": "dates-and-time",
+      "count": 2,
+      "percentage": "8.0%"
+    },
+    {
+      "topic": "recursion-and-backtracking",
+      "count": 2,
+      "percentage": "8.0%"
+    }
+  ],
+  "top_patterns": [
+    {
+      "pattern": "date-time-arithmetic",
+      "count": 11,
+      "percentage": "44.0%"
+    },
+    {
+      "pattern": "record-aggregation",
+      "count": 7,
+      "percentage": "28.0%"
+    },
+    {
+      "pattern": "sorting-ordering",
+      "count": 6,
+      "percentage": "24.0%"
+    },
+    {
+      "pattern": "direct-implementation",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "encoding-decoding",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "number-theory",
+      "count": 4,
+      "percentage": "16.0%"
+    },
+    {
+      "pattern": "binary-bit-logic",
+      "count": 3,
+      "percentage": "12.0%"
+    },
+    {
+      "pattern": "frequency-counting",
+      "count": 3,
+      "percentage": "12.0%"
+    }
+  ],
+  "difficulty_mix": [
+    {
+      "difficulty": "2",
+      "count": 7,
+      "percentage": "28.0%"
+    },
+    {
+      "difficulty": "3",
+      "count": 8,
+      "percentage": "32.0%"
+    },
+    {
+      "difficulty": "4",
+      "count": 10,
+      "percentage": "40.0%"
+    }
+  ]
+}

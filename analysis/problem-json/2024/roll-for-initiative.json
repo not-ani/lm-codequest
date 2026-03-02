@@ -1,0 +1,90 @@
+{
+  "problemId": 343,
+  "year": 2024,
+  "slug": "roll-for-initiative",
+  "title": "Roll for Initiative",
+  "difficultyLevel": "3",
+  "points": 45,
+  "tags": [
+    "arrays",
+    "sorting",
+    "sports"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 93.72,
+  "tokenCount": 657,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "sports-and-game-logic",
+    "arrays-and-indexing",
+    "machine-learning-and-classification"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 21,
+  "sampleOutputLines": 32,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L4 hard, score 10/15; legacy 3/4, 45 points) with tags [arrays, sorting, sports] and secondary signals in [Sports And Game Logic, Arrays And Indexing, Machine Learning And Classification].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 21 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Sorting Ordering using Array List, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Tie-breaking rules; Cross-boundary transitions (day/month/year rollover); Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "®\n\nProblem 235: Roll for Initiative",
+    "problem_background": "Fortnite, World of Warcraft, or Final Fantasy, then you\nknow that having the best possible gear or the best possible statistics on your character greatly\nimproves your chances of success. Very often, a player c\n -based system is a common feature\nthroughout the entire genre of role-playing games (RPGs), and players put a lot of work into\ndetermining the optima\n\nin a variety of different ways. For example, someone playing as a soldier may value their physical\nstrength more th\nwill have its own priorities regarding which abilities should be favored over which others.\n\nThe original RPG, Dungeons & Dragons\ncharacters. A common (and humorous) explanation of these scores is:\n\n • Strength is your ability to smash a tomato\n • Dexterity is your ability to dodge a tomato thrown at you\n • Constitution is your ability to survive eating a poisoned tomato\n • Intelligence is knowing that a tomato is a fruit\n • Wisdom\n • Charisma is your ability to sell a tomato-based fruit salad\n\nAs with other RPGs, a character will be more successful (and less likely to be killed or suffer some\nother horrible fate) if they maximize abilities appropriate to their class; other abilities can be largely\nignored.",
+    "problem_description": "You are working with a gaming company to develop a character generator for Dungeons & Dragons.\nYour team has determined the ideal ability priorities for each class. To assist new players in creating\ntheir characters, your program will randomly generate ability scores for them and assign them to the\nappropriate abilities automatically. Your task is to write the code that handles the score assignments;\nsomeone else has already sorted out the random number generation, and will be feeding your code\nthe numbers they generate.\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n\nYour program will use the common abbreviations for each of the ability scores:\n\n • Strength = STR • Intelligence = INT\n • Dexterity = DEX • Wisdom = WIS\n • Constitution = CON • Charisma = CHA\n\naccording to the priority giv\nability with the highest priority; the second-highest should be assigned to the ability with the second-\nhighest priority, and so on.",
+    "input": "",
+    "output": "",
+    "sample_input": "put, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines:\n\n • A line containing two positive integers, separated by a space:\n o C, the number of classes from which players may choose\n o P, the number of players generating characters\n • C lines containing the following information, separated by spaces:\n o The name of a class, which will contain only uppercase letters\n o Each of the six ability score abbreviations (STR, DEX, CON, INT, WIS, CHA), listed in order\n from the highest priority to the lowest priority for the identified class.\n • P lines containing the following information, separated by spaces:\n o The name of a class, which will contain only uppercase letters and will match one of the\n classes listed in the previous section\n o Six positive integers, each ranging from 1 to 20 inclusive, representing the randomly\n\n1\n3 3\nWARRIOR STR CON DEX CHA WIS INT\nROGUE DEX CHA INT WIS STR CON\nWIZARD INT DEX WIS CON CHA STR\nWARRIOR 5 7 9 11 13 15\nROGUE 8 8 10 11 12 13\nWIZARD 10 10 13 13 15 15",
+    "sample_output": "For each test case, your program must print the following:\n\n • A line containing the name of the\n Strength score\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.\n ®\n Dexterity score\n Constitution score\n Intelligence score\n Wisdom score\n Charisma score\nWARRIOR\nSTR: 15\nDEX: 11\nCON: 13\nINT: 5\nWIS: 7\nCHA: 9\nROGUE\nSTR: 8\nDEX: 13\nCON: 8\nINT: 11\nWIS: 10\nCHA: 12\nWIZARD\nSTR: 10\nDEX: 15\nCON: 13\nINT: 15\nWIS: 13\nCHA: 10\n\n © 2024 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 101,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

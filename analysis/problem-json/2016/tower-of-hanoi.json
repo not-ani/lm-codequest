@@ -1,0 +1,92 @@
+{
+  "problemId": 122,
+  "year": 2016,
+  "slug": "tower-of-hanoi",
+  "title": "Tower of Hanoi",
+  "difficultyLevel": "4",
+  "points": 65,
+  "tags": [
+    "recursion"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.89,
+  "tokenCount": 376,
+  "primaryTopic": "recursion-and-backtracking",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "recursion-backtracking",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "recursion-stack",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 17,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Wrong tie-break ordering relative to problem statement rules",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Stable tie handling in sorted output",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "e The next 2 lines should be the disk movementsin the form FromPeg->ToPeg. Since only the",
+    "A->B",
+    "A->C",
+    "B->C",
+    "C->B",
+    "B->A"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Recursion And Backtracking problem (L3 tricky, score 8/15; legacy 4/4, 65 points) with tags [recursion] and secondary signals in [Sorting And Ordering, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Recursion Backtracking, Sorting Ordering using Array List, Recursion Stack, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Wrong tie-break ordering relative to problem statement rules; Infinite loops or repeated work due to missing visited/stop guards.",
+    "Edge-case checklist: Stable tie handling in sorted output; Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 39: Tower of Hanoi ® © ©\nProblem Background = 3\nThe Tower of Hanoi is a mathematical game or puzzle. It was\ninvented in 1883 by French mathematician Edouard Lucas. It consists of three pegs labeled A, B, and\nC and anumber of disks of different sizes which can slide onto any peg.",
+    "problem_background": "",
+    "problem_description": "The puzzle starts with the disks in a neat stack in ascending order of size on peg A, the smallest at the\ntop, thus making a conical shape. The objective of the puzzle is to move the entire stack from peg A to\npeg C using peg B to help, obeying the following simple rules:\n\n1. Only one disk can be moved at a time.\n\n2. Each move consists of taking the upper disk from one of the stacks and placing it on top of\n\nanother stack; |.e. a disk can only be moved if itis the uppermost disk ona Stack.\n\n3. No disk may be placed on top ofa smaller disk.\nWith two disks, the puzzle can be solved in three moves, with three disks, the puzzle can be solved in\nseven moves. The minimum number of moves required to solve a Tower of Hanoi puzzle is 2\" where\nN is the number of disks.\nThis puzzle is well known since it touches two important topics.\n\ne Recursive functions and stacks\n\ne Recurrence relations",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne A positive integer N representing the number of disks in the initial stack.\n2\n2\n3\n\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "sample_output": "Your program's output should be as follows:\n\ne The first line of each test case's output should be the number of disks in the stack.\n\ne The next 2 lines should be the disk movementsin the form FromPeg->ToPeg. Since only the\n\ntop disk can be moved, it is not necessary to print out the disk number.\n2\nA->B\nA->C\nB->C\n3\nA->C\nA->B\nC->B\nA->C\nB->A\nB->C\nA->C\n© 2016, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 82,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 2,
+    "a": 2,
+    "s": 0,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

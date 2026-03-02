@@ -1,0 +1,44 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Problem 72: SufFIX th &p 85
+Difficulty: Easy An & @P
+Originally Published: Code Quest 2018
+Problem Background
+English is a strange language. We say “first,” “second,” and “third,” but then almost every number
+after that ends in “th” - “fourth,” “fifth,” “sixth.” Why can’t they all be the same?
+
+Problem Description
+For this problem, someone has tried to “fix” a bunch of ordinal number abbreviations by changing
+“Ist” to “Ith,” "2nd" to “2th,” and so on, and we need you to fix them back. Ordinal numbers should
+end in suffixes as follows:
+If the number ends with... ..its suffix should be...
+Aayihing else
+Solve this quickly and you may end up in firth - | mean, first - place!
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a positive
+integer representing the number of test cases. Each test case will include:
+e Asingle line with a potentially incorrect ordinal number: an integer followed by the letters “th”.
+7
+ith
+2th
+3th
+4th
+10th
+12th
+22th
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+Sample Output
+For each test case, your program should print out the number with the correct ordinal suffix. If the
+original number was correct, you should print it out as written.
+1st
+2nd
+3rd
+Ath
+10th
+12th
+22nd
+
+© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.

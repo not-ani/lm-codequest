@@ -1,0 +1,85 @@
+{
+  "problemId": 33,
+  "year": 2019,
+  "slug": "data-lockdown",
+  "title": "Data Lockdown",
+  "difficultyLevel": "2",
+  "points": 55,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 89.34,
+  "tokenCount": 441,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "data-management-and-aggregation",
+    "sorting-and-ordering",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "make sure that anti-virus software is kept up to date and running. Despite all these efforts, data"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L4 hard, score 10/15; legacy 2/4, 55 points) with tags [resource-packet] and secondary signals in [Data Management And Aggregation, Sorting And Ordering, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 116: Data Lockdown",
+    "problem_background": "Corporations around the world deal with a lot of information that they need to\nkeep relatively secret. If information about business proposals, active\nprojects, or employee records gets released to the public - either deliberately\nor accidentally -\nbusiness. In extreme cases, it can leave the company subject to serious legal\n\nAs a result, many companies, including Lockheed Martin, put considerable\neffort into making sure that their proprietary information is kept secure. IT departments may block\naccess to certain websites, prevent certain types of files from being attached to emails, and always\nmake sure that anti-virus software is kept up to date and running. Despite all these efforts, data\nbreaches remain possible, and constant vigilance is needed to ensure that breaches are prevented, or\nfailing that, contained before they can create a serious problem.",
+    "problem_description": "monitor internet\ntraffic by Lockheed employees. The proxy Lockheed uses maintains a log showing what website\nsomeone is trying to access, and how much data is being sent in their request. Small requests are\nnormal; internet browsers have to send websites a small amount of data to let them know what they\nwant to see. However, very large requests may be an indication that someone is trying to upload a file\n\nYou need to write a tool that will automatically flag such requests for additional review. The proxy logs\nwill indicate the website being accessed and the amount of data being transferred in the request (in\nkilobytes). Requests to Lockheed websites - . - can be ignored.\nHowever, any request to another website that transfers more than a megabyte of data (1000 kilobytes)\nshould be reviewed.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing a positive integer, X, indicating the number of records in the log\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n • X lines, each representing an entry in the proxy log. Entries contain:\n o The URL of the website being accessed. This URL may contain lowercase letters,\n numbers, and periods\n o A space\n o A positive integer representing the amount of data being sent to the website, in kilobytes\n1\n6\nwww.google.com 128\nwww.dropbox.com 1424\nwww.cnn.com 142\ncodequest.global.lmco.com 212\nwww.australia.gov.au 4120\nfiletransfer.us.lmco.com 2186",
+    "sample_output": "For each test case, your program must print the log entries that require additional review, following\nthe rules described above. Log entries should be printed in the order received in the input.\nwww.dropbox.com 1424\nwww.australia.gov.au 4120\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 103,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 3,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

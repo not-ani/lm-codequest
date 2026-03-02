@@ -1,0 +1,88 @@
+{
+  "problemId": 119,
+  "year": 2017,
+  "slug": "tic-tac-toe",
+  "title": "Tic Tac Toe",
+  "difficultyLevel": "4",
+  "points": 100,
+  "tags": [
+    "machine-learning",
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 659,
+  "primaryTopic": "sports-and-game-logic",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "machine-learning-and-classification",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "sorting-ordering",
+    "state-machine-simulation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 11,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Empty input or empty strings",
+    "Direction/state update order (turn vs move) correctness",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sports And Game Logic problem (L4 hard, score 10/15; legacy 4/4, 100 points) with tags [machine-learning, sports] and secondary signals in [Algebra And Arithmetic, Machine Learning And Classification, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 11 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Sorting Ordering, State Machine Simulation using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Incorrect state transition order causing subtle coordinate/state bugs; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Zero-value handling; Empty input or empty strings; Direction/state update order (turn vs move) correctness.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 57: Tic Tac Toe",
+    "problem_background": "Tic Tac Toe is a classic game of logic where the placement of X's and O's determines your ultimate\nfate! Okay, so maybe it isn't that dramatic but it can be pretty frustrating to lose. The good news is\nthat it is possible to calculate the best next move possible.\nAdversarial search is an area of artificial intelligence where the computer [Al] is planning ahead in a\nworld where other agents (players, usually human] are planning against it. This is a common problem\nfound in game theory. Simple games such as tic-tac-toe and checkers are known as zero-sum games\nof perfect information. Zero-sum games are games In which one player's gain Is exactly balanced by\nan equal loss to the other player. The most common artificial intelligence algorithm implemented for\nthese types of games is called minimax. Minimax is an algorithm designed to look at the entire game-\nspace and to minimize the possible losses in a worst case scenario. Because games, such as Tic-Tac-\nToe, are zero-sum games, minimizing the loss condition will lead to an Al victory over the player (or in\nthe worst case, a draw).",
+    "problem_description": "Minimax is evaluated using a tree of all possible board states from the current state of the game to all\nending states. For example, at the start of a game of Tic-Tac-Toe, there are 9 child states [for one\neach move the Al can make}. Under each of those states are 8 more states representing the moves\nthe opponent can make. The leaf nodes of the tree can be evaluated based upon whether the player\nwon the game, had a draw game, or lost the game. These utility values are then calculated back up\nthrough the tree, minimizing values on the opponents turn (this assumes the opponent always plays\nthe best possible move] and maximizing values on the Al's turn. Then, if the Al always picks the\nhighest value move, the Al is playing perfectly for the given state of the game board.\nThe logic for calculating the minimax score for a particular state of tic-tac-toe is as follows:\n\ne lf the Al won the game: +1\n\ne lf the Al lost the game: -1\n\ne lf the game was a draw: 0\n\ne lf it's the Al's turn and the game isn't over: choose the maximum value all of child nodes\n\ne lf it's the opponent's turn and the game isn't over: choose the minimum value of all child nodes\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nJon has been losing a lot of tic-tac-toe games recently. He's asked you to make him a program where\nhe can input the current state of the board and have the artificial intelligence tell him the best move to\nhe should make for his current situation. Assume Jon is always X's and the opponent is always O's. X\nplays first.\nTo pick the best move for Jon use the following logic:\ne |fthere's a winning move, pick it\ne Otherwise, pick the highest scoring move based upon the minimax algorithm\ne If two moves have the same score or are otherwise equivalent, such as two winning moves, use\nthe following ranking of the Tic-Tac-Toe spaces to determine which one should be used:\n1 2 3\n4 6\n7 8 9",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Three lines that each contain three characters, representing the Tic-Tac-Toe board. Asterisks\nare empty spaces.\n2\n00X\nX*O\n*AK\n2K KK\n2K KK\n2K KK",
+    "sample_output": "Your program should output the board with the optimal move played as calculated by the minimax\nalgorithm.\n00X\nX*O\nX*X\nX**\n2K KK\n2K KK\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 10,
+  "difficultyScoreFinal": 10,
+  "difficultySortScore": 102,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 2,
+    "a": 1,
+    "s": 2,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

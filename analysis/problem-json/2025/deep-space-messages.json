@@ -1,0 +1,82 @@
+{
+  "problemId": 369,
+  "year": 2025,
+  "slug": "deep-space-messages",
+  "title": "Deep Space Messages",
+  "difficultyLevel": "2",
+  "points": 5,
+  "tags": [
+    "cryptography",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 80.06,
+  "tokenCount": 271,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "simulation-and-state",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 8,
+  "sampleOutputLines": 9,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "position in the English alphabet [e.g. 1 =A, 2=B, etc., up to 26 = Z)."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L1 quick-win, score 3/15; legacy 2/4, 5 points) with tags [cryptography, resource-packet] and secondary signals in [Strings And Text Processing, Simulation And State, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 8 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 254: Deep Space Messages",
+    "problem_background": "While you and your team of astronauts are in orbit around Earth, one of the space station's\ncommunication arrays receives a series of messages. This isn't unusual... but what is unusual Is that\nthe messages didn't come from Earth! Your team needs to quickly decipher the messages to report\nthem back to command.",
+    "problem_description": "You're able to determine that the messages contain a jumbled mass of letters, but occasionally\ncontain a few numbers. The letters appear to be mostly background interference, but the numbers\nseem to be relevant. To decipher the message, you assign each number to a letter based on its\nposition in the English alphabet [e.g. 1 =A, 2=B, etc., up to 26 = Z).\nWrite a program that will translate numbers within each message string to their corresponding\nletters, then print the resulting text. You may assume that If two numbers are next to each other that\nthey are part of the same integer.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line representing\na received message, containing lowercase letters and numbers.\n4\ndksieidik25nckdso15jklalfue21\naksleodncixsoeidmc180eo0d5\nutapszm14peu150wauet20\nspepdoclqmeniloeudle12peeo15ae14epep5",
+    "sample_output": "For each test case, your program must print a single line containing the text deciphered from the\nreceived message using the process outlined above. Print text in lowercase letters.\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nyou\nare\nnot\nalone\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 3,
+  "difficultyScoreFinal": 3,
+  "difficultySortScore": 30,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

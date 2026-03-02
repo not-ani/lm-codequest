@@ -1,0 +1,85 @@
+{
+  "problemId": 80,
+  "year": 2019,
+  "slug": "mayan-math",
+  "title": "Mayan Math",
+  "difficultyLevel": "3",
+  "points": 75,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 95,
+  "tokenCount": 540,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "cryptography-and-encoding",
+    "sorting-and-ordering",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Negative numbers/sign handling"
+  ],
+  "constraintSignals": [
+    "represents a value ten times greater than the digit before 5 6 7 8 9",
+    "was drawn as two dots stacked on top of each other. For numbers less than 400, the upper number",
+    "between 400 and 7,999 (inclusive), three numbers would be stacked; the top most number multiplied",
+    "containing a non-negative integer less than 160,000."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 3/4, 75 points) with tags [algebra] and secondary signals in [Cryptography And Encoding, Sorting And Ordering, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling; Negative numbers/sign handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 123: Mayan Math",
+    "problem_background": "Today, many people use Arabic numerals to represent\n 0 1 2 3 4\nnumbers - 1, 2, 3, 4, 5, 6, 7, 8, 9, and 0. This is a base-10\nsystem; moving from right to left, each digit in a number\nrepresents a value ten times greater than the digit before 5 6 7 8 9\nit. However, many different number systems exist; for\nexample, your computer uses a binary (base-2) system to\ns -20 system used by 10 11 12 13 14\nthe ancient Mayans of Central America.\n\nThe Mayans used a series of dots and lines to represent\nnumbers. Each dot represented a value of 1, and each line 15 16 17 18 19\nrepresented a value of 5. For example, three dots and one\nline represented the number 8 (5 for the line, plus 1 for each dot). This pattern was used to represent\nnumbers from 1 (one dot) through 19 (four dots and three lines). The number 0 was represented with a\npicture of a shell.\n\nTo count beyond 19, Mayans would stack numbers on top of one another. The number 20 was\nrepresented by a single dot - now representing 20 - drawn over a shell icon (still representing 0). 21\nwas drawn as two dots stacked on top of each other. For numbers less than 400, the upper number\nwas multiplied by 20 and added to the lower number to get the total value of the number. For numbers\nbetween 400 and 7,999 (inclusive), three numbers would be stacked; the top most number multiplied\nby 400, the middle by 20, and the bottom number by 1.\n\nFor example, the number 1,234 would be written with three stacked numerals, as follows:\n\nThree dots, representing 3 * 400 = 1200\n 3 x 400 =\nOne dot, representing 1 * 20 = 20\n 1,200\nFour dots and two lines, representing 14 * 1 = 14\n 1 x 20 = 20\nAdding these numbers yields the result of 1,234.\n\n 14 x 1 = 14\n\n Total 1,234\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com",
+    "problem_description": "Your task is to convert base-10 Arabic numbers to base-20 Mayan numbers. Since your computer\n\ndashes, and zeroes in their place.\n\nDots will be represented with periods. For example, the numbe\n\nLines will be represented with dashes. If a numeral contains dots and lines, the dots should be written\nfirst. For example, 12 (two dots and two lines) should be written as ..--\n\nShell icons will be represented with a 0 (zero).\n\nIf a number requires multiple stacked numerals, print them in order from top to bottom, separating\neach numeral with a single space.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will consist of a single line\ncontaining a non-negative integer less than 160,000.\n3\n12\n168\n2019",
+    "sample_output": "For each test case, your program must output a single line containing a representation of the Mayan\nnumber equal to the value of the given integer, using the format described above.\n..--\n...- ...-\n- 0 ....---\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 51,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

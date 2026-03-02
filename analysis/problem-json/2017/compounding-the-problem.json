@@ -1,0 +1,81 @@
+{
+  "problemId": 29,
+  "year": 2017,
+  "slug": "compounding-the-problem",
+  "title": "Compounding the Problem",
+  "difficultyLevel": "3",
+  "points": 70,
+  "tags": [
+    "money"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 94.78,
+  "tokenCount": 536,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "dates-and-time",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 74,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "cycle in the following format: <Day Number>,<Purchases>,<Payments>."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 3/4, 70 points) with tags [money] and secondary signals in [Dates And Time, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 74 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 52: Compounding the Problem",
+    "problem_background": "Personal debt is a huge political issue that affects many people, partly because they don't understand\nhow credit cards work. Fortunately for you, a large credit card company has hired your team to\ndevelop an algorithm to compute the monthly interest charged to their customers for balances owed\non their credit cards.",
+    "problem_description": "The credit card company computes the interest owed by its customers using the following formula:\nA I\n(5) * (p)\nWhere:\nA =the sum of the daily balances in the billing period\nD = number of days in the billing period\n| = annual interest rate\nP = number of billing periods per year\nBelow is an example credit card statement for a card that charges an 18% annual rate of interest:\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nInterest Compounds Monthly\nDay Of] Regining |. le Ending\nBilling \"Belance. Charges Payments p00,\nCyde crate is; Z\n1 $0.00 | $200.00 $200.00\n2 $200.00 $200.00\n3 $200.00 $200.00}\n4 $200.00 | $350.00 $550.00}\nIS $550.00 $550.00)\n6 $550.00 $550.00\n7 $550.00 $550.00)\nIs $550.00 | $100.00 $650.00\n: $650.00 -$50.00] $600.00\n10 $600.00 $600.00}\nii $600.00 $600.00}\n12 $600.00 | $400.00 51,000.00\n13 $1,000.00 Is 1,000.00]\n14 $1,000.00 $1,000.00)\n15 $1,000.00 51,000.00\n16 $1,000.00 $1,000.00;\n17 $1,000.00 $1,000.00;\n18 $1,000.00 51,000.00\n19 $1,000.00 51,000.00]\n20 $1,000.00 51,000.00\n21 $1,000.00] $75.00 51,075.00\n22 $1,075.00 $1,075.00\n23 $1,075.00 51,075.00]\n24 $1,075.00 -$100.00] $975.00)\n25 $975.00 $975.00}\n26 $975.00 $975.00\n27 $975.00| $200.00 51,175.00\na8 $1,175.00 51,175.00\n29 $1,175.00 61,175.00\n30 $1,175.00 1,175.00\nSum of Daily Balances $25,100.00\nThe monthly interest charges for the period are:\n($25,100 / 30) x (0.18 / 12) = $12.55",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Aline containing a positive integer, N, representing the number of days in the billing cycle.\ne N lines, each containing a comma delimited list of information about each day in the billing\ncycle in the following format: <Day Number>,<Purchases>,<Payments>.\nNote that purchases increase the daily balance, and payments decrease it.\n2\n30\n1,200.00,\n2, I\n3, I\n4,350.00,\n55 I\n6, I\n7; I\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n8,100.00,\n9,,50.00\n10,,\n\n11,,\n12,400.00,\n13,,\n14,,\n15,,\n16,,\n17,,\n18,,\n19,,\n20,,\n21,75.00,\n22,,\n23,5\n24,,100.00\n2555\n26,,\n27,200.00,\n28,,\n29,,\n30,,\n31\n1,300.00,\n255\n35,5\n4,450.00,\n555\n6,,\n755\n3,100.00,\n9,,50.00\n10,,\n11,,\n12,800.00,\n13,,\n14,,\n15,,\n16,,\n17,,\n18,,\n19,,\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\n20,,\n21,75.00,\n22,,\n23,,\n24,,100.00\n2555\n26,,\n27,200.00,\n28,,\n29,,\n30,,\n31,,",
+    "sample_output": "For each test case provided in the program input, your program should print the amount of monthly\ninterest that will be charged to the customer using an 18% annual rate of interest. The beginning\nbalance at the start of each month Is always 0. Make sure you print two digits for your cents.\n$12.55\n$19.44\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 2,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

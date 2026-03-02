@@ -1,0 +1,83 @@
+{
+  "problemId": 15,
+  "year": 2019,
+  "slug": "brick-house",
+  "title": "Brick House",
+  "difficultyLevel": "2",
+  "points": 10,
+  "tags": [
+    "logic"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 79.04,
+  "tokenCount": 257,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L2 standard, score 6/15; legacy 2/4, 10 points) with tags [logic] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Negative numbers/sign handling; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 93: Brick House",
+    "problem_background": "We want to build a row of bricks for our brick house that is a certain number of inches long, and we\nhave a number of small bricks and large bricks with which to do it. You need to write an application\nthat will decide if its is possible to build this row of bricks using some or all of the given bricks. You do\nnot need to use all of the given bricks!",
+    "problem_description": "Your program will be given a goal length for the brick wall and the number of small and large bricks\navailable. Small bricks are each 1 inch long. Large bricks are 5 inches long. You will need to\ndetermine if it is possible to build a row of bricks exactly as long as the goal using only the available\nbricks.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will consist of a single line,\nincluding three non-negative integers separated by spaces:\n\n • The first integer represents the number of small, one-inch-long bricks\n • The second integer represents the number of large, five-inch-long bricks\n • The third integer represents the target length of the wall, X, in inches\n3\n3 1 8\n3 1 9\n3 2 10",
+    "sample_output": "For each test case, your program must print a single line with the word\nwall of exactly X\ntrue\nfalse\ntrue\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 6,
+  "difficultyScoreFinal": 6,
+  "difficultySortScore": 60,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 1,
+    "s": 2,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,84 @@
+{
+  "problemId": 78,
+  "year": 2020,
+  "slug": "mars-vacation",
+  "title": "Mars Vacation",
+  "difficultyLevel": "3",
+  "points": 45,
+  "tags": [
+    "trigonometry"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 81.4,
+  "tokenCount": 301,
+  "primaryTopic": "geometry-and-trigonometry",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "conjunction occurs whenever the angle between a line from Earth to Mars and a line from Earth to the",
+    "Sun is less than two degrees.",
+    "communication between Earth and Mars or the ."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Geometry And Trigonometry problem (L2 standard, score 4/15; legacy 3/4, 45 points) with tags [trigonometry] and secondary signals in [Simulation And State, Algebra And Arithmetic, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmquestacademy.com\n\nProblem 7: Mars Vacation",
+    "problem_background": "Missions operating in orbit or on the surface of Mars require contact with the Earth to receive\ninstructions and to transmit data. Lockheed Martin works with NASA to support some of these\nmissions, including the Mars Reconnaissance Orbiter. Unfortunately, the Sun can make this difficult\n conjunction\nthe communication link with those robots, giving them a well-earned vacation.",
+    "problem_description": "ates representing the positions of Earth and Mars. The Sun will be located\nat the origin; (0,0). Your team needs to write a program to determine whether the robots on Mars are\ngetting a vacation, based on whether a solar conjunction is taking place. According to NASA, a solar\nconjunction occurs whenever the angle between a line from Earth to Mars and a line from Earth to the\nSun is less than two degrees.\n\nCalculating an angle in an unknown triangle can be done using the law of cosines:\n\n 𝑐 2 = 𝑎2 + 𝑏 2 − 2𝑎𝑏 ∗ cos 𝜃\n\nBy calculating the lengths of a, b, and c using the provided coordinates and the diagram above, you\n -in inverse cosine function to find the value of the angle θ.",
+    "input": "",
+    "output": "",
+    "sample_input": "ut, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include four decimal\nvalues, separated by spaces:\n\n • The X coordinate of Earth\n • The Y coordinate of Earth\n • The X coordinate of Mars\n • The Y coordinate of Mars\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmquestacademy.com\n2\n91.613 0.0 0.0 144.95\n64.78 64.78 -102.495 -102.495",
+    "sample_output": "For each test case, your program must print\ncommunication between Earth and Mars or the .\nWORKING HARD\nVACATION\n\n © 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

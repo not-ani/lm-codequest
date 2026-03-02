@@ -1,0 +1,82 @@
+{
+  "problemId": 16,
+  "year": 2019,
+  "slug": "caesar-cipher",
+  "title": "Caesar Cipher",
+  "difficultyLevel": "3",
+  "points": 90,
+  "tags": [
+    "cryptography"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 88.9,
+  "tokenCount": 433,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "strings-and-text-processing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "encoding-decoding"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 14,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 5/15; legacy 3/4, 90 points) with tags [cryptography] and secondary signals in [Strings And Text Processing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 14 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Encoding Decoding using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 98: Caesar Cipher",
+    "problem_background": "The Caesar Cipher is one of the earliest known ciphers, and among the\nsimplest to learn. It is a\n\nexample, with a shift of 1, an A would be replaced with a B, a B would be replaced with a C, and so on.\nThis method is named after Julius Caesar, who apparently used it to communicate with his generals.\n\nTo pass an encrypted message from one person to another, it is necessary that both parties have the\n e recipient can decrypt it. For the Caesar\nCipher, the key is the number of letters by which to shift the cipher alphabet.",
+    "problem_description": "You are working for the History Channel, who wants to decrypt all communications that Julius Caesar\nmade to his g\nemperor. You will be given a list of encrypted messages, and the key believed to be used to encrypt\nthose messages. Your program must decrypt those messages.\n\nFor the purposes of this problem, we will be using the English alphabet, shown below in its standard\norder (with a shift of 0).\n A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n\nIf encrypting a message with a shift of 1, each letter in the plaintext will be replaced with the\nrespective letter shown in the 1-shifted alphabet below.\n B C D E F G H I J K L M N O P Q R S T U V W X Y Z A\n\nTo decrypt a message, the process is reversed; a letter in the ciphertext would be replaced with the\nrespective letter in the original English alphabet.\n\nSpaces are not encrypted in this cipher and should remain in place when decrypting a message.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include two lines:\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n • A line with a single integer representing the message key - the number of letters by which to\n shift the alphabet when encrypting the message.\n • A line containing lowercase letters and spaces, representing the encrypted message.\n3\n1\nbuubdl bu ebxo\n3\nghvwurb wkh fdvwoh\n6\nyzkgr znk ynov",
+    "sample_output": "For each test case, your program must output the decrypted message. Messages should be printed in\nlowercase, and all spaces should be retained.\nattack at dawn\ndestroy the castle\nsteal the ship\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

@@ -1,0 +1,82 @@
+{
+  "problemId": 11,
+  "year": 2017,
+  "slug": "batter-up",
+  "title": "Batter Up",
+  "difficultyLevel": "2",
+  "points": 30,
+  "tags": [
+    "algebra",
+    "sports"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 85.89,
+  "tokenCount": 376,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "sports-and-game-logic",
+    "arrays-and-indexing"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 20,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 4/15; legacy 2/4, 30 points) with tags [algebra, sports] and secondary signals in [Sports And Game Logic, Arrays And Indexing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 20 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 48: Batter Up!",
+    "problem_background": "In baseball statistics, the slugging percentage (SLG] is a popular measure of the power of a hitter.",
+    "problem_description": "You will be given a list of players and their at-bats for a single game. You will need to compute each\nplayer's slugging percentage. For this exercise, no player will be hit by a pitch.\nThe slugging percentage is found by counting all the singles, doubles, triples, and home runs ina\ngiven game and applying a set weight to each achievement [home runs are worth more than singles],\nthen dividing that number by the total number of at-bats in that game as shown here.\n(1 x Singles) + (2 x Doubles) + (3 x Triples) + (4 x Home Runs)\nSLG = —-— HJ\nTotal At Bats",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Asingle line of input per player consisting of the batter's name, a colon, and some number of\n\nat-bats separated by commas.\n\nA player's at bats can be any of the following:\nBB means the player was walked by the pitcher and does NOT count as an at-bat.\n\ne Kisan at-bat where the player struck out and did not reach a base.\n\ne 1B isan at-bat where the player hit a single.\n\ne 2B is an at-bat where the player hit a double.\n\ne 3B is an at-bat where the player hit a triple.\n\ne HR is an at-bat where the player hit a home run.\nPlease note that not every player in the game has the same number of at bats. If a player has no at-\nbats, then their slugging percentage should be 0\n4\nMoreland:K,2B,1B,HR\nAndrus :BB, BB, 2B,K\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\nChirinos:1B, 1B, 3B\nOdor :1B,K, 3B",
+    "sample_output": "For each test case, your program should output the player's name, as It appeared in the input, an\nequal sign and then their slugging percentage rounded to 3 decimal places, no spaces.\nMoreland=1.750\nAndrus=1.000\nChirinos=1.667\nOdor=1. 333\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 40,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

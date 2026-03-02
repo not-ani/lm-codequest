@@ -1,0 +1,58 @@
+           From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+
+Problem 167: Find the Missing Sensor
+Difficulty: Easy
+
+Author: Sowmya Chandrasekaran, Sunnyvale, California, United States
+
+Originally Published: Code Quest 2022
+
+Problem Background
+Any time anything is manufactured, it must be tested to ensure that all required parts are in place and
+in working order. This can include diagnostics of electronic components to ensure that they are able to
+receive input and provide output correctly. If any errors are detected, they must be fixed before the
+item is shipped to
+the manufacturing floor!
+
+Problem Description
+A materials engineer working at Lockheed Martin Aeronautics is testing flight sensors being installed
+on an F-35 fighter jet. T
+must respond with a number representing their unique ID. Unfortunately, the engineer has noticed a
+                                                                                   quickly identify
+the missing sensor.
+
+
+integer ID numbers for each sensor. Each number is unique and will range from 1 to the number of
+sensors the engineer expected to find (N). One of the numbers between 1 and N will be missing and
+must be reported to the engineer.
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+   •   A line containing a single positive integer, N, representing the expected number of sensors
+   •   A line containing a list of N-1 integers, separated by spaces and ranging from 1 to N inclusive,
+       representing the ID numbers of working sensors.
+
+
+
+
+                                                      © 2022 Lockheed Martin Corporation. All Rights Reserved.
+          From Lockheed Martin Code Quest Academy - https://lmcodequestacademy.com
+2
+9
+5 7 3 2 8 1 4 9
+10
+7 4 1 10 8 2 9 6 3
+
+Sample Output
+For each test case, your program must print a single line containing an integer representing the ID
+number of the missing sensor.
+6
+5
+
+
+
+
+                                                     © 2022 Lockheed Martin Corporation. All Rights Reserved.
+

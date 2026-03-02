@@ -1,0 +1,86 @@
+{
+  "problemId": 300,
+  "year": 2023,
+  "slug": "pennies-add-up",
+  "title": "Pennies Add Up",
+  "difficultyLevel": "2",
+  "points": 25,
+  "tags": [
+    "arrays",
+    "strings"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 86.89,
+  "tokenCount": 394,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "algebra-and-arithmetic",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 18,
+  "sampleOutputLines": 12,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "low",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 19,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Wrap-around behavior",
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "in the alphabet will be worth one cent more, up to a maximum of 26 cents. The letter after the one",
+    "o The value of the letter A, in cents. This value will be between 1 and 26, inclusive."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L3 tricky, score 9/15; legacy 2/4, 25 points) with tags [arrays, strings] and secondary signals in [Arrays And Indexing, Algebra And Arithmetic, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 18 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~19 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Wrap-around behavior; Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 201: Pennies Add Up",
+    "problem_background": "They say a picture is worth a thousand words, but what are words worth? Perhaps they're worth the\nsum of their letters, but then what Is each letter worth?\nYou may have received a school assignment once to find words that were worth one dollar (100 cents],\nwhere each letter in the word was worth a certain number of cents. It's surprisingly difficult, so let's\nwrite a computer program to handle the problem for us.",
+    "problem_description": "Your program will be given a list of words and the value of the letter A in cents. Each successive letter\nin the alphabet will be worth one cent more, up to a maximum of 26 cents. The letter after the one\nworth $0.26 will wrap back around to be worth a single cent. For example, if Ais worth 5 cents, B will\nbe worth 6 cents, C will be worth 7 cents, and so on; V will be worth 26 cents, and W will be worth 1\ncent.\nFor each word in the given list, you'll need to total up the values of the letters in that word to\ndetermine their value. If the word is worth exactly $1.00, it's a winner!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\ne Aline containing two positive integer values, separated by spaces:\no The value of the letter A, in cents. This value will be between 1 and 26, inclusive.\no W, the number of words listed for this test case\ne Whines, each containing a single word in uppercase letters\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n2\n14\nFIRST\nSECOND\nTHIRD\nPROBLEMS\n7 3\nWINNER\nCHICKEN\nDINNER",
+    "sample_output": "For each test case, your program must print one line for each word In the test case worth exactly\n$1.00, containing the following:\n\ne The word \"WINNER\"\n\ne Aspace\n\ne An integer showing the value of the letter A in cents\n\ne Acolon (:)\n\ne Aspace\n\ne The $1.00 word in uppercase letters\nWords should be printed in the order presented in the input.\nWINNER 1: PROBLEMS\nWINNER 7: DINNER\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 90,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

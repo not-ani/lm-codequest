@@ -1,0 +1,82 @@
+{
+  "problemId": 31,
+  "year": 2019,
+  "slug": "count-to-10",
+  "title": "Count to 10",
+  "difficultyLevel": "3",
+  "points": 65,
+  "tags": [
+    "binary"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 78.94,
+  "tokenCount": 251,
+  "primaryTopic": "cryptography-and-encoding",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation",
+    "sorting-and-ordering"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 5,
+  "sampleOutputLines": 12,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling"
+  ],
+  "constraintSignals": [
+    "binary numbers with at most that number of bits in numerical order.",
+    "numerical order. Include any leading zeros up to the required bit length."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Cryptography And Encoding problem (L2 standard, score 4/15; legacy 3/4, 65 points) with tags [binary] and secondary signals in [Algebra And Arithmetic, Data Management And Aggregation, Sorting And Ordering].",
+    "Input model: Multi-case input with leading test-count T. Parsing difficulty is low with 5 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 99: Count to 10",
+    "problem_background": "When testing software or hardware, it's considered a \"best practice\" to test every possible situation to\nprove that the code or device is stable under any condition it might come across. For example, if we\nhave a chip with eight LEDs, we might want to light up those LEDs in every combination to make sure\nthey function properly. This is essentially an 8-bit binary counter, displaying each number from 0 to\n255.",
+    "problem_description": "In this problem, you will need to generate test data for a binary counter like that described above. You\nwill be provided with the number of bits to use for your counter, and will need to generate a list of all\nbinary numbers with at most that number of bits in numerical order.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a single line with a\npositive integer, representing the number of bits to use.\n1\n3",
+    "sample_output": "For each test case, your program must output a list of binary numbers, ranging from 0 to the\nmaximum value with the indicated number of bits, inclusive. Numbers must be listed one per line, in\nnumerical order. Include any leading zeros up to the required bit length.\n00\ne001\n010\nQ11\n100\n101\n110\n111\n\n© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 4,
+  "difficultyScoreFinal": 4,
+  "difficultySortScore": 41,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 1,
+    "a": 1,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

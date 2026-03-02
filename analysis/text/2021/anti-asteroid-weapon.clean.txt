@@ -1,0 +1,60 @@
+- www.lmcodequestacademy.com
+
+Problem 136: Anti-Asteroid Weapon
+
+Problem Background
+
+cause severe damage to all life on the planet. To protect us from this threat, world governments have
+worked with Lockheed Martin to develop a top-secret asteroid-destroying weapon to obliterate the
+space rocks without a trace.
+
+news is that the asteroids are conveniently arriving in 20 minute intervals, so we should be able to
+shoot each one before it can impact us.
+
+Problem Description
+Your team needs to design a targeting algorithm to determine which of the asteroids needs to be shot
+first. The recharge delay on
+in the correct order. Shooting an asteroid in the wrong order might allow another one to hit the Earth
+while the weapon is recharging.
+
+NASA and the European Space Agency have been able to map the locations of each of the asteroids on
+a two-dimensional coordinate grid, with the Earth at the origin (0,0).
+incoming asteroids in order of increasing distance from Earth. To calculate the distance from the
+origin point, you can use this formula:
+
+ 𝑑 = √𝑥 2 + 𝑦 2
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include:
+
+ • A line containing a positive integer, A, representing the number of asteroids
+ • A lines containing two integers separated by spaces, representing the X and Y coordinates of
+ each incoming asteroid, respectively.
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+2
+3
+2 1
+1 1
+5 5
+4
+2 2
+1 7
+-1 0
+1 1
+
+Sample Output
+For each test case, your program must print one line for each incoming asteroid, containing the
+coordinates of the asteroid as presented in the input. Asteroids must be printed in order by increasing
+distance from Earth.
+1 1
+2 1
+5 5
+-1 0
+1 1
+2 2
+1 7
+
+ © 2021 Lockheed Martin Corporation. All Rights Reserved.

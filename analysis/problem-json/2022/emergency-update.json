@@ -1,0 +1,89 @@
+{
+  "problemId": 241,
+  "year": 2022,
+  "slug": "emergency-update",
+  "title": "Emergency Update",
+  "difficultyLevel": "3",
+  "points": 40,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 89.82,
+  "tokenCount": 451,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "sorting-and-ordering",
+    "dates-and-time",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "record-aggregation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map",
+    "sorted-array"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 25,
+  "sampleOutputLines": 7,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "need to be compared between the two versions. If either (or both) are different, the record needs to be"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 7/15; legacy 3/4, 40 points) with tags [data-management, lockheed-martin, resource-packet] and secondary signals in [Sorting And Ordering, Dates And Time, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 25 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Record Aggregation, Sorting Ordering using Array List, Hash Map, Sorted Array; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Wrong tie-break ordering relative to problem statement rules.",
+    "Edge-case checklist: Tie-breaking rules; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 171: Emergency Update",
+    "problem_background": "Each year, Lockheed Martin employees are encouraged to update their emergency contact\ninformation. This information is most often used to warn employees of facility closures due to severe\nweather or other extreme situations, but can also be used to alert employees to situations they may\nneed to be aware of when travelling, like transportation strikes or notices from local authorities.\n\nhave a record of the changes that were made. Audits of this sort are important to ensure that data is\ncorrect; if any data is incorrect, they help investigators track down the source of the errors. As the\n\n the work for us!",
+    "problem_description": "moved or gotten new phones, and needed to update their records. Additionally, some employees have\nleft or joined the company during the past year, and their records need to be deleted or created,\nrespectively. Your program will need to identify all of these changes and accurately report them.\n\nnames are unique (for the purposes of this problem)\n eft Lockheed Martin, and their record should be deleted.\n represents a new employee, whose record\nshould be created. When the same name appears in both files, the address and phone number will\nneed to be compared between the two versions. If either (or both) are different, the record needs to be\nupdated with the new information. If all the information for an employee is the same in both files, no\nchanges were made, and nothing needs to be reported.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\n • A line containing two positive integers separated by spaces, O and N, representing the number\n of old and new records, respectively.\n © 2022 Lockheed Martin Corporation. All Rights Reserved.\n • O\n values, separated by commas:\n o The employee - and lower-case letters and/or spaces.\n o -digit positive integer\n o - and lower-case letters,\n and/or spaces\n • N s the following\n values, separated by commas:\n o The employee - and lower-case letters and/or spaces.\n o -digit positive integer\n o - and lower-case letters,\n and/or spaces\n1\n3 3\nJohn Doe,1234567890,123 Anywhere Street\nJane Doe,9876543210,456 Somewhere Road\nBilly Bob Joe,1472583690,789 Nowhere Avenue\nJane Doe,9876543210,456 Somewhere Road\nJoe Bob Bill,9638520147,159 Over There Lane\nJohn Doe,1597538462,123 Anywhere Street",
+    "sample_output": "For each test case, your program must print a list of those employees who had records created,\nupdated, or deleted. One employee should be listed per line, in alphabetical order by name (as\npresented; first name first). Lines should be formatted as follows:\n\nBilly Bob Joe DELETED\nJoe Bob Bill CREATED\nJohn Doe UPDATED PHONE NUMBER\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 71,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 1,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

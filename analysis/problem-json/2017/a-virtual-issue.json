@@ -1,0 +1,93 @@
+{
+  "problemId": 1,
+  "year": 2017,
+  "slug": "a-virtual-issue",
+  "title": "A Virtual Issue",
+  "difficultyLevel": "3",
+  "points": 85,
+  "tags": [
+    "machine-learning"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 802,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "machine-learning-and-classification",
+    "dates-and-time"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 12,
+  "sampleOutputLines": 6,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 39,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Tie-breaking rules",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "Since your VR program would like to have at least 90 frames per second, the target time per frame is:",
+    "1. If the last frame was critical (greater than the high threshold], reduce the quality level by 2.",
+    "2. Otherwise, if the last frarne was greater than the extrapolate threshold, calculate the linear",
+    "of those two values is greater than the high threshold, reduce the quality level by 2.",
+    "3. Otherwise, if all three of the previous frames have values less than the low threshold, increase",
+    "o Aninteger ranging between 1 and 10 representing the current quality level."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L5 brutal, score 13/15; legacy 3/4, 85 points) with tags [machine-learning] and secondary signals in [Machine Learning And Classification, Dates And Time].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 12 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~39 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Tie-breaking rules; Cross-boundary transitions (day/month/year rollover); Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\n\nProblem 53: A Virtual Issue",
+    "problem_background": "Virtual Reality [VR] has exploded into the consumer market in recent years due to advances in\ntechnology and falling costs. Originally focused on gaming experiences, these VR headsets have\nrapidly expanded into many different industries where they are used throughout design, engineering\nand manufacturing activities. Your team is in charge of developing a Virtual Reality tool for engineers\ncreating satellites and spacecraft.",
+    "problem_description": "One of the biggest challenges in modern VR applications is maintaining high enough performance to\navoid reprojection. Reprojection is an algorithm for maintaining a responsive VR experience when\nperformance is low, but causes a number of undesired artifacts such as judder {which can cause\nmotion sickness). Due to the amount of data your VR application will be displaying, you've decided to\nimplement an adaptive quality algorithm to minimize reprojection.\nTypically, a VR application needs to generate 90 frames [images] per second to maintain a smooth\nexperience. This gives the system approximately 11.1 milliseconds maximum to process each frame.\nYou will be given the time [in milliseconds] that the system took to render each of the previous 3\nframes, and the current quality level. Your program should print the quality level to be used by the VR\napplication for the next frame.\nAdaptive Quality Algorithm:\nYour program will need to decide what to do based on the three previous frame processing times. You\nwill have the following four data points:\n\ne Frame 0 = Two frames ago (ms)\n\ne Frame 1= Frame Before Last (ms)\n\ne Frame 2 = Last Frame (ms)\n\ne Quality Level = Ranges from1to 10\nSince your VR program would like to have at least 90 frames per second, the target time per frame is:\n\nr iP Time ( )- 1000 (ms in 1 second)\nargetFrameTime (ms/frame = ——30Cframesy (frames)\nYour algorithm will also take into account the following threshold values:\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\ne LowThreshold = 70% xX TargetFrameTime\n\ne ExtrapolateThreshold = 85% x TargetFrameTime\n\ne HighThreshold = 90% xX TargetFrameTime\n\nYour program should implement the following quality algorithm:\n\n1. If the last frame was critical (greater than the high threshold], reduce the quality level by 2.\n\n2. Otherwise, if the last frarne was greater than the extrapolate threshold, calculate the linear\nextrapolation values for the two lines going through frame 2 [the first is frame 0 to frame 2, the\nsecond is frame 1 to frame 2}. The formula given below may be helpful to you. If the maximum\nof those two values is greater than the high threshold, reduce the quality level by 2.\n\n3. Otherwise, if all three of the previous frames have values less than the low threshold, increase\nthe quality level by 1.\n\n4. Otherwise, keep the quality level the same.\n\nX— Xy\nExtrapolated Value y = f(x) = y, +——— X (2. — y)\nX2— X14\nWhere (x1,y1) and (x2, yz) are the known frame time data points\nRegardless of the outcome of the algorithm above, the quality level cannot be set below 1 or above 10;\nit should be constrained to fit within those values.\nConsider the first example input below. If we consider the first data point to be time 0, the second to\nbe time 1, and the third to be time 2, then we can extrapolate the value for time 3 two different ways:\n\ne The first way, we use times 0 and 2 to predict that the value for time 3 would be 10.25.\n\ne The second way, we use times 1 and 2 to predict that the value for time 3 would be 10.3.\n\ne For our calculations, we use the larger value, which is 10.3. The graph below illustrates this\nprocess:\n\n10.3\n10.25\n10.2\n10.15\n10.1 :\n10.05 gt\n10 —\n9.95 ptt\n99 os\n9.85 a\n98 o\n0 1 2 3\nExample of Extrapolation Technique\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\n\ne Asingle line containing the following values, separated by spaces:\no Three positive decimal values representing the time it took to process each of the\nprevious three frames, earliest first. Times will have a precision of tenths of a\nmillisecond.\n\no Aninteger ranging between 1 and 10 representing the current quality level.\n4\n9.8 9.9 10.1 7\n6.9 7.8 6.5 3\n9.1 8.9 9.5 8\n7.6 7.3 7.7 5",
+    "sample_output": "For each set of inputs, output the new quality level the VR application should use.\n5\n3\n6\n6\n\n© 2017, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 13,
+  "difficultyScoreFinal": 13,
+  "difficultySortScore": 132,
+  "difficultyClassLevel": 5,
+  "difficultyClassLabel": "brutal",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 3
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

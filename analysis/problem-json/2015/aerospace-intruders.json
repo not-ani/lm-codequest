@@ -1,0 +1,91 @@
+{
+  "problemId": 4,
+  "year": 2015,
+  "slug": "aerospace-intruders",
+  "title": "Aerospace Intruders",
+  "difficultyLevel": "3",
+  "points": 25,
+  "tags": [
+    "lockheed-martin",
+    "sorting"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 87,
+  "tokenCount": 396,
+  "primaryTopic": "sorting-and-ordering",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "geometry-and-trigonometry",
+    "sports-and-game-logic"
+  ],
+  "algorithmPatterns": [
+    "grid-simulation",
+    "sorting-ordering"
+  ],
+  "dataStructures": [
+    "array-list",
+    "sorted-array",
+    "state-variables"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Multi-line structured output; preserve row/line boundaries exactly.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 29,
+  "sampleOutputLines": 20,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Incorrect state transition order causing subtle coordinate/state bugs",
+    "Wrong tie-break ordering relative to problem statement rules"
+  ],
+  "edgeCases": [
+    "Negative numbers/sign handling",
+    "Direction/state update order (turn vs move) correctness",
+    "Stable tie handling in sorted output"
+  ],
+  "constraintSignals": [
+    "<ShipName>_<Class>:<X>,<Y>",
+    "Destroyed Ship: <SHIPNAME> xLoc: <x>"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Sorting And Ordering problem (L3 tricky, score 9/15; legacy 3/4, 25 points) with tags [lockheed-martin, sorting] and secondary signals in [Algebra And Arithmetic, Geometry And Trigonometry, Sports And Game Logic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 29 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Grid Simulation, Sorting Ordering using Array List, Sorted Array, State Variables; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(n log n) due to sorting; avoid nested O(n^2) comparisons unless n is tiny. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Incorrect state transition order causing subtle coordinate/state bugs.",
+    "Edge-case checklist: Negative numbers/sign handling; Direction/state update order (turn vs move) correctness; Stable tie handling in sorted output.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 17: Aerospace Intruders elt —",
+    "problem_background": "You are patrolling national airspace in an F-22 Raptor and your radar indicates incoming alien robot\ninvaders. Your directive is to destroy each ship starting with the closest and ending with the furthest.",
+    "problem_description": "Each time you destroy one ship, all remaining ships advance closer to you, but at differing rates.\nClass-A ships advance 10 X-units, Class-B ships advance 20 X-units, and Class-C ships advance 30 X-\nunits.\n\nFor the purposes of this problem you are trying to protect the Y axis, so the closest ship is the one with\nthe lowest X coordinate. In the event of a tie, you should destroy the ship with the largest Y coordinate\nfirst. Negative X coordinates are fine — it just means the aliens have invaded your airspace!",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne A positive number N representing the ships to follow.\ne N lines, each containing a description of the alien ship in the following format.\n<ShipName>_<Class>:<X>,<Y>\nThe ship name and the class of the ship will be separated by an underscore. The class and the\nX coordinate will be separated by a colon. The X and Y coordinates will be separated by a\ncomma.\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n2\n3\nDOOM_A:123,1444\nTEST _B:12,145\nBOGEE_C:52,345\n13\nSHIP1_A:150,150\nSHIP2_B:200,150\nSHIP3_C:165, 130\nSHIP4_A:205,135\nSHIP5_B:155,105\nSHIP6_C:195,120\nSHIP7_A:140,50\nSHIP8_B:175, 70\nSHIP9_C:215, 70\nSHIP10_A:145,10\nSHIP11_B:160, 30\nSHIP12_C:185, 35\nSHIP13_C:225,20",
+    "sample_output": "Your program should output the data about the ships that it destroys in the order in which it destroys\nthem. The format for each output line should be:\nDestroyed Ship: <SHIPNAME> xLoc: <x>\nDestroyed Ship: TEST xLoc: 12\nDestroyed Ship: BOGEE xLoc: 22\nDestroyed Ship: DOOM xLoc: 103\nDestroyed Ship: SHIP7 xLoc: 140\nDestroyed Ship: SHIP3 xLoc: 135\nDestroyed Ship: SHIP5 xLoc: 115\nDestroyed Ship: SHIP12 xLoc: 95\nDestroyed Ship: SHIP6 xLoc: 75\nDestroyed Ship: SHIP11 xLoc: 6@\nDestroyed Ship: SHIP9 xLoc: 35\nDestroyed Ship: SHIP13 xLoc: 15\nDestroyed Ship: SHIP8 xLoc: 15\nDestroyed Ship: SHIP2 xLoc: 20\nDestroyed Ship: SHIP1@ xLoc: 45\nDestroyed Ship: SHIP1 xLoc: 40\nDestroyed Ship: SHIP4 xLoc: 85\n\n© 2015, 2020 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 9,
+  "difficultyScoreFinal": 9,
+  "difficultySortScore": 91,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 1
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

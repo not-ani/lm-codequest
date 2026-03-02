@@ -1,0 +1,89 @@
+{
+  "problemId": 43,
+  "year": 2019,
+  "slug": "evacuate",
+  "title": "Evacuate!",
+  "difficultyLevel": "4",
+  "points": 240,
+  "tags": [
+    "resource-packet"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.84,
+  "tokenCount": 578,
+  "primaryTopic": "simulation-and-state",
+  "secondaryTopics": [
+    "dates-and-time",
+    "strings-and-text-processing",
+    "algebra-and-arithmetic"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic",
+    "graph-search"
+  ],
+  "dataStructures": [
+    "array-list",
+    "graph-adjacency-list",
+    "queue-or-stack"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 49,
+  "sampleOutputLines": 35,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "high",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 56,
+  "complexityTarget": "Target O(V+E) traversal per test case, with linear memory in graph size.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic",
+    "Infinite loops or repeated work due to missing visited/stop guards"
+  ],
+  "edgeCases": [
+    "Empty input or empty strings",
+    "Cross-boundary transitions (day/month/year rollover)",
+    "Termination conditions and visited-state management"
+  ],
+  "constraintSignals": [
+    "• A total of H lines, each up to W characters long, containing the map of the building."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Simulation And State problem (L4 hard, score 12/15; legacy 4/4, 240 points) with tags [resource-packet] and secondary signals in [Dates And Time, Strings And Text Processing, Algebra And Arithmetic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 49 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic, Graph Search using Array List, Graph Adjacency List, Queue Or Stack; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Target O(V+E) traversal per test case, with linear memory in graph size. Estimated solve window is ~56 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Empty input or empty strings; Cross-boundary transitions (day/month/year rollover); Termination conditions and visited-state management.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 111: Evacuate!",
+    "problem_background": "orientation and are at your new\n\n Fortunately,\nyour coworkers help you get outside safely, and it was just a fire drill anyway, but the experience gives\nyou an idea. What if you had an app on your phone that could guide you to the nearest exit? You\npresent the idea to your manager, and they agree to start the project! (Quick note: This could happen!\nAsk us about Lock",
+    "problem_description": "Your program\noutside of the building from the given start position. While searching for the shortest path, you may\ntravel in any cardinal direction - up, down, left, or right. You may not move diagonally, nor through\nwalls. In the event that multiple paths are tied for the shortest length, take the path that exits closest\nto the top-left corner of the map. While the map will be rectangular (or square),\nmay not be.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\n • A line containing two integers separated by spaces:\n o The first integer represents the width of the map, W\n o The second integer represents the height of the map, H\n • A total of H lines, each up to W characters long, containing the map of the building.\n o A # (hashtag) character represents a wall of the building.\n o A space indicates an empty navigable hallway or room.\n o A lowercase letter o represents your start position within the building.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n o An uppercase letter X represents an exit from the building.\n o Lines may be shorter than W\n building and should have no bearing on your work. Remember not to print any trailing\n whitespace in your output.\n2\n10 10\n########X#\nX ## #\n##### #\n# # ## #\n# # # ## #\n#o# # # #\n### # ##\n#### ## X\nX ##\n######X###\n30 20\n##X###############\n## ####\n##### ## #### #\n# # ## # ### #\n# # ## # # ### #\n# ### # # #\n# # ## #######\n# ##### ## ###\n# ###### #\n##### #### # #\n# #### ##### #\n## ####### # #############\n## # ###### #\n# # ## # ########## #\n### # ## # ##### ## #\n# ### # # # # ##########\n# # ## #o##### #\n# ######## ################# #\n# # #\n##################X###########",
+    "sample_output": "For each test case, your program must output the original map of the building, with the shortest path\nmarked using periods (.) in place of the spaces presented above.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n########X#\nX ## #\n##### #\n#...# ## #\n#.#.# ## #\n#o#.# # #\n###.. # ##\n####.## X\nX ... ##\n######X###\n##X###############\n##....... ####\n##### ##.#### #\n# # ##.# ### #\n# # ##.# # ### #\n# ### # ...# #\n# # ##.#######\n# ##### ##.....###\n# ######. #\n##### ####.....# #\n# ####.##### #\n## #######.# #############\n## #.###### #\n# # ## #....... ########## #\n### # ## # #####.## #\n# ### # # #.....# ##########\n# # ## #o##### #\n# ######## ################# #\n# # #\n##################X###########\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 12,
+  "difficultyScoreFinal": 12,
+  "difficultySortScore": 122,
+  "difficultyClassLevel": 4,
+  "difficultyClassLabel": "hard",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 2,
+    "a": 2,
+    "s": 3,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

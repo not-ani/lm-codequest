@@ -1,0 +1,86 @@
+{
+  "problemId": 316,
+  "year": 2023,
+  "slug": "incoming",
+  "title": "Incoming!",
+  "difficultyLevel": "4",
+  "points": 80,
+  "tags": [
+    "machine-learning",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 1350,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "arrays-and-indexing",
+    "machine-learning-and-classification",
+    "simulation-and-state"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 10,
+  "sampleOutputLines": 55,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "high",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 52,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Zero-value handling",
+    "Tie-breaking rules"
+  ],
+  "constraintSignals": [
+    "program by calculating the largest contiguous subarray within the wave which adds up to the highest",
+    "sum. That is the largest subarray which has the highest total threat value, up to 15 drones. Once this",
+    "e Special Case 1:A group of less than 15 contiguous drones that have a higher threat value than",
+    "then you can shoot down less than 15 drones. This should only occur on"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L2 standard, score 5/15; legacy 4/4, 80 points) with tags [machine-learning, resource-packet] and secondary signals in [Arrays And Indexing, Machine Learning And Classification, Simulation And State].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 10 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~52 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Zero-value handling; Tie-breaking rules.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 217: Incoming!",
+    "problem_background": "Some applications are interested in finding the longest subarray of contiguous elements that contain\nthe largest sum. For example, if the elements of the array contain the number of rich metal resources\nin a mining deposit, a mining company would like to focus on the group of contiguous elements with\nthe largest sum of these rich metal resources.",
+    "problem_description": "You are located on a top-secret military base. You have received intelligence that an enemy force has\nlaunched multiple waves of attack drones, targeting your base. But the enemy does not know that the\nbase has defense technology capable of detecting and destroying the drones. The detection system\ncan not only detect the drones, but also calculate a threat level for each drone. Threat levels are\ndetermined based on the offensive and defensive capabilities of each drone. For example, some\ndrones may have machine guns, while others have rocket launchers. The threat level for each drone\nranges from 0 to 30, where 0 is a non-threat and 30 is the highest threat. The detection system has\ndetermined that each wave of drones have been launched in a contiguous horizontal straight-line\nformation, meaning that each drone is adjacent to one or two other drones.\nThe defense system is prepared to engage the drones, but the system Is only capable of destroying up\nto 15 contiguous drones per shot. The program for the defense system currently has no way of\ndetermining which 15 drones to shoot first. But the command team has hired you to optimize the\nprogram by calculating the largest contiguous subarray within the wave which adds up to the highest\nsum. That is the largest subarray which has the highest total threat value, up to 15 drones. Once this\nsubarray is found, the defense system will destroy the drones within the subarray, then the detection\nsystem will update the array of drones with the previous subarray removed. On the next shot the\nsystem will again detect and destroy the largest subarray with the highest threat total, and so on, until\nall drones within the wave are destroyed. This will be repeated for each incoming wave of drones.\nThere are two special cases which may arise that the command team has provided instructions for:\ne Special Case 1:A group of less than 15 contiguous drones that have a higher threat value than\nany group of 15 drones.\no This occurs when the highest threat subarray of drones has zero threat level drones on\nboth the left and right side.\no For example, if given this array of 16 drones: 08 16 11 25417 13 1417 2450 22 290\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n\n* The highest threat level subarray would be: 8 1611 25417131417 2450 22 29,\nbecause the 0 values at the ends do not add any value to the total threat. But even\nthough they are a non-threat, we still want to shoot thern down.\n\n* This subarray only has 14 drones. We want to shoot down 15. So, which zero\nshould we add to the subarray? Here is how you decide:\n\ne lf there are additional elements remaining on the left side of the subarray,\nappend those values to the shot, until you reach 15 drones.\n\ne lf there are no elements remaining on the left of the subarray, append\nelements on the right side of the subarray to the shot, until you reach 15\ndrones.\n\ne |f there are no remaining elements to append on the left and right side,\nthen you can shoot down less than 15 drones. This should only occur on\nthe final shot.\n\no This process may increase the total threat value if there are more zeros on the right of\nthe subarray, than on the left, or vice versa.\n\ne Special Case 2: Two or more groups of 15 contiguous drones that have the same threat value.\n\no This case should be considered after special case #1 has been accounted for.\n\no If there are multiple subarrays of 15 drones that have equal total threat value and have\nthe highest total threat value, we will shoot down the group of drones furthest from the\nleft side of the wave.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain an\ninteger representing the number of test cases. Each test case will contain:\n\ne Aline containing a positive integer N, representing the size of the wave.\n\ne Aline containing N integers separated by spaces, representing the threat levels of each drone\n\nin the wave\n\n2\n28\n@15 11 21119 8 11 29 5 24 23 15 29 12 @ 7 12 18 16 1 29 12 22 25 17 @\n30\n22 16 17 24 22 27 18 20 15 28 13 18 24 8 5 11 17 3 28 2 27 2612 75 4 28 10 @ 26",
+    "sample_output": "For each test case there will be a variable number of shots taken. For each shot, there will be eight\noutput lines with descriptive labels; see the sample output provided below for those labels. The eight\nlines will contain the following data, in order:\n\ne The wave number (X) and shot number (Y], in the format \"Wave #X --- Shot #Y\"\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\ne The current elements in the wave, in the order originally presented in the input, but omitting\nany drones that have already been shot down\n\ne The current size of the wave [the number of elements just printed on the previous line).\n\ne The total threat value of the wave.\n\ne The zero-based Indices of the first and last elements to be targeted by the current shot.\n\ne The elements that are being targeted, in the order originally presented in the input.\n\ne The number of elements in the targeted range.\n\ne The total threat value of the targeted range.\nInclude an additional blank line after each shot's report.\nDue to the length of the sample output, it is provided on the next page to avoid breaking across pages. Note\nthat some output may break across multiple lines due to its length; please download and consult the\nprovided sample output file to view the output accurately.\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 4 ===\nWave #1 --- Shot #1\nElements in wave: @ 15 11 21 119 8 11 29 5 24 23 15 29 12 @ 7 12 18 16 1 29 12\n22 25 17 @\nCurrent size of wave: 28\nTotal threat value of wave: 373\nTargeted range: Elements 11 to 25\nEliminated elements: 24 23 15 29 12 @ 7 12 18 16 1 29 12 22 25\nNumber of elements destroyed: 15\nTotal threat value eliminated: 245\nWave #1 --- Shot #2\nElements in wave: @ 1511 21119 8 11 29517280\nCurrent size of wave: 13\nTotal threat value of wave: 128\nTargeted range: Elements @ to 12\nEliminated elements: @15 11 211419 811295170\nNumber of elements destroyed: 13\nTotal threat value eliminated: 128\nWave #2 --- Shot #1\nElements in wave: 22 16 17 24 22 27 18 2@ 15 28 13 18 24 8 5 11 17 3 28 2 27 26\n12 75 4 28 10 @ 26\nCurrent size of wave: 30\nTotal threat value of wave: 483\nTargeted range: Elements @ to 14\nEliminated elements: 22 16 17 24 22 27 18 20 15 28 13 18 2485\nNumber of elements destroyed: 15\nTotal threat value eliminated: 277\nWave #2 --- Shot #2\nElements in wave: 11 17 3 28 2 27 26 12 75 4 28 10 © 26\nCurrent size of wave: 15\nTotal threat value of wave: 206\nTargeted range: Elements @ to 14\nEliminated elements: 11 17 3 28 2 27 26 12 75 4 28 10 @ 26\nNumber of elements destroyed: 15\nTotal threat value eliminated: 206\n\n© 2023 Lockheed Martin Corporation. All Rights Reserved",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "4",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 5,
+  "difficultyScoreFinal": 5,
+  "difficultySortScore": 50,
+  "difficultyClassLevel": 2,
+  "difficultyClassLabel": "standard",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 1,
+    "e": 2
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

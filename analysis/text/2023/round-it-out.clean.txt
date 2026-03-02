@@ -1,0 +1,82 @@
+=== PAGE 1 ===
+Problem 214: Round It Out
+Problem Background
+Numbers can be extremely precise, but very often we don't really need them to be that precise. For
+example, when working with money, we only need two decimal places, since no currency uses
+denominations less than one hundredth of its main unit. If a number is excessively precise, we need to
+"round" it to a less precise number. However, there are a large number of ways to round numbers,
+and how you do the rounding makes a very big difference.
+You most likely learned the "half up" rounding method in school. In this rounding method, numbers
+are rounded to the nearest value of the desired precision. For example, if rounding to whole numbers,
+0.2 rounds down to 0; 0.8 rounds up to 1. However, 0.5 is the midpoint between 0 and 1; with the "half
+up" method, the halfway point will round up, to 1. Note that whenever we say "round up" we really
+mean "round away from 0;" -0.5 rounds to -1, even though this number has a lesser value. Remember
+to pay attention to more precise values; 0.500000000001 rounds up to 1.
+Other rounding methods follow different rules. For this problem, you'll need to appropriately apply
+those rules to a variety of situations.
+Problem Description
+Please note that this problem will ask you to round numbers in multiple ways. This problem
+overrules the general guidelines for rounding numbers provided in the Reference Materials.
+You will need to write a program that Is able to implement the various rounding rules listed below to
+round provided numbers to a specific number of decimal places.
+e Half Up [HU] - Round numbers to the nearest value of the desired precision. 5 rounds away
+from zero.
+e Half Down (HD] - Round numbers to the nearest value of the desired precision. 5 rounds
+towards zero.
+e Up (U] - Round all numbers to the next value of the desired precision, moving away from zero.
+e Down (D) - Round all numbers to the next value of the desired precision, moving towards zero.
+e Half Even (HE) - Round numbers to the nearest value of the desired precision. 5 rounds to the
+value that is evenly divisible by 2.
+e Half Odd (HO] - Round numbers to the nearest value of the desired precision. 5 rounds to the
+value that is not evenly divisible by 2.
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+For example, if we are rounding the following numbers to one decimal place, the results with each
+rounding method would be:
+a |. 1.2 1.3 1.2 1.2 1.2
+Ps 1: 13 13 1.2 13 1.3
+a |: 13 14 13 13 1.3
+eens 14 14 1.3 14 1.4
+a |: 1.2 13 1.2 1.2 1.3
+ae 13 1.4 13 1.4 1.3
+| CR "1.2 -1.3 "1.2 "1.2 -1.3
+ae - -1.3 "1.4 -1.3 "1.4 -1.3
+Again, the examples above are for rounding to one (1) decimal place. Rounding to zero (0) decimal
+places means rounding to an integer. Rounding to -1 decimal places means rounding to a multiple of
+ten.
+Sample Input
+The first line of your program's input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include a single line with
+the following information, separated by spaces:
+e Adecimal number, X
+e Aone- or two-character code Indicating the rounding method to be used:
+o HU =Half Up
+o HD = Half Down
+o U=Up
+o D=Down
+o HE = Half Even
+o HO = Half Odd
+e An integer, P, indicating the number of decimal places to which X should be rounded
+© 2023 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 3 ===
+6
+1.23 HU 1
+1.23 HO 1
+1.23 HD 1
+5.0 U -1
+5.0 HE -1
+-4.205 D 2
+Sample Output
+For each test case, your program must round X to P decimal places using the indicated method and
+print a single line containing the resulting number. The decimal point should only be printed when
+needed. Trailing zeroes that occur after the decimal point should not be printed.
+1.2
+1.2
+1.2
+10
+2)
+-4.2
+
+© 2023 Lockheed Martin Corporation. All Rights Reserved.

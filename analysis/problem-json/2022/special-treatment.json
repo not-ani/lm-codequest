@@ -1,0 +1,83 @@
+{
+  "problemId": 235,
+  "year": 2022,
+  "slug": "special-treatment",
+  "title": "Special Treatment",
+  "difficultyLevel": "2",
+  "points": 15,
+  "tags": [
+    "lockheed-martin",
+    "resource-packet",
+    "strings"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 79,
+  "tokenCount": 252,
+  "primaryTopic": "strings-and-text-processing",
+  "secondaryTopics": [
+    "simulation-and-state",
+    "algebra-and-arithmetic",
+    "data-management-and-aggregation"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 7,
+  "sampleOutputLines": 5,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "low",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 15,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Strings And Text Processing problem (L1 quick-win, score 1/15; legacy 2/4, 15 points) with tags [lockheed-martin, resource-packet, strings] and secondary signals in [Simulation And State, Algebra And Arithmetic, Data Management And Aggregation].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is low with 7 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~15 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "Problem 165: Special Treatment",
+    "problem_background": "Special characters - generally speaking, any character other than a letter, number, or space - can\noften cause problems in software applications. A string of text with a quote inside of it may be\ninterpreted incorrectly. A backslash in front of a letter could prevent that letter from being read as a\nletter. In extreme cases, special characters could be used to inject new code into an application,\nallowing hackers to steal data, or worse! Proper handling of special characters is therefore a major\nconcern for software companies, including Lockheed Martin.\n\nthe trash.",
+    "problem_description": "Your program will need to read in several lines of text containing a mix of c\nremove any character from the string that is neither a letter, number, or space, and print all of the\nletters, numbers, and spaces that remain.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include a line of text to be\nprocessed, which may contain any printable ASCII character.\n3\nThis \"is\" amazing!\nCan't you - yes, you - remove all the special characters?\nAnything /not/ a letter, numb3r, or _space_ should go.",
+    "sample_output": "For each test case, your program must print the line of text with all special characters removed.\nThis is amazing\nCant you yes you remove all the special characters\nAnything not a letter numb3r or space should go\n\n © 2022 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "2",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 1,
+  "difficultyScoreFinal": 1,
+  "difficultySortScore": 10,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 1,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

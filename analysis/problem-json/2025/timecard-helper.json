@@ -1,0 +1,87 @@
+{
+  "problemId": 376,
+  "year": 2025,
+  "slug": "timecard-helper",
+  "title": "Timecard Helper",
+  "difficultyLevel": "3",
+  "points": 70,
+  "tags": [
+    "data-management",
+    "lockheed-martin",
+    "resource-packet"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 629,
+  "primaryTopic": "data-management-and-aggregation",
+  "secondaryTopics": [
+    "dates-and-time",
+    "algebra-and-arithmetic",
+    "strings-and-text-processing"
+  ],
+  "algorithmPatterns": [
+    "date-time-arithmetic"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 48,
+  "sampleOutputLines": 19,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Keep runtime linear in the number of commands/events; model state transitions explicitly.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "bounce back and forth between different efforts all day.",
+    "employee spent on each task. Sometimes, employees bounce back and forth between tasks, So you",
+    "will appear in this list at most one time."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Data Management And Aggregation problem (L3 tricky, score 7/15; legacy 3/4, 70 points) with tags [data-management, lockheed-martin, resource-packet] and secondary signals in [Dates And Time, Algebra And Arithmetic, Strings And Text Processing].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 48 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Date Time Arithmetic using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Keep runtime linear in the number of commands/events; model state transitions explicitly. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 261: Timecard Helper",
+    "problem_background": "At Lockheed Martin, we take great pride in doing what's right. A large part of that involves accurately\naccounting for the time we spend working each day so that we can accurately bill our customers. As\npart of an agile development team, you'll most likely have multiple tasks assigned to you on any given\nday. On top of that, you may also have to help out other members of your team with what they're\nworking on. Keeping track of how much time you spend on each task can get a little tricky when you\nbounce back and forth between different efforts all day.",
+    "problem_description": "For this problem, you've been tasked with making an application to help employees keep track of the\nhours they've worked on given tasks and summarize that information in a format they can easily enter\ninto their timecards at the end of each day.\nYou will be provided with a list of task names and their associated charge codes, a 7-digit number that\nis entered on their time cards. The next input will be a list of task descriptions and how long an\nemployee spent on each task. Sometimes, employees bounce back and forth between tasks, So you\nmay see the same task multiple times. Also, some tasks may use the same charge number.",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include:\n\ne Aline containing two positive integers, separated by a space:\n\no T, representing the number of tasks an employee might be working on, and\no E, representing the number of times an employee actually worked on a task\n\ne T lines, each containing the name of a task [containing upper- and lower-case letters and\nspaces], a colon [:], and the task's associated charge number [a seven-digit number). Each task\nwill appear in this list at most one time.\n\ne E lines, each containing the name of a task (from the list provided previously], a colon (:], anda\npositive number representing the number of hours spent working on that task. A task may\nappear in this list multiple times.\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===\n3\n65\nCode App:5944@35\nWrite Documentation:9556458\nAttend Design Review: 7653329\nDeploy To Production:5499311\nAttend Planning: 6214339\nWrite Test Procedure: 3270799\nCode App:2.0\nAttend Planning:2.0\nDeploy To Production:4.5\nAttend Planning:2.6\nWrite Documentation:5.7\n3 10\nWrite Test Procedure: 9543441\nAttend Planning: 9066150\nWrite Unit Tests:9589130\nAttend Planning:3.7\nAttend Planning:0.6\nWrite Unit Tests:5.9\nWrite Unit Tests:4.9\nWrite Test Procedure:1.7\nAttend Planning:5.6\nWrite Unit Tests:@.9\nWrite Unit Tests:2.8\nWrite Test Procedure:4.0\nAttend Planning:5.2\n34\nDeploy To Production: 8871036\nAttend Planning: 2787693\nAttend Design Review: 4174936\nAttend Design Review:3.3\nDeploy To Production:4.9\nAttend Design Review:1.6\nDeploy To Production:1.1",
+    "sample_output": "For each test case, your program must print output reflecting what the employee should enter into\ntheir timecard.\nIf the total time worked does not exceed 24 hours, print one line for each of the employee's charge\nnumbers, in increasing numeric order. Each line must contain the charge number, a colon [:], and the\ntotal time worked on tasks using that charge number. Print a single decimal place for the hours\nworked on each charge number\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\nHowever, if the total number of hours worked by the employee exceeds the number of hours in a day,\nprint a single line containing the word \"Error\". In a case where an error occurs, do not print any lines\nof charge hours.\n5499311:4.5\n5944035:2.0\n6214339:4.6\n9556458:5.7\nError\n4174936:4.9\n8871036:6.0\n\n© 2025 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 7,
+  "difficultyScoreFinal": 7,
+  "difficultySortScore": 70,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 0,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

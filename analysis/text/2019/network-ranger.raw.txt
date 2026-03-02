@@ -1,0 +1,79 @@
+=== PAGE 1 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Problem 107: Network Ranger
+Difficulty: Hard
+Author: Brett Reynolds, Orlando, Florida, United States
+Originally Published: Code Quest 2019
+Problem Background
+How is the internet like the post office? They both use addresses!
+Computers and other devices that connect to the internet are assigned an Internet Protocol [IP]
+address when they connect. While a newer format is available, most systems still use the |Pv4 format
+for these addresses. In this format, an IP address consists of four numbers, separated by periods.
+Each number can range from 0 to 255. For example, the address 127.0.0.1 always represents your own
+computer [the “localhost”).
+As with any other piece of data, your computer stores these addresses in a binary format. Each
+number in the address is represented by an eight-bit binary string of 0’s and 1's; these strings are
+concatenated with each other to form the full address. For example, the IP address 166.23.250.209 is
+converted as:
+
+iol ifojo}i}tfofofofolr fol fafa} fifafifi fo} +fo}+]+fo}1fojofofy |
+Just like mailing addresses can be grouped by a ZIP code or postal code, IP addresses can be grouped
+by blocks. Internet companies can reserve these blocks to use in assigning IP addresses to their
+customers, through a system called Classless Inter-Domain Routing (CIDR). A CIDR block is defined
+by writing an IP address followed by a slash and the number of bits that match between all members
+of the block [on the left side of each address]. For example, the IP addresses 192.168.0.0 and
+192.168.108.68 are represented as the following binary numbers:
+
+SO
+
+FT Loo TaoTa] ToT Poy [ola] o o[oToToToyoToTo[opoyoyo oyoyoya|
+
+[| 1 |o]o}oyolo}o) : Jo] + {0} : [oloyoyo] +]: fol: |: folayo) + fofojoyayay +
+The first 17 bits of both addresses are the same, so these addresses are part of the 192.168.0.0/17
+block (any further matches after the first mismatch aren't counted). This could also be written as the
+192.168.108.65/17 block, but the convention is to use the first [smallest] address in a block when
+writing it out in this manner.
+
+© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+
+=== PAGE 2 ===
+From Lockheed Martin Code Quest™ Academy - www.lmcodequestacademy.com
+
+Blocks can be any size from /0 to /32. A/32 block would require that all 32 bits match; this represents
+a single address. A/O block wouldn't require that any bits match; this represents the entire internet!
+For this problem, you are working with the FBI's cyber crimes division to track down a ring of internet
+scammers using ransomware to attack innocent people. You've been able to track down a list of IP
+addresses used by the scammers. The FBI wants to get a search warrant to figure out who Is behind
+these IP addresses, but a judge won't issue the warrant unless you can identify the smallest possible
+range that covers all of those addresses.
+Problem Description
+Your program will be given a list of IPv4 addresses and must identify the smallest CIDR block that
+contains every address. Each CIDR block should be written using the first [smallest] address within
+the block; that is, 192.168.0.0/16 may be an acceptable answer, but 192.168.0.1/16 is not.
+Sample Input
+The first line of your program’s input, received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include the following lines
+of input:
+
+e Aline containing a single positive integer, X, indicating the number of IP addresses used In this
+
+test case
+
+e Xlines, each containing a single |Pv4 address
+2
+2
+192.168.0.0
+192.168.255.255
+4
+32.73.94.16
+32.73.89.172
+32.73.95.210
+32.73.92.82
+Sample Output
+For each test case, your program must output the smallest CIDR range that contains every listed IP
+address, using the format described above.
+192.168.0.0/16
+32.73.88.0/21
+
+© 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

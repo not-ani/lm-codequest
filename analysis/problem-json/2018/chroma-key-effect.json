@@ -1,0 +1,82 @@
+{
+  "problemId": 24,
+  "year": 2018,
+  "slug": "chroma-key-effect",
+  "title": "Chroma Key Effect",
+  "difficultyLevel": "3",
+  "points": 60,
+  "tags": [
+    "algebra"
+  ],
+  "extractionMethod": "ocr_tesseract",
+  "extractionQualityScore": 95,
+  "tokenCount": 637,
+  "primaryTopic": "algebra-and-arithmetic",
+  "secondaryTopics": [
+    "geometry-and-trigonometry",
+    "simulation-and-state",
+    "cryptography-and-encoding"
+  ],
+  "algorithmPatterns": [
+    "direct-implementation"
+  ],
+  "dataStructures": [
+    "array-list"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 4,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "low",
+  "implementationDifficulty": "medium",
+  "debugRisk": "low",
+  "estimatedSolveMinutes": 31,
+  "complexityTarget": "Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases"
+  ],
+  "edgeCases": [
+    "Minimum/maximum input sizes and off-by-one boundaries"
+  ],
+  "constraintSignals": [
+    "between two points in this RGB space is less than or equal to the tolerance, than the colors are",
+    "Hint - The formula for the distance between two points will be helpful here!"
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Algebra And Arithmetic problem (L1 quick-win, score 2/15; legacy 3/4, 60 points) with tags [algebra] and secondary signals in [Geometry And Trigonometry, Simulation And State, Cryptography And Encoding].",
+    "Input model: Multi-case input with leading test-count T. Parsing difficulty is low with 4 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Direct Implementation using Array List; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Linear or near-linear passes should be sufficient if parsing and bookkeeping are clean. Estimated solve window is ~31 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases.",
+    "Edge-case checklist: Minimum/maximum input sizes and off-by-one boundaries.",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: low, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "=== PAGE 1 ===\nProblem 80: Chroma Key Effect",
+    "problem_background": "In computer graphics, images on your screen are made up of small dots called pixels. Each of these\npixels gets its color as a combination of primary colors such as Red + Green + Blue [RGB] or Cyan +\nMagenta + Yellow + Black (CMYK).\neee\n160R 70G 200 B\nThis might be hard to see if your copy is black and white. Red + green + blue = purple.\nOne common post-processing effect, used throughout the entire video industry from movies to\nweather, YouTube videos, live streams and more, Is the application of a Chroma Key. Commonly\ncalled color keying or green screen effects, this process allows the video producer to replace part of a\nlive video feed with an image from another video source using a colored background as a mask.\n© Green Chroma Key\n(0 Red, 176 Green, 80 Blue)\n+ = Ae\niF ot i\" = : e ep\nForeground Background\nThe image on the left has a green background, and the terrain is brown. The terrain replaces the\ngreen.\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 2 ===",
+    "problem_description": "You've been tasked with writing software to implement chroma keying. Your application will be given\nthe color of the chroma key [all colors are provided in RGB with values ranging from 0 to 255\n[inclusive]) and a tolerance level for how \"close\" a color needs to be to the chroma key to be replaced.\nYour application will be responsible for either returning the pixel color of the foreground or the pixel\ncolor of the background depending upon the chroma key and tolerance values.\nWhen determining whether the color is \"close\" enough to the chroma key, it can be helpful to consider\nthe RGB values in a cartesian coordinate system, much like a point (x, y, z) in 3D space. If the distance\nbetween two points in this RGB space is less than or equal to the tolerance, than the colors are\nconsidered \"close\" and the color should be replaced by the background color.\nRed (R)\n@, Color (R,G,B) Blue (B)\n\"e \"\"@ Chroma Key (R,G,B)\nGreen (G)\n~ id)\nan\nI\nHint - The formula for the distance between two points will be helpful here!\nA= (x1,y1, 21)\nB = (x2,y2,22)\nDistance from A to B = \\/ (x2 — x1)? + (y2 — y1)? + (22 — 21)?",
+    "input": "",
+    "output": "",
+    "sample_input": "The first line of your program's input, received from the standard input channel, will contain a positive\ninteger representing the number of test cases. Each test case will include:\ne Asingle line containing 10 integers separated by spaces in the format:\nCr Cg Cb T Fr Fg Fb Br Bg Bb.",
+    "sample_output": "For each test case, your program should output one line which contains three integers representing\nthe Red, Green & Blue components of the resulting pixel.\nOr Og Ob\nWhere Or, Og, Ob are the Red, Green and Blue values of the pixel result.\n132 101 76\n12 184 90\n10@ 95 93\n\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": "e Cr, Cg, Cb are the Red, Green and Blue values of the chroma key.\n© 2018, 2020 Lockheed Martin Corporation. All Rights Reserved.\n\n=== PAGE 3 ===\n\ne T is the tolerance of the chroma key.\n\ne Fr, Fg, Fb are the Red, Green and Blue values of the foreground pixel.\n\ne Br, Bg, Bb are the Red, Green and Blue values of the background pixel.\nPlease Note - All values are integers ranging from 0 to 255 [inclusive].\n3\n@ 176 80 30 12 184 90 132 101 76\n@ 176 80 10 12 184 90 132 101 76\n@ 176 80 30 100 95 93 147 113 87"
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 2,
+  "difficultyScoreFinal": 2,
+  "difficultySortScore": 20,
+  "difficultyClassLevel": 1,
+  "difficultyClassLabel": "quick-win",
+  "difficultyDimensions": {
+    "p": 2,
+    "d": 0,
+    "a": 0,
+    "s": 0,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}

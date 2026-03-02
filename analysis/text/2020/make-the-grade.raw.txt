@@ -1,0 +1,67 @@
+                                                            - www.lmcodequestacademy.com
+
+Problem 4: Make The Grade
+Difficulty: Medium
+
+Author: Brett Reynolds, Orlando, Florida, United States
+
+Problem Background
+                                                       test. Even if you have no idea what the answer is,
+
+                                                                                                      rth
+extra
+
+Problem Description
+Your program will be given the list of correct answers to a multiple-choice test (no cheating!) followed
+
+comparing their answers against the correct answers. Each question is worth an equal number of
+points. Since this is a multiple-choice test, the answer to each question will be represented by an
+                                                                                         rint their final
+score as a percentage along with their letter grade, as follows:
+
+   •    A - 90% <= Grade
+   •    B - 80% <= Grade < 90%
+   •    C - 70% <= Grade < 80%
+   •    D - 60% <= Grade < 70%
+   •    F - Grade < 60%
+
+Sample Input
+                                     received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include the following:
+
+   •    A line containing two values, separated by spaces:
+            o A positive integer, X, representing the number of students in the class
+            o A string of uppercase letters (including A, B, C, and/or D), representing the correct
+                answers to the test. Each character represents a different question.
+   •    X lines, containing two values, separated by spaces:
+            o A string of characters, representing the stu
+                spaces.
+            o
+                answers to the test. This string will contain the same number of characters as the
+                answer key.
+
+
+                       © 2020 Lockheed Martin Corporation. All Rights Reserved.
+                                                         - www.lmcodequestacademy.com
+1
+3 ABCDDCBA
+Bob ABCDDDDD
+Sarah ABCDDCCC
+Kris AACDDCBA
+
+Sample Output
+For each test case, your program must print one line for each student in the order presented,
+containing the following information, separated by spaces:
+
+   •   The stud
+   •                                   tage rounded to one decimal point (include any trailing zeroes)
+   •
+Bob 62.5% D
+Sarah 75.0% C
+Kris 87.5% B
+
+
+
+
+                     © 2020 Lockheed Martin Corporation. All Rights Reserved.
+

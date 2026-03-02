@@ -1,0 +1,114 @@
+- www.lmcodequestacademy.com
+
+Problem 111: Evacuate!
+
+Problem Background
+
+ orientation and are at your new
+
+ Fortunately,
+your coworkers help you get outside safely, and it was just a fire drill anyway, but the experience gives
+you an idea. What if you had an app on your phone that could guide you to the nearest exit? You
+present the idea to your manager, and they agree to start the project! (Quick note: This could happen!
+Ask us about Lock
+
+Problem Description
+Your program
+outside of the building from the given start position. While searching for the shortest path, you may
+travel in any cardinal direction - up, down, left, or right. You may not move diagonally, nor through
+walls. In the event that multiple paths are tied for the shortest length, take the path that exits closest
+to the top-left corner of the map. While the map will be rectangular (or square),
+may not be.
+
+Sample Input
+ received from the standard input channel, will contain a
+positive integer representing the number of test cases. Each test case will include the following lines
+of input:
+
+ • A line containing two integers separated by spaces:
+ o The first integer represents the width of the map, W
+ o The second integer represents the height of the map, H
+ • A total of H lines, each up to W characters long, containing the map of the building.
+ o A # (hashtag) character represents a wall of the building.
+ o A space indicates an empty navigable hallway or room.
+ o A lowercase letter o represents your start position within the building.
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+
+ o An uppercase letter X represents an exit from the building.
+ o Lines may be shorter than W
+ building and should have no bearing on your work. Remember not to print any trailing
+ whitespace in your output.
+2
+10 10
+########X#
+X ## #
+##### #
+# # ## #
+# # # ## #
+#o# # # #
+### # ##
+#### ## X
+X ##
+######X###
+30 20
+##X###############
+## ####
+##### ## #### #
+# # ## # ### #
+# # ## # # ### #
+# ### # # #
+# # ## #######
+# ##### ## ###
+# ###### #
+##### #### # #
+# #### ##### #
+## ####### # #############
+## # ###### #
+# # ## # ########## #
+### # ## # ##### ## #
+# ### # # # # ##########
+# # ## #o##### #
+# ######## ################# #
+# # #
+##################X###########
+
+Sample Output
+For each test case, your program must output the original map of the building, with the shortest path
+marked using periods (.) in place of the spaces presented above.
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.
+ - www.lmcodequestacademy.com
+########X#
+X ## #
+##### #
+#...# ## #
+#.#.# ## #
+#o#.# # #
+###.. # ##
+####.## X
+X ... ##
+######X###
+##X###############
+##....... ####
+##### ##.#### #
+# # ##.# ### #
+# # ##.# # ### #
+# ### # ...# #
+# # ##.#######
+# ##### ##.....###
+# ######. #
+##### ####.....# #
+# ####.##### #
+## #######.# #############
+## #.###### #
+# # ## #....... ########## #
+### # ## # #####.## #
+# ### # # #.....# ##########
+# # ## #o##### #
+# ######## ################# #
+# # #
+##################X###########
+
+ © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.

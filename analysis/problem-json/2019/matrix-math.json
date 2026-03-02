@@ -1,0 +1,86 @@
+{
+  "problemId": 79,
+  "year": 2019,
+  "slug": "matrix-math",
+  "title": "Matrix Math",
+  "difficultyLevel": "3",
+  "points": 150,
+  "tags": [
+    "arrays"
+  ],
+  "extractionMethod": "pdftotext",
+  "extractionQualityScore": 94.36,
+  "tokenCount": 892,
+  "primaryTopic": "arrays-and-indexing",
+  "secondaryTopics": [
+    "algebra-and-arithmetic",
+    "cryptography-and-encoding",
+    "sports-and-game-logic"
+  ],
+  "algorithmPatterns": [
+    "binary-bit-logic",
+    "date-time-arithmetic",
+    "record-aggregation"
+  ],
+  "dataStructures": [
+    "array-list",
+    "hash-map"
+  ],
+  "inputPattern": "Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure.",
+  "outputPattern": "Per-test-case output, usually one line per case in strict order.",
+  "hasMultipleTestcases": true,
+  "sampleInputLines": 28,
+  "sampleOutputLines": 8,
+  "parsingDifficulty": "medium",
+  "implementationDifficulty": "medium",
+  "debugRisk": "medium",
+  "estimatedSolveMinutes": 35,
+  "complexityTarget": "Prefer one-pass O(n) aggregation with hash maps and stable output formatting.",
+  "pitfalls": [
+    "Forgetting to reset per-case state between test cases",
+    "Input parsing drift due to mixed delimiters or variable line shapes",
+    "Boundary rollover bugs for date/time arithmetic"
+  ],
+  "edgeCases": [
+    "Cross-boundary transitions (day/month/year rollover)"
+  ],
+  "constraintSignals": [
+    "Multiple test cases indicate linear-per-case runtime expectations."
+  ],
+  "confidence": 0.99,
+  "bullets": [
+    "Core objective: this is primarily a Arrays And Indexing problem (L3 tricky, score 8/15; legacy 3/4, 150 points) with tags [arrays] and secondary signals in [Algebra And Arithmetic, Cryptography And Encoding, Sports And Game Logic].",
+    "Input model: Multi-case input with leading test-count T. Sample suggests multi-line records with repeated structure. Parsing difficulty is medium with 28 non-empty sample-input lines and multiple-testcase=true.",
+    "Recommended approach: implement Binary Bit Logic, Date Time Arithmetic, Record Aggregation using Array List, Hash Map; isolate parsing, core logic, and formatting into separate steps so debugging stays local.",
+    "Complexity target: Prefer one-pass O(n) aggregation with hash maps and stable output formatting. Estimated solve window is ~35 minutes under contest pressure.",
+    "Primary failure modes: Forgetting to reset per-case state between test cases; Input parsing drift due to mixed delimiters or variable line shapes; Boundary rollover bugs for date/time arithmetic.",
+    "Edge-case checklist: Cross-boundary transitions (day/month/year rollover).",
+    "Contest tactic: write a minimal parser harness first, verify with sample I/O, then run custom boundary tests before final submission (debug risk: medium, confidence: 0.99)."
+  ],
+  "sections": {
+    "preface": "- www.lmcodequestacademy.com\n\nProblem 124: Matrix Math",
+    "problem_background": "3-dimensional graphics are used in almost every video game. As your character runs across the\nbattlefield or you look around to get a better view of the level, your game console or computer is\n\n- the camera - is cru\n\nmatrix.\n\nA matrix is a table of numbers that allows us to represent multi-dimensional values. A computer using\na matrix for graphics rendering will frequently alter the values within a matrix to represent motion or\nrotation of the camera or an object in view. Most often, it will multiply a matrix by a vector (a small\nmatrix with trigonometric values) to determine this new location.",
+    "problem_description": "You will need to write a program that can multiply matrices together. Matrix multiplication is a bit\nmore complicated than multiplying two numbers - for one thing, not every pair of matrices can be\nmultiplied.\n\nTo multiply two matrices, the first matrix must have the same number of columns as the second\nmatrix has rows. See below:\n 1 2\n 1 2 3 4\n 𝐀 = [3 4] 𝐁 = [ ]\n 5 6 7 8\n 5 6\nMatrix A is a 3x2 matrix; three rows and two columns. Matrix B is a 2x4 matrix; two rows and four\ncolumns. The number of columns in A equals the number of rows in B - 2 - so we can multiply matrix\nA by matrix B to create a new, larger matrix C. C will have the same number of rows as A and the\nsame number of columns as B.\n\nHow does this happen? Each value in the product matrix is calculated by multiplying each value in a\nsingle column of A by the corresponding value in a row of B, then adding those products together. This\nis why the numbers of rows and columns in A and B is important - each value needs to be matched up\nto a value in the other matrix.\n\nTo put things another way, consider this formula. When calculating the matrix product AB = C\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n\n • A is an n x m matrix (n rows and m columns),\n • B is an m x p matrix (m rows and p columns),\n • C is an n x p matrix (n rows and p columns),\n • x is the row of the value being calculated, and\n • y is the column of the value being calculated:\n 𝐂𝑥,𝑦 = 𝐀 𝑥,1 ∗ 𝐁1,𝑦 + 𝐀 𝑥,2 ∗ 𝐁2,𝑦 + ⋯ + 𝐀 𝑥,𝑝 ∗ 𝐁𝑛,𝑦\n\n A and B matrices above.\n 1 2 3 4\n [ ]\n 5 6 7 8\n ↓\n 1 2 (1 ∗ 1) + (2 ∗ 5) (1 ∗ 2) + (2 ∗ 6) (1 ∗ 3) + (2 ∗ 7) (1 ∗ 4) + (2 ∗ 8)\n [3 4] → [(3 ∗ 1) + (4 ∗ 5) (3 ∗ 2) + (4 ∗ 6) (3 ∗ 3) + (4 ∗ 7) (3 ∗ 4) + (4 ∗ 8)]\n 5 6 (5 ∗ 1) + (6 ∗ 5) (5 ∗ 2) + (6 ∗ 6) (5 ∗ 3) + (6 ∗ 7) (5 ∗ 4) + (6 ∗ 8)\n =\n 11 14 17 20\n [23 30 37 44]\n 35 46 57 68\nAs you can see, to get each value in the result matrix C, you multiply the first value in that row of A by\nthe first value in that column of B, then multiply the second value in A B\ncolumn. Adding these products together gets you the result for that value.\n\nNote, however, that matrix multiplication is not commutative; the order in which you multiply matrices\nmatters. While AB=C, BA C. In the case above, the result of BA is actually undefined. B cannot be\nmultiplied by A because B has more columns than A has rows -\nof the values correctly to perform the multiplication.",
+    "input": "",
+    "output": "",
+    "sample_input": "received from the standard input channel, will contain a\npositive integer representing the number of test cases. Each test case will include the following lines\nof input:\n\n • A line containing four positive integers, separated by spaces. These integers represent, in\n order:\n o N, the number of rows in matrix A\n o M, the number of columns in matrix A\n o P, the number of rows in matrix B\n o Q, the number of columns in matrix B\n • N lines containing the integer values in matrix A. Each line represents a row; columns are\n separated by spaces.\n • P lines containing the integer values in matrix B. Each line represents a row; columns are\n separated by spaces.\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.\n - www.lmcodequestacademy.com\n2\n3 2 2 4\n1 2\n3 4\n5 6\n1 2 3 4\n5 6 7 8\n2 4 3 2\n1 2 3 4\n5 6 7 8\n1 2\n3 4\n5 6",
+    "sample_output": "For each test case, your program must perform the multiplication AB and print the result matrix C.\nPrint each row of the result matrix on a separate line, and separate columns with spaces. If the\nmultiplication AB .\n11 14 17 20\n23 30 37 44\n35 46 57 68\nundefined\n\n © 2019, 2020 Lockheed Martin Corporation. All Rights Reserved.",
+    "constraints": ""
+  },
+  "legacyDifficultyLevel": "3",
+  "difficultyModelVersion": "v1-qualitative-pdase",
+  "difficultyScoreRaw": 8,
+  "difficultyScoreFinal": 8,
+  "difficultySortScore": 81,
+  "difficultyClassLevel": 3,
+  "difficultyClassLabel": "tricky",
+  "difficultyDimensions": {
+    "p": 3,
+    "d": 1,
+    "a": 1,
+    "s": 3,
+    "e": 0
+  },
+  "difficultyOverride": null,
+  "difficultyCompetitorHardFlag": false
+}
